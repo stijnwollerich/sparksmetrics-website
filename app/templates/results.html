@@ -153,24 +153,12 @@
     </div>
     <div class="v2-wall" id="v2-wall">
       {% for q in quotes %}
-      <div class="v2-quote{% if loop.index > 12 %} is-more{% endif %}"><span class="stars">★★★★★</span><p>"{{ q }}"</p></div>
+      <div class="v2-quote"><span class="stars">★★★★★</span><p>"{{ q }}"</p></div>
       {% endfor %}
-    </div>
-    <div class="fr-center" style="margin-top:2rem">
-      <button type="button" class="fr-btn fr-btn-ghost" id="v2-wall-more" style="min-height:52px">Show all {{ quotes|length }} reviews</button>
     </div>
   </div>
 </section>
 
 {# 5. Final CTA #}
 {{ v2.final("You've seen the proof", "Ready to see your own <span class=\"fr-accent\">lift?</span>", "These brands didn't get lucky. They fixed the post-click experience instead of buying more traffic. Book a free call and we'll show you what's possible for your funnel.") }}
-{% endblock %}
-{% block body_end %}
-<script>
-  (function () {
-    var b = document.getElementById("v2-wall-more"), w = document.getElementById("v2-wall");
-    if (!b || !w) return;
-    b.addEventListener("click", function () { w.classList.add("is-open"); b.parentNode.remove(); });
-  })();
-</script>
 {% endblock %}
