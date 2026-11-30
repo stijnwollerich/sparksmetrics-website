@@ -383,14 +383,14 @@ body.fr-sticky-on #sm-chat-btn { opacity:0; pointer-events:none; }
 .v2-collage .c2 img { aspect-ratio:auto; }
 
 /* Site header, mobile menu and footer on v2 pages: same warm dark as the page, no pure black */
-.fr-body > header.sticky, .fr-body header.sticky.bg-black { background:rgba(26,26,27,.88) !important; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom-color:var(--line) !important; }
+.fr-body > header.sticky, .fr-body header.sticky.bg-black { background:#1A1A1B !important; border-bottom-color:var(--line) !important; }
 .fr-body #nav-menu { background:var(--ink-2) !important; }
 .fr-body header a[href*="schedule-a-call"].bg-primary { border-radius:999px; }
 .fr-body footer.bg-black { background:#141415 !important; border-top-color:var(--line) !important; }
 
 /* ===== Site pages (.sm-site): results, case studies, blog, videos, booking, legal, 404 =====
    Same shell as home/CRO/analytics without rewriting each page. Landing pages don't get .sm-site. */
-.sm-site header.sticky { background:rgba(26,26,27,.88) !important; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom-color:var(--line) !important; }
+.sm-site header.sticky { background:#1A1A1B !important; border-bottom-color:var(--line) !important; }
 .sm-site #nav-menu { background:var(--ink-2) !important; }
 .sm-site footer.bg-black { background:#141415 !important; border-top-color:var(--line) !important; }
 /* Dark heroes: warm ink with the orange glow instead of pure black */
