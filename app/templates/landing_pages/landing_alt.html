@@ -1,652 +1,230 @@
-{% extends "base.html" %} {% block title %}Shopify &amp; D2C CRO Agency | Sparksmetrics{% endblock %} {% block meta_description
-%}CRO agency for Shopify and D2C brands doing $100k+/month. We find where your store leaks revenue, then design, build and A/B test the fixes. Free audit, positive ROI in 150 days or your money back.{% endblock %} {% block og_description %}CRO agency for Shopify and D2C brands doing $100k+/month. We find where your store leaks revenue, then design, build and A/B test the fixes. Free audit, positive ROI in 150 days or your money back.{% endblock %} {% block twitter_description %}CRO agency for Shopify and D2C brands doing $100k+/month. We find where your store leaks revenue, then design, build and A/B test the fixes. Free audit, positive ROI in 150 days or your money back.{% endblock %} {% block og_title %}Shopify &amp; D2C CRO Agency | Sparksmetrics{% endblock %} {% block twitter_title
-%}Shopify &amp; D2C CRO Agency | Sparksmetrics{% endblock %} {%
-block head_extras %}
+{% extends "base.html" %}
+{% import 'includes/_v2.html' as v2 with context %}
+{% set v2_page = true %}
+{% block title %}Shopify &amp; D2C CRO Agency | Sparksmetrics{% endblock %}
+{% block meta_description %}CRO agency for Shopify and D2C brands doing $100k+/month. We find where your store leaks revenue, then design, build and A/B test the fixes. Free audit, positive ROI in 150 days or your money back.{% endblock %}
+{% block og_description %}CRO agency for Shopify and D2C brands doing $100k+/month. We find where your store leaks revenue, then design, build and A/B test the fixes. Free audit, positive ROI in 150 days or your money back.{% endblock %}
+{% block twitter_description %}CRO agency for Shopify and D2C brands doing $100k+/month. We find where your store leaks revenue, then design, build and A/B test the fixes. Free audit, positive ROI in 150 days or your money back.{% endblock %}
+{% block og_title %}Shopify &amp; D2C CRO Agency | Sparksmetrics{% endblock %}
+{% block twitter_title %}Shopify &amp; D2C CRO Agency | Sparksmetrics{% endblock %}
+{% set faq_items = [
+  ('What makes your CRO approach different?', "Most agencies work from best practices and opinions. We work from your data: a full audit, a test roadmap ranked by expected impact, and A/B tests with proper statistics. A change only stays when the test proves it sells more."),
+  ('What does the process look like?', "We start with a data and UX audit, rank the test ideas, design and build the variants, then run the A/B tests in tools like Convert and VWO. You hear from us in a shared Slack channel, get a weekly wrap-up and have regular calls with us."),
+  ('How long until we see results?', "The first tests are usually live within weeks. How fast results come depends on your traffic and how many tests we can run at once. Most partners see real movement in conversion within the first 90 days."),
+  ('What platforms do you work with?', "Shopify, WordPress and custom builds. We build tests in A/B tools (Convert, VWO, Mida) or straight in code, and check speed and tracking before anything goes live."),
+  ('Do you work with our team or replace them?', "We work alongside your team. We handle strategy, design, development and running the tests, and you stay in the loop through Slack, weekly summaries and regular calls. We need access to your analytics and site, nothing more."),
+  ('What is in the free audit?', "We look at your data and your pages to find where visitors drop off and where the biggest wins are. You leave the call knowing what leaks and what to fix first. No obligation."),
+  ('How does the money-back guarantee work?', "If your CRO program doesn't reach a positive ROI within 150 days, you get your money back. We only offer it because the process is built on tests, not guesses."),
+] %}
+{% block head_extras %}
 <link rel="preconnect" href="https://www.youtube.com" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=5" />
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What makes your CRO approach different?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Most agencies rely on \"best practices\" and opinions. We don't. We"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does the process look like?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We start with a data and UI/UX audit, build a prioritized test"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long until we see results?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We typically have the first tests live within weeks. Results depend"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What platforms do you work with?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Shopify, WordPress, custom builds—we work in your stack. We"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you work with our team or replace them?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We work alongside you. We handle strategy, design, dev, and test"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What's included in the free audit?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We review your data and UI/UX to pinpoint where users drop off and"
-      }
-    }
-  ]
-}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for q, a in faq_items %}{"@type": "Question", "name": {{ q|tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ a|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
 </script>
 {% include 'includes/_vsl_youtube_player_styles.html' %}
-{% endblock %} {% block content %}
-<section
-  class="bg-black relative pt-8 pb-12 overflow-hidden border-b border-white/5"
-  id="hero"
->
-  <div class="content-narrow px-6 md:px-4 relative z-10 text-center pt-6 pb-8">
-    <p class="text-primary font-bold text-sm uppercase tracking-[0.4em] mb-6">
-      MOST "BEST PRACTICES" ARE GUESSWORK
-    </p>
-    <h1
-      class="text-4xl md:text-6xl lg:text-7xl mb-6 text-white font-display font-black uppercase tracking-tighter leading-[1.05]"
-    >
-      Turn More Traffic
-      <span class="text-primary">Into Revenue. Guaranteed.</span>
-    </h1>
-    <p class="text-xl md:text-2xl text-gray-400 font-medium mb-8 italic">
-      You're changing your site and funnel on intuition and "best practices."
-      Your CVR, AOV, and LTV don't support scaling.
-      <span class="text-white underline decoration-primary">We fix that.</span>
-    </p>
-    <div class="flex flex-col items-center gap-4 mt-6">
-      <a
-        class="w-full max-w-xl inline-flex items-center justify-center px-8 py-6 bg-primary text-white font-display text-2xl md:text-3xl font-black rounded-xl shadow-[0_20px_50px_rgba(255,77,0,0.3)] hover:scale-[1.02] transition-all group"
-        href="{{ url_for('main.schedule_a_call') }}"
-      >
-        BOOK YOUR CRO CALL
-      </a>
-      <p class="text-gray-500 font-bold uppercase text-xs tracking-widest mt-3">
-        Free conversion audit—no pitch
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
-        <span class="flex text-primary">
-          <span class="material-symbols-outlined star-filled text-lg md:text-xl"
-            >star</span
-          >
-          <span class="material-symbols-outlined star-filled text-lg md:text-xl"
-            >star</span
-          >
-          <span class="material-symbols-outlined star-filled text-lg md:text-xl"
-            >star</span
-          >
-          <span class="material-symbols-outlined star-filled text-lg md:text-xl"
-            >star</span
-          >
-          <span class="material-symbols-outlined star-filled text-lg md:text-xl"
-            >star</span
-          >
-        </span>
-        <span class="text-gray-500 text-sm font-bold uppercase tracking-widest"
-          >4.8 by 318 brands</span
-        >
-      </div>
+<style>
+  .v2-vsl { max-width:56rem; margin:2.6rem auto 0; }
+</style>
+{% endblock %}
+{% block body_class %}fr-body font-sans{% endblock %}
+{% block audit_bar %}{% endblock %}
+{% block content %}
+<script>window.SM_V2_PAGE = "home";</script>
+
+{# 1. Hero #}
+<section class="fr-hero" data-section="hero">
+  <div class="fr-wrap">
+    {{ v2.stars() }}
+    <h1 class="fr-display">Turn more traffic into revenue. <span class="fr-accent">Guaranteed.</span></h1>
+    <p class="fr-lead">We find where your store loses sales, design the fix and prove it with an A/B test. Your conversion rate, AOV and LTV finally keep up with your ad spend. Positive ROI in 150 days, or your money back.</p>
+    <div class="fr-hero-cta">
+      <a href="{{ url_for('main.schedule_a_call') }}" class="fr-btn fr-btn-block">Book your free CRO call</a>
+      <p class="fr-scarcity"><span class="fr-dot"></span>Free conversion audit, no pitch</p>
     </div>
   </div>
-  <!-- Client logos on dark section (single row) -->
-  <div class="border-t border-white/5 py-6">
-    <div class="max-w-7xl mx-auto px-6 overflow-x-auto">
-      <div
-        class="flex flex-nowrap justify-center items-center gap-6 md:gap-8 shrink-0"
-      >
-        <img
-          src="{{ url_for('static', filename='images/logos/argenx.png') }}"
-          alt="Argenx"
-          class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300"
-          loading="lazy"
-        />
-        <img
-          src="{{ url_for('static', filename='images/logos/canopy.png') }}"
-          alt="Canopy"
-          class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300"
-          loading="lazy"
-        />
-        <img
-          src="{{ url_for('static', filename='images/logos/lpc.png') }}"
-          alt="Le Petit Chef"
-          class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300"
-          loading="lazy"
-        />
-        <img
-          src="{{ url_for('static', filename='images/logos/outdoor-research.png') }}"
-          alt="Outdoor Research"
-          class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300"
-          loading="lazy"
-        />
-        <img
-          src="{{ url_for('static', filename='images/logos/edikted.png') }}"
-          alt="Edikted"
-          class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300"
-          loading="lazy"
-        />
-        <img
-          src="{{ url_for('static', filename='images/logos/vacation-renter.png') }}"
-          alt="Vacation Renter"
-          class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300"
-          loading="lazy"
-        />
-        <img
-          src="{{ url_for('static', filename='images/logos/alle.png') }}"
-          alt="Alle"
-          class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300"
-          loading="lazy"
-        />
-        <img
-          src="{{ url_for('static', filename='images/logos/client-2.png') }}"
-          alt="TUSHY"
-          class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300"
-          loading="lazy"
-        />
+  <div class="fr-fan" aria-hidden="true">
+    {% set rep = '/ab-tests/img/' %}
+    {% set img = 'images/pdp_redesign/' %}
+    {% for cls, src in [
+      ('f1', url_for('static', filename=img ~ 'exp17-after-full.webp')),
+      ('f2', rep ~ 'cart-declutter-ab-test-11-1-more-conversions-for-a-hobby-kit-brand-after.webp'),
+      ('f3', rep ~ 'size-selector-ab-test-12-5-more-conversions-for-an-underwear-brand-after.webp'),
+      ('f4', rep ~ 'benefit-led-pdp-ab-test-22-5-more-conversions-for-a-home-wellness-after.webp'),
+      ('f5', url_for('static', filename=img ~ 'atf-after-raw.webp')),
+      ('f6', url_for('static', filename=img ~ 'exp18-after.webp')),
+      ('f7', rep ~ 'collection-card-ab-test-10-1-more-conversions-for-a-miniature-kit-after.webp'),
+    ] %}
+    <div class="fr-phone {{ cls }}"><img src="{{ src }}" alt="" loading="eager" /></div>
+    {% endfor %}
+    <div class="v2-chip is-a"><i><span class="material-symbols-outlined">trending_up</span></i><div><b>+22.5%</b><small>conversion rate, product page</small></div></div>
+    <div class="v2-chip is-b"><i><span class="material-symbols-outlined">trending_up</span></i><div><b>+11.1%</b><small>conversion rate, cart</small></div></div>
+  </div>
+  <div class="fr-wrap">
+    {{ v2.proofbar([('352+', 'A/B tests run'), ('217+', 'brands optimized'), ('100%', 'Job Success on Upwork')]) }}
+    {{ v2.logos() }}
+  </div>
+</section>
+
+{# 2. Video + tests that won #}
+<section class="fr-light" data-section="video_tests">
+  <div class="fr-wrap">
+    <div class="fr-light-head">
+      <p class="fr-eyebrow">Watch first</p>
+      <h2 class="fr-display">How we find the sales <span class="fr-accent">your store is missing</span></h2>
+      <p class="fr-lead">How we found $312,000 for one Shopify store: where the leaks were, what we tested and what won.</p>
+    </div>
+    <div class="v2-vsl">
+      {% set vsl_analytics_id = 'vsl-homepage' %}
+      {% set vsl_wrap_class = 'rounded-2xl border border-gray-200 shadow-2xl' %}
+      {% set vsl_poster_fetchpriority = 'high' %}
+      {% include 'includes/_vsl_youtube_player.html' %}
+    </div>
+
+    <div class="fr-light-head" style="margin-top:4.5rem">
+      <p class="fr-eyebrow">Real tests, real results</p>
+      <h2 class="fr-display">Small changes. <span class="fr-accent">Proven</span> wins.</h2>
+      <p class="fr-lead">Every change below ran as an A/B test against the original. Recreated with made-up brand names, so our clients stay private. The changes and results are real.</p>
+    </div>
+    {{ v2.tests() }}
+    {{ v2.cta(light=true, label="Find the wins on your store") }}
+  </div>
+</section>
+
+{# 3. How it works: real screenshots #}
+<section class="fr-dark is-glow" id="system" data-section="process" style="border-top:0">
+  <div class="fr-wrap">
+    <div class="fr-dark-head">
+      <p class="fr-eyebrow">How it works</p>
+      <h2 class="fr-display">You don't need more traffic. You need <span class="fr-accent">more conversions.</span></h2>
+      <p class="fr-lead">One team owns the whole loop: data, research, design, development and testing. No handoffs between five freelancers, no changes shipped on a hunch.</p>
+    </div>
+    <div class="v2-steps">
+      {% for n, src, url, title, text, points in [
+        ('1', 'images/cro-deck-v2/steps/step-data-funnel-analysis.png', 'audit / funnel', 'Find where visitors drop off', "We dig through your analytics, heatmaps and recordings until we know exactly where people hesitate and leave. Hard data first, before anyone touches a design.", ['Funnel and page-by-page drop-off', 'Heatmaps, recordings and UX review', 'Tracking checked, so the numbers are right']),
+        ('2', 'images/cro-deck-v2/steps/step-02-roadmap-prioritization.png', 'roadmap / prioritization', 'Test the biggest wins first', "Every idea is scored on impact, confidence and effort. Your traffic goes to the tests most likely to make money, not to button colours.", ['A ranked test roadmap', 'A clear hypothesis per test', 'You see why each test is next']),
+        ('3', 'images/cro-deck-v2/steps/step-03-design-canopy.png', 'design / variant', 'Design and build the fix', "Our designer works from your brand, your products and your reviews. Developers build it on Shopify, WordPress or your own stack, checked for speed and tracking.", ['Mobile and desktop designs', 'Built in your stack', 'QA before anything goes live']),
+        ('4', 'images/cro-deck-v2/steps/step-05-ab-results.png', 'test / results', 'Prove it with an A/B test', "Each change runs against the original until the result is statistically sound. Winners stay, losers teach us what to try next. You get a clear read on every test.", ['Proper sample sizes and significance', 'Revenue per visitor, not just clicks', 'A short write-up on what won and why']),
+      ] %}
+      <div class="v2-step">
+        <div class="v2-step-media">{{ v2.frame(url_for('static', filename=src), title, url='sparksmetrics / ' ~ url, crop=(n in ['2','4'])) }}</div>
+        <div>
+          <span class="v2-step-num">{{ n }}</span>
+          <h3>{{ title }}</h3>
+          <p>{{ text }}</p>
+          <ul>{% for p in points %}<li><span class="material-symbols-outlined">check_circle</span>{{ p }}</li>{% endfor %}</ul>
+        </div>
       </div>
+      {% endfor %}
+    </div>
+    <div class="v2-guarantee">
+      <span class="material-symbols-outlined">verified</span>
+      <div><b>Positive ROI in 150 days, or your money back.</b><p>We put our fee behind the process. If the program doesn't pay for itself within 150 days, you get your money back.</p></div>
+    </div>
+    {{ v2.cta(label="Get your CRO roadmap", note="Same approach used for 217+ brands") }}
+  </div>
+</section>
+
+{# 4. Case studies #}
+<section class="fr-light" id="results" data-section="case_studies">
+  <div class="fr-wrap">
+    <div class="fr-light-head">
+      <p class="fr-eyebrow">Case studies</p>
+      <h2 class="fr-display">What a better store <span class="fr-accent">did for them</span></h2>
+      <p class="fr-lead">Real brands, real pages, tested against the original.</p>
+    </div>
+    {{ v2.cases() }}
+    {{ v2.cta(light=true, label="Book your free CRO call") }}
+  </div>
+</section>
+
+{# 5. Two services #}
+<section class="fr-dark" data-section="services" style="border-top:0">
+  <div class="fr-wrap">
+    <div class="fr-dark-head">
+      <p class="fr-eyebrow">What we do</p>
+      <h2 class="fr-display">Better data. <span class="fr-accent">Better pages.</span></h2>
+      <p class="fr-lead">Most brands need both: numbers they can trust, and a store that turns more of their traffic into buyers.</p>
+    </div>
+    <div class="v2-services">
+      <a class="v2-service" href="{{ url_for('main.cro') }}">
+        <div class="v2-service-media">{{ v2.frame(url_for('static', filename='images/cro-deck-v2/testing-tools-1.png'), 'A/B test results', url='A/B test results') }}</div>
+        <div class="v2-service-body">
+          <h3>Conversion rate optimization</h3>
+          <p>Audits, a ranked test roadmap, design, development and A/B tests. One team, full loop, money back if it doesn't pay off.</p>
+          <span class="more">See how CRO works <span class="material-symbols-outlined" style="font-size:1.1rem">arrow_forward</span></span>
+        </div>
+      </a>
+      <a class="v2-service" href="{{ url_for('main.analytics') }}">
+        <div class="v2-service-media">{{ v2.frame(url_for('static', filename='images/blog/cro-audit-ga4-funnel-report.png'), 'GA4 funnel report', url='GA4 funnel report') }}</div>
+        <div class="v2-service-body">
+          <h3>Analytics &amp; tracking</h3>
+          <p>GA4, GTM, server-side tracking and Meta CAPI, set up until your numbers match reality. We fix it until it's verifiably correct.</p>
+          <span class="more">See how tracking works <span class="material-symbols-outlined" style="font-size:1.1rem">arrow_forward</span></span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
-<!-- Video bridge: half on hero, half on next section -->
-<div class="relative z-10 -mt-8 md:-mt-12 -mb-36 md:-mb-52 px-4 md:px-6">
-  <div class="max-w-4xl mx-auto">
-    {% set vsl_analytics_id = 'vsl-homepage' %}
-    {% set vsl_wrap_class = 'rounded-2xl border border-gray-200 shadow-2xl' %}
-    {% set vsl_poster_fetchpriority = 'high' %}
-    {% include 'includes/_vsl_youtube_player.html' %}
+
+{# 6. About #}
+<section class="fr-dark" id="about" data-section="about">
+  <div class="fr-wrap">
+    {{ v2.about("I run Sparksmetrics: a small team that finds where Shopify and D2C stores lose money, and proves every fix with an A/B test. Every week I also share what's working on Shopify stores on YouTube.", [('352+','A/B tests run'),('217+','brands optimized'),('104','clients in 20+ countries'),('100%','Job Success on Upwork')]) }}
+    {{ v2.cta(label="Book a call with me") }}
   </div>
-</div>
-<main>
-  <section class="pt-40 md:pt-56 pb-16 md:pb-24 bg-light-base">
-    <div class="max-w-4xl mx-auto px-6 flex flex-col items-center">
-      <p
-        class="text-lg font-bold text-gray-500 uppercase tracking-widest flex items-center gap-3"
-      >
-        <span class="w-3 h-3 rounded-full bg-primary animate-pulse"></span>
-        Watch: How we find and fix conversion leaks
-      </p>
+</section>
+
+{# 7. Reviews #}
+<section class="fr-light" id="reviews" data-section="reviews">
+  <div class="fr-wrap">
+    {{ v2.reviews([
+      "Stijn was super professional, efficient and knowledgeable. He surpassed my expectations and allowed us to achieve more from the project than we had first aimed for.",
+      "Stijn is WONDERFUL. He is fast, knows his stuff, and always delivers great results. I will continue to use him.",
+      "Stijn is a great go-to resource when it comes to CRO and analytics. You only need to explain the purpose and he will outline a great strategy.",
+      "Stijn is super responsive. Very easy to work with. Knows what he is doing. Followed instructions and also provided guidance to complete the project in the best possible way, possibly even better than the original direction.",
+      "We were impressed with his speed of delivery, and his presentation of the work he had completed via Loom so that our team could watch the updates.",
+      "Stijn was a star with helping us with a serious tracking issue and saved us hundreds of dollars!",
+    ]) }}
+    {{ v2.cta(light=true) }}
+  </div>
+</section>
+
+{# 8. YouTube #}
+<section class="fr-dark fr-center" data-section="youtube" style="border-top:0">
+  <div class="fr-wrap">
+    <p class="fr-eyebrow">On YouTube</p>
+    <h2 class="fr-display">We teach CRO <span class="fr-accent">for free</span></h2>
+    <p class="fr-lead" style="max-width:38rem;margin:1.2rem auto 0">Every week I share what works on Shopify stores, straight from our tests. Watch a few and you'll know how we think before we ever talk.</p>
+    {{ v2.youtube() }}
+  </div>
+</section>
+
+{# 9. Ebook #}
+<section class="fr-dark" data-section="ebook" style="padding-top:0;border-top:0">
+  <div class="fr-wrap">
+    <div class="v2-ebook">
+      <div>
+        <p class="fr-eyebrow" style="color:#fff;opacity:.85">Free resource</p>
+        <h2 class="fr-display">13 bulletproof strategies to skyrocket conversions</h2>
+        <p>Actionable CRO strategies used by $10M+ brands. Every leak and every conversion lever, mapped out so you can fix them today.</p>
+        <button type="button" data-download-modal data-resource="13-bulletproof-strategies" data-title="13 Bulletproof Strategies to Skyrocket Conversions" data-description="Enter your email and we'll send you the free ebook with 13 actionable CRO strategies used by $10M+ brands." data-button-text="Send me the ebook">Send me the ebook <span class="material-symbols-outlined">download</span></button>
+      </div>
+      <img src="{{ url_for('static', filename='images/ebook-thumbnail.png') }}" alt="13 Bulletproof Strategies to Skyrocket Conversions ebook" loading="lazy" />
     </div>
-  </section>
-  <!-- <section class="py-24 bg-light-base" id="problem">
-    <div class="content-narrow px-6 editorial-text">
-      <div class="problem-intro text-gray-700">
-        <p>Running a business is not hard.</p>
-        <p>It's exhausting.</p>
-        <p>You fall asleep replaying decisions you already made.</p>
-        <p>You wake up tired before the day even starts.</p>
-        <p>There is no off switch. Not at night. Not on weekends. Not when&nbsp;things are going well.</p>
-        <p>You raise the ad budget.</p>
-        <p>You tell yourself this is growth.</p>
-        <p>Then you spend the rest of the day refreshing results,</p>
-        <p>wondering if every click is money you will never see again.</p>
-        <p>Traffic shows up.</p>
-        <p>It looks busy. Alive.</p>
-        <p>End of the month hits.</p>
-        <p>Revenue looks decent, for a second...</p>
-        <p>Then you subtract ad spend. Fees. Refunds.</p>
-        <p>Suddenly the business ran full speed just to barely break even.</p>
-        <p>Dinner at home. Your phone is face down.</p>
-        <p>Your head is not.</p>
-        <p>You think about what this was supposed to give you.</p>
-        <p>Time. Space. Freedom.</p>
-        <p>And then you notice the pattern.</p>
-        <p>It is not traffic.</p>
-        <p>Traffic shows up. People click. They arrive.</p>
-        <p>The problem is <span class="highlight-soft">what happens next.</span></p>
-        <p>They hesitate. They stall. They bounce.</p>
-        <p>Every ad dollar sends more people to the same moment of doubt.</p>
-        <p>More spend does not fix it.</p>
-        <p>It just makes <span class="highlight-soft">the leak louder.</span></p>
-        <p>You are paying to expose a weak conversion point.</p>
-        <p>That is why ads feel heavier every month.</p>
-        <p>Because you are buying traffic faster than the page can convert it.</p>
-        <p>You want the calm that comes from knowing the business finally converts what it already earns.</p>
-        <p>Right now, it doesn't feel like that.</p>
-        <p>It feels fragile.</p>
-        <p>It feels personal.</p>
-        <p>Like everything depends on you fixing the moment where people hesitate.</p>
-        <p>That's the part of running a business <span class="highlight-soft">no one posts about.</span></p>
-      </div>
-      <div
-        class="my-16 p-10 bg-white border border-gray-200 border-l-4 border-l-primary rounded-r-xl shadow-sm"
-      >
-        <h4 class="text-2xl mb-6 text-deep-charcoal">
-          Why Your Funnel Is Leaking:
-        </h4>
-        <ul class="space-y-4 text-gray-600 font-bold">
-          <li class="flex gap-3">
-            <span class="text-primary">01.</span> BLIND SPOTS: You don't know where users drop off or why—no clear data, just guesswork.
-          </li>
-          <li class="flex gap-3">
-            <span class="text-primary">02.</span> BEST-PRACTICE BINGE: Changes are based on opinions and "what everyone does," not tests and statistics.
-          </li>
-          <li class="flex gap-3">
-            <span class="text-primary">03.</span> CONVERSION CEILING: Your CVR has flatlined. You're leaving revenue on the table and you can't see the lever to pull.
-          </li>
-        </ul>
-      </div>
-      <div class="mt-16">
-        <a
-          class="w-full inline-flex items-center justify-center px-8 py-8 bg-primary text-white font-display text-2xl md:text-3xl font-black rounded-xl shadow-[0_20px_50px_rgba(255,77,0,0.3)] hover:scale-[1.02] transition-all group"
-          href="{{ url_for('main.schedule_a_call') }}"
-        >
-          YES, I WANT DATA-DRIVEN CRO
-        </a>
-        <p
-          class="mt-4 text-gray-500 text-sm font-bold uppercase tracking-widest text-center"
-        >
-          Get a clear picture of where your conversion is really going
-        </p>
-      </div>
-    </div>
-  </section> -->
-  {% include '_experiment_gallery_grid.html' %}
-  <section class="py-24 bg-light-base" id="system">
-    <div class="content-narrow px-6">
-      <h2
-        class="text-4xl md:text-6xl mb-12 text-center leading-[0.9] text-deep-charcoal"
-      >
-        You Don't Need More Traffic. <br />You Need
-        <span class="text-primary">More Conversions.</span>
-      </h2>
-      <div class="space-y-8 mt-20">
-        <div
-          class="p-8 bg-white border border-gray-200 rounded-2xl relative shadow-sm"
-        >
-          <div
-            class="absolute -left-3 top-8 w-6 h-6 bg-primary rounded-full border-4 border-light-base"
-          ></div>
-          <h4 class="text-2xl mb-4 text-deep-charcoal">
-            1. Accurate data you can trust
-          </h4>
-          <p class="text-gray-600 mb-0">
-            You have tons of data, but can't tell what's actually true or what
-            levers to pull next. You're drowning in reports but starving for
-            clarity. You need reliable answers.
-          </p>
-        </div>
-        <div
-          class="p-8 bg-white border border-gray-200 rounded-2xl relative shadow-sm"
-        >
-          <div
-            class="absolute -left-3 top-8 w-6 h-6 bg-primary rounded-full border-4 border-light-base"
-          ></div>
-          <h4 class="text-2xl mb-4 text-deep-charcoal">
-            2. Stop messing around
-          </h4>
-          <p class="text-gray-600 mb-0">
-            You're tired of opinions and "best practices." You need someone
-            who's run the tests, knows what moves the needle and puts a
-            money-back guarantee behind it.
-          </p>
-        </div>
-        <div
-          class="p-8 bg-white border border-gray-200 rounded-2xl relative shadow-sm"
-        >
-          <div
-            class="absolute -left-3 top-8 w-6 h-6 bg-primary rounded-full border-4 border-light-base"
-          ></div>
-          <h4 class="text-2xl mb-4 text-deep-charcoal">
-            3. A team that can do A to Z
-          </h4>
-          <p class="text-gray-600 mb-0">
-            Tracking, analysis, design, dev, testing. It's all in different
-            hands. Nothing connects. You need one team that owns the full loop
-            so you're not juggling handoffs.
-          </p>
-        </div>
-        <div
-          class="p-8 bg-white border border-gray-200 rounded-2xl relative shadow-sm"
-        >
-          <div
-            class="absolute -left-3 top-8 w-6 h-6 bg-primary rounded-full border-4 border-light-base"
-          ></div>
-          <h4 class="text-2xl mb-4 text-deep-charcoal">
-            4. A money back guarantee
-          </h4>
-          <p class="text-gray-600 mb-0">
-            You've shipped changes and couldn't tell if they worked. You need
-            results that are real—statistically valid, clear before/after.
-          </p>
-        </div>
-      </div>
-      <div class="mt-20">
-        <a
-          class="w-full inline-flex items-center justify-center px-8 py-8 bg-primary text-white font-display text-2xl md:text-3xl font-black rounded-xl shadow-[0_20px_50px_rgba(255,77,0,0.3)] hover:scale-[1.02] transition-all group"
-          href="{{ url_for('main.schedule_a_call') }}"
-        >
-          GET THE CRO ROADMAP
-        </a>
-        <p
-          class="mt-4 text-gray-500 text-sm font-bold uppercase tracking-widest text-center"
-        >
-          Same approach used for 217+ brands
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="py-16 md:py-20 bg-white border-t border-gray-100" id="proof">
-    <div class="content-narrow px-6 text-center">
-      <h2
-        class="text-3xl md:text-4xl lg:text-5xl font-display font-black uppercase tracking-tighter text-deep-charcoal mb-10 md:mb-12 leading-tight"
-      >
-        The Evidence Is
-        <span class="text-primary block mt-1 md:mt-0 md:inline"
-          >Inescapable.</span
-        >
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-left">
-        <div
-          class="bg-white p-6 md:p-7 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-200"
-        >
-          <span
-            class="block text-5xl md:text-6xl font-black text-deep-charcoal mb-1 leading-none"
-            >217+</span
-          >
-          <p
-            class="text-xs font-bold uppercase tracking-widest text-primary mb-3"
-          >
-            Brands Optimized
-          </p>
-          <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-0">
-            D2C ecommerce brands, audited and optimized across every funnel stage. Real data, real tests, real lifts—no guesswork.
-          </p>
-        </div>
-        <div
-          class="bg-white p-6 md:p-7 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-200"
-        >
-          <span
-            class="block text-5xl md:text-6xl font-black text-deep-charcoal mb-1 leading-none"
-            >352+</span
-          >
-          <p
-            class="text-xs font-bold uppercase tracking-widest text-primary mb-3"
-          >
-            Tests Run
-          </p>
-          <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-0">
-            A/B tests, multivariate tests, and personalization experiments—all
-            statistically rigorous. We don't ship opinions; we ship evidence.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section
-    class="py-20 md:py-24 bg-light-base {{ 'sm-temporarily-hidden' if 'results_section' in temporarily_hidden else '' }}"
-    id="results"
-  >
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-14 md:mb-20">
-        <h2
-          class="text-3xl md:text-5xl lg:text-6xl font-display font-black text-deep-charcoal uppercase tracking-tighter"
-        >
-          The Results of Relentless Optimization
-        </h2>
-        <p
-          class="text-gray-500 font-bold uppercase tracking-widest text-sm mt-4"
-        >
-          What clients say about working with us.
-        </p>
-      </div>
-      {% with quotes = ['Stijn was super professional efficient and knowledgeable. He surpassed my expectations and allowed us to achieve more from the project than we had first aimed for. I would highly recommend Stijn.', 'Stijn is WONDERFUL. He is fast, knows his stuff, and always delivers great results. I will continue to use him.', 'Stijn was a star with helping us with a serious tracking issue and saved us hundreds of dollars! Thank you again'] %}{% include "includes/_client_quotes.html" %}{% endwith %}
-    </div>
-  </section>
-  <section class="py-20 md:py-24 bg-deep-charcoal border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-14 md:mb-20">
-        <h2
-          class="text-3xl md:text-5xl lg:text-6xl font-display font-black text-white uppercase tracking-tighter"
-        >
-          Proven ROI in the Wild
-        </h2>
-        <p
-          class="text-slate-500 font-bold uppercase tracking-widest text-sm mt-4"
-        >
-          Raw case studies from the front lines.
-        </p>
-      </div>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-        {% for slug, case in case_studies_list %} {% include
-        '_case_study_card.html' %} {% endfor %}
-      </div>
-    </div>
-  </section>
-  {% set strip_cta = 'youtube_channel' %}
-  {% set show_youtube_channel_link = True %}
-  {% include 'includes/_youtube_cro_thumb_strip.html' %}
-  <section class="py-24 bg-white border-t border-gray-100">
-    <div class="max-w-7xl mx-auto px-6">
-      <div
-        class="bg-primary rounded-[3rem] p-12 md:p-20 flex flex-col md:flex-row items-center gap-16 relative overflow-hidden shadow-[0_40px_100px_rgba(255,77,0,0.3)]"
-      >
-        <div
-          class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"
-        ></div>
-        <div class="flex-1 text-white relative z-10">
-          <div
-            class="inline-block px-4 py-1.5 bg-black/20 rounded-full text-xs font-black uppercase tracking-widest mb-6"
-          >
-            Free Resource
-          </div>
-          <h2
-            class="text-4xl md:text-6xl font-display font-black uppercase leading-none mb-6"
-          >
-            13 Bulletproof Strategies to Skyrocket Conversions
-          </h2>
-          <p class="text-xl text-white/90 font-medium mb-10 leading-relaxed">
-            Download our free ebook: actionable CRO strategies used by $10M+
-            brands. Every leak, every conversion lever, mapped out for you to
-            fix today.
-          </p>
-          <button
-            type="button"
-            class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-black uppercase rounded-xl hover:scale-105 transition-all shadow-2xl cursor-pointer"
-            data-download-modal
-            data-resource="13-bulletproof-strategies"
-            data-title="13 Bulletproof Strategies to Skyrocket Conversions"
-            data-description="Enter your email and we’ll send you the free ebook with 13 actionable CRO strategies used by $10M+ brands."
-            data-button-text="Send me the ebook"
-          >
-            Send Me The Ebook
-            <span class="material-symbols-outlined ml-2">download</span>
-          </button>
-          <p
-            class="mt-4 text-white/80 text-sm font-bold uppercase tracking-widest"
-          >
-            Used by $10M+ brands to find revenue leaks
-          </p>
-        </div>
-        <div class="w-full md:w-1/3 relative z-10">
-          <div class="relative group">
-            <div
-              class="absolute inset-0 bg-black/20 blur-2xl group-hover:scale-110 transition-transform"
-            ></div>
-            <img
-              alt="13 Bulletproof Strategies to Skyrocket Conversions ebook"
-              class="relative rounded-lg shadow-2xl transform rotate-3 group-hover:rotate-0 transition-transform duration-500"
-              src="{{ url_for('static', filename='images/ebook-thumbnail.png') }}"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="py-24 bg-light-base" id="cta">
-    <div class="content-narrow px-6">
-      <div class="text-center space-y-10">
-        <h3 class="text-5xl md:text-7xl text-deep-charcoal">
-          READY TO STOP <span class="text-primary">GUESSING?</span>
-        </h3>
-        <p class="text-xl text-gray-600">
-          We only take on 2 new CRO partners per month so every brand gets the
-          focus it deserves. Don't wait until your conversion rate hits the
-          floor.
-        </p>
-        <a
-          class="w-full inline-flex items-center justify-center px-10 py-10 bg-primary text-white font-display text-3xl md:text-4xl font-black rounded-2xl shadow-[0_25px_60px_rgba(255,77,0,0.4)] hover:scale-105 transition-all group"
-          href="{{ url_for('main.schedule_a_call') }}"
-        >
-          BOOK YOUR FREE CRO AUDIT
-        </a>
-        <p
-          class="text-gray-400 font-bold uppercase tracking-[0.2em] text-sm mt-4"
-        >
-          ⚠️ Limited Capacity: Only 2 Spots Remaining for Q4
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="py-24 bg-white border-t border-gray-100" id="faq">
-    <div class="content-narrow px-6">
-      <h2 class="text-3xl md:text-5xl mb-12 text-center text-deep-charcoal">
-        6 Questions <span class="text-primary">We Get All the Time.</span>
-      </h2>
-      <div class="space-y-4">
-        <details
-          class="group bg-light-base border border-gray-200 rounded-xl overflow-hidden"
-        >
-          <summary
-            class="p-6 cursor-pointer list-none flex justify-between items-center font-bold text-deep-charcoal text-lg"
-          >
-            What makes your CRO approach different?
-            <span
-              class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary"
-              >expand_more</span
-            >
-          </summary>
-          <div class="p-6 pt-0 text-gray-600">
-            Most agencies rely on "best practices" and opinions. We don't. We
-            use a data-driven process: full audits, prioritized test roadmaps
-            (CLX method), and statistical rigor so every change is validated—not
-            guessed.
-          </div>
-        </details>
-        <details
-          class="group bg-light-base border border-gray-200 rounded-xl overflow-hidden"
-        >
-          <summary
-            class="p-6 cursor-pointer list-none flex justify-between items-center font-bold text-deep-charcoal text-lg"
-          >
-            What does the process look like?
-            <span
-              class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary"
-              >expand_more</span
-            >
-          </summary>
-          <div class="p-6 pt-0 text-gray-600">
-            We start with a data and UI/UX audit, build a prioritized test
-            roadmap, design and build variants, then run A/B tests in platforms
-            like Convert and VWO. You get clear communication every step—Slack,
-            weekly wrap-ups, and regular alignment meetings.
-          </div>
-        </details>
-        <details
-          class="group bg-light-base border border-gray-200 rounded-xl overflow-hidden"
-        >
-          <summary
-            class="p-6 cursor-pointer list-none flex justify-between items-center font-bold text-deep-charcoal text-lg"
-          >
-            How long until we see results?
-            <span
-              class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary"
-              >expand_more</span
-            >
-          </summary>
-          <div class="p-6 pt-0 text-gray-600">
-            We typically have the first tests live within weeks. Results depend
-            on traffic and test velocity—we focus on statistical significance,
-            not vanity wins. Most partners see meaningful conversion movement
-            within the first 90 days.
-          </div>
-        </details>
-        <details
-          class="group bg-light-base border border-gray-200 rounded-xl overflow-hidden"
-        >
-          <summary
-            class="p-6 cursor-pointer list-none flex justify-between items-center font-bold text-deep-charcoal text-lg"
-          >
-            What platforms do you work with?
-            <span
-              class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary"
-              >expand_more</span
-            >
-          </summary>
-          <div class="p-6 pt-0 text-gray-600">
-            Shopify, WordPress, custom builds—we work in your stack. We
-            implement tests in A/B tools (Convert, VWO, Mida) and/or directly in
-            code. Every implementation is tested for performance and tracking
-            before go-live.
-          </div>
-        </details>
-        <details
-          class="group bg-light-base border border-gray-200 rounded-xl overflow-hidden"
-        >
-          <summary
-            class="p-6 cursor-pointer list-none flex justify-between items-center font-bold text-deep-charcoal text-lg"
-          >
-            Do you work with our team or replace them?
-            <span
-              class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary"
-              >expand_more</span
-            >
-          </summary>
-          <div class="p-6 pt-0 text-gray-600">
-            We work alongside you. We handle strategy, design, dev, and test
-            execution—you stay in the loop via Slack, weekly summaries, and
-            regular alignment meetings. We need access to analytics and your
-            site; we don't take over your whole marketing function.
-          </div>
-        </details>
-        <details
-          class="group bg-light-base border border-gray-200 rounded-xl overflow-hidden"
-        >
-          <summary
-            class="p-6 cursor-pointer list-none flex justify-between items-center font-bold text-deep-charcoal text-lg"
-          >
-            What's included in the free audit?
-            <span
-              class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary"
-              >expand_more</span
-            >
-          </summary>
-          <div class="p-6 pt-0 text-gray-600">
-            We review your data and UI/UX to pinpoint where users drop off and
-            where the biggest conversion opportunities are. You get a clear
-            picture of what's leaking and a prioritized roadmap—no obligation.
-            It's a discovery call that actually delivers value.
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-  {% endblock %} {% block footer_links %}{% endblock %} {% block body_end %}
-<script src="{{ url_for('static', filename='js/vsl-youtube-simple.js') }}?v=6" defer></script>
+  </div>
+</section>
+
+{# 10. FAQ #}
+{{ v2.faq(faq_items) }}
+
+{# 11. Final CTA #}
+{{ v2.final("Your traffic is already there", "Stop guessing. Start <span class=\"fr-accent\">proving.</span>", "We take on 2 new CRO partners a month, so every brand gets our full focus. Book a free call: we look at your store together and you leave knowing where it leaks and what to fix first.") }}
+
+{{ v2.sticky() }}
 {% endblock %}
-</main>
+{% block footer_links %}{% endblock %}
+{% block body_end %}
+<script src="{{ url_for('static', filename='js/vsl-youtube-simple.js') }}?v=6" defer></script>
+<script src="{{ url_for('static', filename='js/sm-v2.js') }}?v=2" defer></script>
+{% endblock %}

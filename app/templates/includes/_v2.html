@@ -1,0 +1,190 @@
+{# Shared building blocks for the v2 pages (home, CRO, analytics). Import with:
+   {% import 'includes/_v2.html' as v2 with context %} #}
+
+{% macro cta(label="Book your free CRO call", note="Free conversion audit, no pitch", light=false) %}
+<div class="fr-cta{% if light %} is-light{% endif %}">
+  <a href="{{ url_for('main.schedule_a_call') }}" class="fr-btn">{{ label }}</a>
+  {% if note %}<p class="fr-scarcity"><span class="fr-dot"></span>{{ note }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro stars(text="4.8 by 318 brands") %}
+<a href="#reviews" class="fr-stars"><span>{% for _ in range(5) %}<span class="material-symbols-outlined star-filled">star</span>{% endfor %}</span>{{ text }}</a>
+{% endmacro %}
+
+{% macro frame(src, alt="", url="", crop=false, eager=false, cls="") %}
+<div class="v2-frame{% if crop %} is-crop{% endif %}{% if cls %} {{ cls }}{% endif %}">
+  <div class="v2-frame-bar"><i></i><i></i><i></i>{% if url %}<span>{{ url }}</span>{% endif %}</div>
+  <img src="{{ src }}" alt="{{ alt }}" loading="{{ 'eager' if eager else 'lazy' }}" />
+</div>
+{% endmacro %}
+
+{% macro proofbar(items) %}
+<div class="fr-proofbar">{% for big, small in items %}<span><b>{{ big }}</b> {{ small }}</span>{% endfor %}</div>
+{% endmacro %}
+
+{% macro logos() %}
+<div class="fr-logos" data-section="logos">
+  {% for file, name, tag, size in [
+    ('outdoor-research.png', 'Outdoor Research', 'Outdoor apparel · $30M+/yr', 'is-wide'),
+    ('client-2.png', 'TUSHY', 'DTC bidets · $40M+/yr', ''),
+    ('edikted.png', 'Edikted', 'Fashion · $100M+/yr', ''),
+    ('canopy.png', 'Canopy', 'Wellness DTC · $10M+/yr', ''),
+    ('lpc.png', 'Le Petit Chef', 'Dining · 100+ locations', 'is-wide'),
+    ('vacation-renter.png', 'VacationRenter', 'Travel · $600M bookings', 'is-wide'),
+    ('argenx.png', 'Argenx', 'Biotech · $4B+/yr', ''),
+    ('alle.png', 'Neil Patel', 'Agency · $100M+/yr', ''),
+  ] %}
+  <div class="fr-logo-item">
+    <div class="fr-logo-img"><img class="{{ size }}" src="{{ url_for('static', filename='images/logos/' ~ file) }}" alt="{{ name }}" loading="lazy" /></div>
+    <span>{{ tag }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro cases(limit=6) %}
+<div class="fr-cases">
+  {% for slug, case in case_studies_list[:limit] %}
+  {% set m = case.card_metrics[0] if case.card_metrics else none %}
+  <a class="fr-case" href="{{ url_for('main.case_study', slug=slug) }}">
+    <div class="fr-case-img">
+      <img src="{{ url_for('static', filename=case.main_image|replace('.jpg', '-800.webp')) }}" alt="{{ case.card_title }}" loading="lazy" />
+      {% if m %}<span class="fr-case-badge"><b>{{ m.value }}</b> {{ m.label|lower }}</span>{% endif %}
+    </div>
+    <div class="fr-case-body">
+      <p class="who">{{ case.card_title }}</p>
+      <p>{{ case.subtitle }}</p>
+      <span class="more">Read the case study &rarr;</span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro tests() %}
+<div class="fr-tests">
+  {% set rep = '/ab-tests/img/' %}
+  {% for slug, big, title, text in [
+    ('benefit-led-pdp-ab-test-22-5-more-conversions-for-a-home-wellness', '+22.5%', 'Product page that explains the problem first', 'Why it matters, then proof, then features. Revenue per visitor +28%.'),
+    ('size-selector-ab-test-12-5-more-conversions-for-an-underwear-brand', '+12.5%', 'Size picker that takes the fit worry away', 'Bigger size buttons and a size chart people actually see.'),
+    ('cart-declutter-ab-test-11-1-more-conversions-for-a-hobby-kit-brand', '+11.1%', 'A calmer cart', 'Fewer distractions between the items and the checkout button.'),
+    ('collection-card-ab-test-10-1-more-conversions-for-a-miniature-kit', '+10.1%', 'Product cards that sell before the click', 'Bigger cards, swipeable photos, difficulty tags instead of discount badges.'),
+  ] %}
+  <div class="fr-test">
+    <div class="fr-test-pair">
+      <div><span>Before</span><img src="{{ rep ~ slug }}-before.webp" alt="{{ title }}, before" loading="lazy" /></div>
+      <div class="is-after"><span>After</span><img src="{{ rep ~ slug }}-after.webp" alt="{{ title }}, after" loading="lazy" /></div>
+    </div>
+    <div class="fr-test-body">
+      <b>{{ big }}</b><span class="lbl">conversion rate</span>
+      <p class="t">{{ title }}</p>
+      <p>{{ text }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro about(text, stats, label="Book a call with me") %}
+<div class="fr-about">
+  <img class="fr-about-photo" src="{{ url_for('static', filename='images/pdp_redesign/stijn.jpg') }}" alt="Stijn Wollerich" loading="lazy" />
+  <div>
+    <p class="fr-eyebrow">Who's behind Sparksmetrics</p>
+    <h2 class="fr-display" style="font-size:clamp(1.8rem,1rem + 2.4vw,2.6rem)">Hi, I'm Stijn.</h2>
+    <p class="fr-lead" style="margin-top:1rem">{{ text }}</p>
+    <div class="fr-stats">
+      {% for big, small in stats %}<div class="fr-stat"><b>{{ big }}</b><span>{{ small }}</span></div>{% endfor %}
+    </div>
+    <div class="fr-team">
+      <div><img src="{{ url_for('static', filename='images/pdp_redesign/stijn.jpg') }}" alt="" /><p>Stijn<small>Founder &amp; strategy</small></p></div>
+      <div><img src="{{ url_for('static', filename='images/team/mariana.jpg') }}" alt="" /><p>Mariana<small>Designer</small></p></div>
+      <div><img src="{{ url_for('static', filename='images/team/eze.jpg') }}" alt="" /><p>Eze<small>CRO lead</small></p></div>
+      <div><span class="plus">+4</span><p>Developers<small>&amp; specialists</small></p></div>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro reviews(quotes) %}
+<div class="fr-light-head">
+  <p class="fr-eyebrow">Reviews</p>
+  <h2 class="fr-display">Rated <span class="fr-accent">4.8/5</span> by 318 brands</h2>
+  <div class="fr-upwork">
+    <span><b>100%</b> Job Success on Upwork</span><span class="sep"></span>
+    <span><b>104</b> clients in 20+ countries</span><span class="sep"></span>
+    <span><b>217+</b> brands optimized</span>
+  </div>
+</div>
+<div class="fr-reviews">
+  {% for r in quotes %}<div class="fr-review"><span class="stars">★★★★★</span><p>"{{ r }}"</p><small>Verified Upwork review</small></div>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro youtube() %}
+<div class="fr-yt">
+  {% for vid, title, sub in [
+    ('rSV8f5ltPkQ', 'How I find winning A/B tests with AI', 'My full workflow, from a weak product page to a test that wins.'),
+    ('uzSu-sRSXfI', 'What converts on Shopify in 2027', 'What changed this year on product pages, and what stopped working.'),
+    ('bALO3KcpMHE', 'Stop making new ad creatives. Fix this first.', 'Why ROAS drops when you scale, and the page fix that helps.'),
+    ('j5TapeYJ9d0', 'Two changes, $58,000 in 90 days', 'How we made a Shopify brand $58k without more traffic.'),
+  ] %}
+  <div class="fr-yt-card">
+    <button type="button" class="fr-yt-media" data-yt="{{ vid }}" aria-label="Play video: {{ title }}">
+      <img src="https://i.ytimg.com/vi/{{ vid }}/maxresdefault.jpg" alt="{{ title }}" loading="lazy" />
+      <span class="fr-yt-play"><span class="material-symbols-outlined">play_arrow</span></span>
+    </button>
+    <div class="fr-yt-body"><p>{{ title }}</p><small>{{ sub }}</small></div>
+  </div>
+  {% endfor %}
+</div>
+<a class="fr-yt-link" href="https://www.youtube.com/@stijnwollerich" target="_blank" rel="noopener">See all videos on YouTube <span class="material-symbols-outlined" style="font-size:1.1rem">arrow_outward</span></a>
+{% endmacro %}
+
+{% macro faq(items, eyebrow="Questions", title="Questions we get <span class=\"fr-accent\">all the time</span>") %}
+<section class="fr-dark" data-section="faq" id="faq">
+  <div class="fr-wrap fr-center">
+    <p class="fr-eyebrow">{{ eyebrow }}</p>
+    <h2 class="fr-display">{{ title|safe }}</h2>
+    <div class="fr-faq">
+      {% for q, a in items %}
+      <details>
+        <summary>{{ q }}<span class="material-symbols-outlined">add</span></summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro final(eyebrow, title, lead, label="Book your free CRO call", note="Free conversion audit, no pitch", small="") %}
+<section class="fr-final" data-section="final_cta">
+  <div class="fr-wrap fr-final-grid">
+    <div class="fr-final-copy">
+      <p class="fr-eyebrow">{{ eyebrow }}</p>
+      <h2 class="fr-display">{{ title|safe }}</h2>
+      <p class="fr-lead">{{ lead }}</p>
+      <a href="{{ url_for('main.schedule_a_call') }}" class="fr-btn fr-btn-block">{{ label }}</a>
+      <p class="fr-scarcity"><span class="fr-dot"></span>{{ note }}</p>
+      {% if small %}<p style="color:rgba(255,255,255,.45);font-size:.82rem;margin:.7rem 0 0">{{ small }}</p>{% endif %}
+    </div>
+    <div class="fr-final-photo">
+      <figure class="fr-final-card">
+        <img src="{{ url_for('static', filename='images/pdp_redesign/stijn.jpg') }}" alt="Stijn Wollerich, founder of Sparksmetrics" loading="lazy" />
+        <figcaption><b>Stijn Wollerich</b>Founder. You talk to me on the call.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro sticky(desk="Free conversion audit · no pitch", btn_m="Book a call", btn_d="Book your free CRO call") %}
+<div class="fr-sticky" id="fr-sticky" aria-hidden="true">
+  <div class="fr-sticky-proof">
+    <img src="{{ url_for('static', filename='images/pdp_redesign/stijn.jpg') }}" alt="" />
+    <p><b><span class="st">★★★★★</span> 4.8/5<span class="d-only"> from 318 brands</span></b><span class="m-only">318 brands · 352+ tests</span><span class="d-only">{{ desk }}</span></p>
+  </div>
+  <a href="{{ url_for('main.schedule_a_call') }}" class="fr-btn"><span class="m-only">{{ btn_m }}</span><span class="d-only">{{ btn_d }}</span></a>
+</div>
+{% endmacro %}

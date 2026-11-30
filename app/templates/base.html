@@ -1,4 +1,7 @@
 <!doctype html>
+{#- Site pages (not campaign landing pages) share the v2 look: warm dark shell, pill buttons, floating booking pill. -#}
+{%- set _p = request.path if request else '' -%}
+{%- set sm_site = sm_site_force|default(false) or _p == '/' or _p.startswith(('/conversion-rate-optimization', '/analytics', '/results', '/blog', '/videos', '/ab-tests', '/schedule-a-call', '/book', '/privacy-policy', '/terms-of-service')) -%}
 <html class="scroll-smooth" lang="en">
   <head>
     <!-- GA4 + Google Ads — queue defined before sm-analytics.js so dispatch calls never miss -->
@@ -158,10 +161,11 @@
         ]
       }
     </script>
+    {% if sm_site %}<link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=5" />{% endif %}
     {% block head_extras %}{% endblock %}
   </head>
   <body
-    class="antialiased selection:bg-primary selection:text-white {% block body_class %}bg-light-base text-gray-800 font-sans leading-relaxed{% endblock %}"
+    class="antialiased selection:bg-primary selection:text-white {{ 'sm-site' if sm_site else '' }} {% block body_class %}bg-light-base text-gray-800 font-sans leading-relaxed{% endblock %}"
   >
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=829320988492915&ev=PageView&noscript=1"/></noscript>
     {# HIDDEN_ELEMENTS: primary_bar, audit_bar, homepage_video,
@@ -537,7 +541,18 @@
       </div>
     </div>
     {% endif %}
-    {% block audit_bar %}
+    {% if sm_site and not v2_page|default(false) and not _p.startswith(('/schedule-a-call', '/book')) %}
+    <div class="fr-sticky" id="fr-sticky" aria-hidden="true">
+      <div class="fr-sticky-proof">
+        <img src="{{ url_for('static', filename='images/pdp_redesign/stijn.jpg') }}" alt="" />
+        <p><b><span class="st">★★★★★</span> 4.8/5<span class="d-only"> from 318 brands</span></b><span class="m-only">318 brands · 352+ tests</span><span class="d-only">Free conversion audit · no pitch</span></p>
+      </div>
+      <a href="{{ url_for('main.schedule_a_call') }}" class="fr-btn"><span class="m-only">Book a call</span><span class="d-only">Book your free CRO call</span></a>
+    </div>
+    <script>window.SM_V2_PAGE = window.SM_V2_PAGE || {{ request.path|tojson }};</script>
+    <script src="{{ url_for('static', filename='js/sm-v2.js') }}?v=2" defer></script>
+    {% endif %}
+    {% block audit_bar %}{% if not sm_site %}
     <div
       id="audit-bar"
       class="fixed bottom-0 left-0 right-0 z-[90] bg-white border-t border-slate-200 px-4 py-2 shadow-[0_-10px_40px_rgba(0,0,0,0.08)] transition-transform duration-300 {{ 'sm-temporarily-hidden' if 'audit_bar' in temporarily_hidden else '' }}"
@@ -592,7 +607,7 @@
         </div>
       </div>
     </div>
-    {% endblock %}
+    {% endif %}{% endblock %}
     <script>
       (function () {
         var t = document.getElementById("nav-menu-toggle");

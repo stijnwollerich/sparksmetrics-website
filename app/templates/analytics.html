@@ -1,242 +1,222 @@
 {% extends "base.html" %}
+{% import 'includes/_v2.html' as v2 with context %}
+{% set v2_page = true %}
 {% block title %}GA4, Server-Side Tracking &amp; CAPI Setup | Sparksmetrics{% endblock %}
 {% block meta_description %}Accurate GA4, server-side tracking, and CAPI setup. We build analytics that match reality so you can trust every number and scale with confidence.{% endblock %}
 {% block og_description %}Accurate GA4, server-side tracking, and CAPI setup. We build analytics that match reality so you can trust every number and scale with confidence.{% endblock %}
 {% block twitter_description %}Accurate GA4, server-side tracking, and CAPI setup. We build analytics that match reality so you can trust every number and scale with confidence.{% endblock %}
 {% block og_title %}GA4, Server-Side Tracking &amp; CAPI Setup | Sparksmetrics{% endblock %}
 {% block twitter_title %}GA4, Server-Side Tracking &amp; CAPI Setup | Sparksmetrics{% endblock %}
-{% block head_extras %}{% endblock %}
+{% block head_extras %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=5" />
+{% endblock %}
+{% block body_class %}fr-body font-sans{% endblock %}
+{% block audit_bar %}{% endblock %}
 {% block content %}
-<section class="bg-black relative pt-8 pb-12 overflow-hidden border-b border-white/5" id="hero">
-<div class="content-narrow px-6 relative z-10 text-center pt-6 pb-8">
-<p class="text-primary font-bold text-sm uppercase tracking-[0.4em] mb-6">MOST TRACKING IS WRONG. IS YOURS?</p>
-<h1 class="text-3xl md:text-5xl lg:text-6xl mb-6 text-white font-display font-black uppercase tracking-tighter leading-[1.1]">
-    Wrong Data. Wrong Decisions. We Fix Your Tracking—And Prove It.
-</h1>
-<p class="text-lg md:text-xl text-gray-400 font-medium mb-8 italic">
-    We audit your setup, find what's wrong, build a measurement plan, set up tracking that matches reality, and verify until the numbers add up. You get data you can actually use to scale. We fix it until it's verifiably correct—guaranteed.
-</p>
-<div class="flex flex-col items-center gap-4 mt-6">
-<a class="w-full max-w-xl inline-flex items-center justify-center px-8 py-6 bg-primary text-white font-display text-2xl md:text-3xl font-black rounded-xl shadow-[0_20px_50px_rgba(255,77,0,0.3)] hover:scale-[1.02] transition-all" href="{{ url_for('main.schedule_a_call') }}">BOOK YOUR TRACKING AUDIT</a>
-<p class="text-gray-500 font-bold uppercase text-xs tracking-widest">Free audit · We fix it until it's verifiably correct</p>
-</div>
-</div>
-<div class="border-t border-white/5 py-6">
-<div class="max-w-7xl mx-auto px-6 overflow-x-auto">
-<div class="flex flex-nowrap justify-center items-center gap-6 md:gap-8 shrink-0">
-<img src="{{ url_for('static', filename='images/logos/argenx.png') }}" alt="Argenx" class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300" loading="lazy" />
-<img src="{{ url_for('static', filename='images/logos/canopy.png') }}" alt="Canopy" class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300" loading="lazy" />
-<img src="{{ url_for('static', filename='images/logos/lpc.png') }}" alt="Le Petit Chef" class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300" loading="lazy" />
-<img src="{{ url_for('static', filename='images/logos/outdoor-research.png') }}" alt="Outdoor Research" class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300" loading="lazy" />
-<img src="{{ url_for('static', filename='images/logos/edikted.png') }}" alt="Edikted" class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300" loading="lazy" />
-<img src="{{ url_for('static', filename='images/logos/vacation-renter.png') }}" alt="Vacation Renter" class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300" loading="lazy" />
-<img src="{{ url_for('static', filename='images/logos/alle.png') }}" alt="Alle" class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300" loading="lazy" />
-<img src="{{ url_for('static', filename='images/logos/client-2.png') }}" alt="TUSHY" class="h-7 md:h-8 w-auto max-w-[110px] shrink-0 object-contain opacity-50 grayscale brightness-0 invert hover:opacity-80 hover:grayscale-0 hover:brightness-100 hover:invert-0 transition-all duration-300" loading="lazy" />
-</div>
-</div>
-</div>
+<script>window.SM_V2_PAGE = "analytics";</script>
+{% set cta_label = "Book your free tracking audit" %}
+{% set cta_note = "Free audit, we fix it until it's verifiably correct" %}
+
+{# 1. Hero: numbers that don't match #}
+<section class="fr-hero" data-section="hero">
+  <div class="fr-wrap">
+    {{ v2.stars() }}
+    <h1 class="fr-display">Wrong data. Wrong decisions. <span class="fr-accent">We fix your tracking.</span></h1>
+    <p class="fr-lead">We audit your setup, build a measurement plan, set up tracking that matches reality and check it until the numbers add up. Data you can actually use to scale your ads. If it isn't verifiably correct, we keep fixing it.</p>
+    <div class="fr-hero-cta">
+      <a href="{{ url_for('main.schedule_a_call') }}" class="fr-btn fr-btn-block">{{ cta_label }}</a>
+      <p class="fr-scarcity"><span class="fr-dot"></span>{{ cta_note }}</p>
+    </div>
+
+    <div class="v2-match" aria-label="Example: one week of purchases in three tools, before and after a tracking fix">
+      <div class="v2-panel">
+        <div class="v2-panel-head"><p>Same week, three answers</p><span class="v2-tag is-bad">Don't match</span></div>
+        {% for name, val, pct, cls in [('Shopify', '1,000', 100, ''), ('GA4', '712', 71, 'is-or'), ('Meta', '1,284', 100, 'is-or')] %}
+        <div class="v2-row"><span>{{ name }}</span><div class="v2-bar"><i class="{{ cls }}" style="width:{{ pct if name != 'Meta' else 100 }}%"></i></div><em>{{ val }}</em></div>
+        {% endfor %}
+        <p class="v2-note">Purchases reported. Which one do you scale on?</p>
+      </div>
+      <div class="v2-arrow"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="v2-panel is-good">
+        <div class="v2-panel-head"><p>After the fix</p><span class="v2-tag is-ok">Lines up</span></div>
+        {% for name, val, pct in [('Shopify', '1,000', 100), ('GA4', '968', 97), ('Meta', '1,012', 100)] %}
+        <div class="v2-row"><span>{{ name }}</span><div class="v2-bar"><i class="is-green" style="width:{{ pct }}%"></i></div><em>{{ val }}</em></div>
+        {% endfor %}
+        <p class="v2-note">One story across every tool, so you can trust your ROAS.</p>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,.4);font-size:.78rem;margin:.9rem 0 0">Illustration of the kind of gaps we find in tracking audits.</p>
+  </div>
+  <div class="fr-wrap">
+    {{ v2.proofbar([('347+', 'tracking implementations'), ('217+', 'brands optimized'), ('100%', 'Job Success on Upwork')]) }}
+    {{ v2.logos() }}
+  </div>
 </section>
 
-<section class="py-24 bg-light-base" id="problem">
-<div class="content-narrow px-6">
-<h2 class="text-4xl md:text-6xl mb-16 text-center text-deep-charcoal">
-    Wrong <span class="text-primary">Data.</span> Wrong <span class="text-primary">Decisions.</span> You Can't Scale Your Ads.
-</h2>
-
-<div class="space-y-6 text-gray-700">
-<p class="text-lg leading-relaxed">Marketing analytics has one job. Give you accurate data. So you make the right decisions. So you can scale your ads.</p>
-<p class="text-lg leading-relaxed">Wrong data is wrong decisions. Every time.</p>
-<p class="text-lg leading-relaxed">Your GA4 doesn't match Google Ads or Meta. CAPI is broken or missing. Consent Mode kills your conversion data. You're spending more. But you can't trust the numbers. So you can't scale with confidence.</p>
-<p class="text-lg leading-relaxed">You're not broken. You're missing the right setup.</p>
-</div>
-
-<div class="space-y-6 text-gray-700">
-<p class="text-lg leading-relaxed">If that's you—mismatched numbers, broken CAPI, consent killing data—you're not doomed. You're missing the right setup. We fix that.</p>
-</div>
-
-<div class="mt-14 p-8 md:p-10 bg-white border border-gray-200 border-l-4 border-l-primary rounded-r-xl shadow-sm">
-<p class="text-deep-charcoal font-bold text-lg mb-0">Bottom line: you need data you can trust. To make the right decisions. To scale your ads. We audit your setup, fix what's wrong, and guarantee: if your tracking isn't verifiably correct after implementation, we fix it until it is.</p>
-</div>
-<div class="mt-12">
-<a class="w-full inline-flex items-center justify-center px-8 py-8 bg-primary text-white font-display text-2xl md:text-3xl font-black rounded-xl shadow-[0_20px_50px_rgba(255,77,0,0.3)] hover:scale-[1.02] transition-all" href="{{ url_for('main.schedule_a_call') }}">YES, I WANT ACCURATE TRACKING</a>
-<p class="mt-4 text-gray-500 text-sm font-bold uppercase tracking-widest text-center">We fix it until it's verifiably correct</p>
-</div>
-</div>
+{# 2. The problem #}
+<section class="fr-light" data-section="problem">
+  <div class="fr-wrap">
+    <div class="fr-light-head">
+      <p class="fr-eyebrow">Sound familiar?</p>
+      <h2 class="fr-display">Wrong data means <span class="fr-accent">you can't scale your ads</span></h2>
+      <p class="fr-lead">Analytics has one job: accurate data, so you make the right decisions, so you can scale. When the data is wrong, every decision after it is too.</p>
+    </div>
+    <div class="v2-split">
+      <div class="v2-pains">
+        {% for icon, text in [
+          ('compare_arrows', "<b>GA4 doesn't match Google Ads or Meta.</b> Every report tells a different story."),
+          ('link_off', "<b>CAPI is broken or missing.</b> Meta optimizes on half the conversions."),
+          ('cookie', "<b>Consent Mode quietly kills your data.</b> Conversions disappear after every banner update."),
+          ('trending_down', "<b>You spend more, but can't trust the numbers.</b> So you can't scale with confidence."),
+        ] %}
+        <div class="v2-pain"><span class="material-symbols-outlined">{{ icon }}</span><p>{{ text|safe }}</p></div>
+        {% endfor %}
+        <p style="margin:.6rem 0 0;font-weight:800;color:#1A1A1B;font-size:1.05rem">You're not broken. You're missing the right setup. We fix that.</p>
+      </div>
+      <div class="v2-stack">
+        {{ v2.frame(url_for('static', filename='images/blog/cro-audit-ga4-funnel-report.png'), 'GA4 funnel report from an audit', url='GA4 / funnel exploration') }}
+      </div>
+    </div>
+    {{ v2.cta(light=true, label="Yes, I want accurate tracking", note="We fix it until it's verifiably correct") }}
+  </div>
 </section>
 
-<section class="py-8 md:py-12 bg-light-base border-t border-gray-100">
-<div class="max-w-7xl mx-auto px-6">
-<div class="text-center mb-14 md:mb-20">
-<h2 class="text-3xl md:text-5xl font-display font-black text-deep-charcoal uppercase tracking-tighter">Proven Results in the Wild</h2>
-<p class="text-gray-500 font-bold uppercase tracking-widest text-sm mt-4">Real metrics from real brands we've worked with.</p>
-</div>
-<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-{% for slug, case in case_studies_list %}
-{% include '_case_study_card.html' %}
-{% endfor %}
-</div>
-<p class="text-center text-gray-500 font-bold uppercase tracking-widest text-sm mt-8">And many more…</p>
-</div>
+{# 3. How the data flows #}
+<section class="fr-light is-flat" data-section="data_flow">
+  <div class="fr-wrap">
+    <div class="fr-light-head">
+      <p class="fr-eyebrow">What we build</p>
+      <h2 class="fr-display">One clean setup. <span class="fr-accent">Every tool fed right.</span></h2>
+      <p class="fr-lead">Your store sends each event once, consent is respected, and every platform gets the same complete data. Browser and server-side, deduplicated.</p>
+    </div>
+    <div class="v2-flow">
+      <div class="v2-flow-col">
+        <div class="v2-node"><span class="material-symbols-outlined">storefront</span><div><b>Your store</b><small>Shopify, WooCommerce, WordPress, custom</small></div></div>
+        <div class="v2-node"><span class="material-symbols-outlined">verified_user</span><div><b>Consent banner</b><small>Consent Mode v2, Cookiebot, OneTrust</small></div></div>
+        <div class="v2-node"><span class="material-symbols-outlined">data_object</span><div><b>Data layer</b><small>Every ecommerce event, clean and complete</small></div></div>
+      </div>
+      <div class="v2-flow-arrow"><span class="material-symbols-outlined">double_arrow</span></div>
+      <div class="v2-node is-hub"><span class="material-symbols-outlined">hub</span><div><b>Google Tag Manager</b><small>Web and server-side containers. One place that sends every event once, to every tool, with the same IDs.</small></div></div>
+      <div class="v2-flow-arrow"><span class="material-symbols-outlined">double_arrow</span></div>
+      <div class="v2-flow-col">
+        <div class="v2-node"><span class="material-symbols-outlined">bar_chart</span><div><b>GA4 + BigQuery</b><small>Funnels, cohorts, LTV</small></div></div>
+        <div class="v2-node"><span class="material-symbols-outlined">ads_click</span><div><b>Google Ads</b><small>Enhanced conversions</small></div></div>
+        <div class="v2-node"><span class="material-symbols-outlined">share</span><div><b>Meta CAPI</b><small>Plus TikTok, Pinterest, LinkedIn</small></div></div>
+        <div class="v2-node"><span class="material-symbols-outlined">dashboard</span><div><b>Dashboards</b><small>ROAS, MER, CAC, LTV in Looker Studio</small></div></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="py-24 bg-white border-y border-gray-100" id="system">
-<div class="content-narrow px-6">
-<h2 class="text-4xl md:text-6xl mb-4 text-center text-deep-charcoal">Our Proven <span class="text-primary">Approach.</span></h2>
-<p class="text-center text-gray-500 font-bold uppercase tracking-widest text-sm mb-4">No randomness. No guesswork. Tracking that's accurate, consent-compliant, and built to scale.</p>
-<p class="text-center text-gray-600 max-w-2xl mx-auto mb-10">We audit, plan, build, verify, and then keep watching—so you get accurate, complete data and get flagged the moment anything goes off.</p>
-<div class="space-y-16">
-<div class="p-8 md:p-10 bg-light-base border border-gray-200 rounded-2xl relative">
-<div class="absolute -left-3 top-8 w-10 h-10 bg-primary rounded-full border-4 border-white flex items-center justify-center text-white font-black text-sm">1</div>
-<h3 class="text-2xl text-deep-charcoal mb-3 pl-8">Audit: Find What's Wrong &amp; What You Need</h3>
-<p class="text-gray-600 mb-0 pl-8">We audit your setup to find anything wrong and everything needed for you to get accurate, complete data. GA4, GTM, pixels, CAPI, consent—where do numbers diverge? Where is data missing? We pinpoint every gap.</p>
-</div>
-<div class="p-8 md:p-10 bg-light-base border border-gray-200 rounded-2xl relative">
-<div class="absolute -left-3 top-8 w-10 h-10 bg-primary rounded-full border-4 border-white flex items-center justify-center text-white font-black text-sm">2</div>
-<h3 class="text-2xl text-deep-charcoal mb-3 pl-8">Measurement Plan: What to Track &amp; Fix</h3>
-<p class="text-gray-600 mb-0 pl-8">We create a measurement plan—everything we need to track or fix so your data is accurate and complete. No guesswork. A clear roadmap before we touch a single tag.</p>
-</div>
-<div class="p-8 md:p-10 bg-light-base border border-gray-200 rounded-2xl relative">
-<div class="absolute -left-3 top-8 w-10 h-10 bg-primary rounded-full border-4 border-white flex items-center justify-center text-white font-black text-sm">3</div>
-<h3 class="text-2xl text-deep-charcoal mb-3 pl-8">Set Up Tracking</h3>
-<p class="text-gray-600 mb-0 pl-8">We implement GTM, GA4, CAPI, server-side, consent—on your stack. Shopify, WordPress, WooCommerce, or anything else. Every implementation built for accuracy and scale.</p>
-</div>
-<div class="p-8 md:p-10 bg-light-base border border-gray-200 rounded-2xl relative">
-<div class="absolute -left-3 top-8 w-10 h-10 bg-primary rounded-full border-4 border-white flex items-center justify-center text-white font-black text-sm">4</div>
-<h3 class="text-2xl text-deep-charcoal mb-3 pl-8">Verify &amp; Report</h3>
-<p class="text.gray-600 mb-0 pl-8">We verify every signal—GA4 vs Google Ads vs Meta—so you know your tracking is correct. You get dashboards and reporting on clean data. ROAS, MER, CAC, LTV. We validate until the numbers add up.</p>
-</div>
-<div class="p-8 md:p-10 bg-light-base border border-gray-200 rounded-2xl relative">
-<div class="absolute -left-3 top-8 w-10 h-10 bg-primary rounded-full border-4 border-white flex items-center justify-center text-white font-black text-sm">5</div>
-<h3 class="text-2xl text-deep-charcoal mb-3 pl-8">24/7 Tracing Monitor</h3>
-<p class="text-gray-600 mb-0 pl-8">We use our 24/7 tracing monitor to flag anything that's off—platform data, data layers, consent, attribution. You get alerted when something breaks so we can fix it before it costs you.</p>
-</div>
-</div>
-<div class="mt-14 p-8 md:p-10 bg-white border border-gray-200 border-l-4 border-l-primary rounded-r-xl shadow-sm">
-<p class="text-deep-charcoal font-bold text-lg mb-0"><strong class="text-primary">Verifiable accuracy guarantee.</strong> If after implementation your tracking is not verifiably correct and usable for decision-making, we fix it until it is. No handover, no half-working setups.</p>
-</div>
-<div class="mt-16 text-center">
-<a class="w-full inline-flex items-center justify-center px-8 py-8 bg-primary text-white font-display text-2xl md:text-3xl font-black rounded-xl shadow-[0_20px_50px_rgba(255,77,0,0.3)] hover:scale-[1.02] transition-all" href="{{ url_for('main.schedule_a_call') }}">GET THE TRACKING AUDIT</a>
-<p class="mt-4 text-gray-500 text-sm font-bold uppercase tracking-widest">We'll align on scope and next steps on the call</p>
-</div>
-</div>
+{# 4. Process + monitor #}
+<section class="fr-dark is-glow" id="system" data-section="process" style="border-top:0">
+  <div class="fr-wrap">
+    <div class="fr-dark-head">
+      <p class="fr-eyebrow">Our approach</p>
+      <h2 class="fr-display">Audit. Build. Verify. <span class="fr-accent">Keep watching.</span></h2>
+      <p class="fr-lead">Accurate, consent-compliant tracking that's built to scale, and flagged the moment anything goes off.</p>
+    </div>
+    <div class="v2-two">
+      <div class="fr-timeline">
+        {% for title, text in [
+          ('Audit: find what is wrong', "GA4, GTM, pixels, CAPI and consent. Where do the numbers split? Where is data missing? We pinpoint every gap."),
+          ('Measurement plan', "Everything we need to track or fix, written down. A clear roadmap before we touch a single tag."),
+          ('Set up tracking', "GTM, GA4, CAPI, server-side and consent, built in your stack and made for accuracy and scale."),
+          ('Verify and report', "We check every signal, store vs GA4 vs Google Ads vs Meta, until the numbers add up. Then dashboards on clean data: ROAS, MER, CAC, LTV."),
+          ('24/7 tracing monitor', "Our monitor watches platform data, data layers, consent and attribution, and alerts us when something breaks, so we fix it before it costs you."),
+        ] %}
+        <div class="fr-tl-item"><span class="fr-tl-num">{{ loop.index }}</span><div><h3>{{ title }}</h3><p>{{ text }}</p></div></div>
+        {% endfor %}
+      </div>
+      <div class="v2-sticky-col v2-stack">
+        <div class="v2-alert" aria-label="Example alert from the tracing monitor">
+          <div class="v2-alert-head"><span class="ico"><span class="material-symbols-outlined">monitor_heart</span></span><div><b>Tracing monitor</b><small>Example alert</small></div></div>
+          <div class="v2-alert-msg"><b>Meta purchases down 38%</b> vs the last 7 days, while Shopify orders are flat. The purchase event stopped firing after a theme update.</div>
+          <ul class="v2-alert-list">
+            <li><span class="material-symbols-outlined ok">check_circle</span>GA4 purchases match Shopify</li>
+            <li><span class="material-symbols-outlined ok">check_circle</span>Consent Mode signals OK</li>
+            <li><span class="material-symbols-outlined bad">error</span>Meta CAPI purchase event missing</li>
+          </ul>
+        </div>
+        {{ v2.frame(url_for('static', filename='images/blog/cro-audit-ga4-product-performance.png'), 'GA4 product performance report', url='GA4 / product performance') }}
+      </div>
+    </div>
+    <div class="v2-guarantee">
+      <span class="material-symbols-outlined">verified</span>
+      <div><b>Verifiable accuracy guarantee.</b><p>If your tracking isn't verifiably correct and usable for decisions after we implement it, we fix it until it is. No handover of half-working setups.</p></div>
+    </div>
+    {{ v2.cta(label="Get the tracking audit", note="We'll align on scope and next steps on the call") }}
+  </div>
 </section>
 
-<section class="py-24 bg-white border-t border-gray-100" id="what-we-use">
-<div class="content-narrow px-6">
-<h2 class="text-4xl md:text-5xl mb-4 text-center text-deep-charcoal">What Goes Into <span class="text-primary">Your Analytics.</span></h2>
-<p class="text-center text-gray-500 font-bold uppercase tracking-widest text-sm mb-14">The full stack behind every engagement. No shortcuts. Built for you.</p>
-<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-<div class="p-6 bg-light-base border border-gray-200 rounded-2xl text-center">
-<h4 class="text-lg font-black text-deep-charcoal uppercase mb-2">Google Tag Manager</h4>
-<p class="text-gray-600 text-sm mb-0">Web and server-side GTM. Full setups, upgrades, and audits. E-commerce data layers, cross-domain tracking, and deep debugging so every tag fires correctly.</p>
-</div>
-<div class="p-6 bg-light-base border border-gray-200 rounded-2xl text-center">
-<h4 class="text-lg font-black text-deep-charcoal uppercase mb-2">GA4 &amp; BigQuery</h4>
-<p class="text-gray-600 text-sm mb-0">Full GA4 implementations, health checks, and UA-to-GA4 migrations. Enhanced e-commerce, custom events, funnel analysis, and BigQuery linking for CLTV, cohorts, and attribution.</p>
-</div>
-<div class="p-6 bg-light-base border border-gray-200 rounded-2xl text-center">
-<h4 class="text-lg font-black text-deep-charcoal uppercase mb-2">Ad Platform Tracking</h4>
-<p class="text-gray-600 text-sm mb-0">Google Ads enhanced conversions (browser + server). Meta Pixel and Conversions API v2 with advanced matching and deduplication. LinkedIn, TikTok, Pinterest, Microsoft Ads. Offline conversion imports where needed.</p>
-</div>
-<div class="p-6 bg-light-base border border-gray-200 rounded-2xl text-center">
-<h4 class="text-lg font-black text-deep-charcoal uppercase mb-2">Consent &amp; Privacy</h4>
-<p class="text-gray-600 text-sm mb-0">Consent Mode v2 and CMP integrations (Cookiebot, OneTrust, custom). Compliant tracking without killing conversion data.</p>
-</div>
-<div class="p-6 bg-light-base border border-gray-200 rounded-2xl text-center">
-<h4 class="text-lg font-black text-deep-charcoal uppercase mb-2">Dashboards &amp; Reporting</h4>
-<p class="text-gray-600 text-sm mb-0">Custom Looker Studio dashboards for GA4, ads, CRM, Shopify. Blended reporting for ROAS, MER, CAC, LTV. BigQuery pipelines for scalable reporting. Executive-ready dashboards with automated delivery.</p>
-</div>
-<div class="p-6 bg-light-base border border-gray-200 rounded-2xl text-center">
-<h4 class="text-lg font-black text-deep-charcoal uppercase mb-2">Platforms</h4>
-<p class="text-gray-600 text-sm mb-0">Shopify (checkout, subscriptions, GA4, GTM, CAPI), WooCommerce, WordPress. SPAs and custom builds (React, Next.js). We plug into your stack.</p>
-</div>
-</div>
-</div>
+{# 5. Stack #}
+<section class="fr-light" data-section="what_we_use">
+  <div class="fr-wrap">
+    <div class="fr-light-head">
+      <p class="fr-eyebrow">What goes into your analytics</p>
+      <h2 class="fr-display">The full stack. <span class="fr-accent">Built for you.</span></h2>
+    </div>
+    <div class="v2-tiles">
+      {% for icon, title, text, tags in [
+        ('sell', 'Google Tag Manager', 'Web and server-side GTM: full setups, upgrades and audits. Ecommerce data layers, cross-domain tracking and deep debugging, so every tag fires right.', ['Web', 'Server-side', 'Data layer']),
+        ('bar_chart', 'GA4 and BigQuery', 'Full GA4 setups and health checks. Enhanced ecommerce, custom events, funnels, and BigQuery for LTV, cohorts and attribution.', ['GA4', 'BigQuery', 'Funnels']),
+        ('ads_click', 'Ad platform tracking', 'Google Ads enhanced conversions, Meta Pixel and Conversions API with advanced matching and deduplication, and offline conversions where needed.', ['Google Ads', 'Meta CAPI', 'TikTok', 'Pinterest']),
+        ('verified_user', 'Consent and privacy', 'Consent Mode v2 and your consent banner set up to stay compliant without throwing away conversion data.', ['Consent Mode v2', 'Cookiebot', 'OneTrust']),
+        ('dashboard', 'Dashboards and reporting', 'Looker Studio dashboards across GA4, ads, CRM and Shopify. Blended ROAS, MER, CAC and LTV, delivered automatically.', ['Looker Studio', 'ROAS', 'MER']),
+        ('devices', 'Any platform', 'Shopify (checkout, subscriptions), WooCommerce, WordPress, and custom builds like React and Next.js.', ['Shopify', 'WooCommerce', 'Next.js']),
+      ] %}
+      <div class="v2-tile">
+        <div class="v2-tile-ico"><span class="material-symbols-outlined">{{ icon }}</span></div>
+        <h3>{{ title }}</h3>
+        <p>{{ text }}</p>
+        <div class="tags">{% for t in tags %}<span>{{ t }}</span>{% endfor %}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {{ v2.cta(light=true, label=cta_label, note=cta_note) }}
+  </div>
 </section>
 
-<section class="py-24 bg-light-base border-t border-gray-100" id="working-with">
-<div class="content-narrow px-6">
-<h2 class="text-4xl md:text-5xl mb-6 text-center text-deep-charcoal">What <span class="text-primary">You Can Expect.</span></h2>
-<p class="text-center text-gray-600 mb-14 max-w-2xl mx-auto">Seamless. Transparent. You're informed, involved, and empowered. No surprises.</p>
-<div class="grid md:grid-cols-2 gap-8 md:gap-12">
-<div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
-<h3 class="text-xl font-black text-deep-charcoal uppercase mb-5 flex items-center justify-center md:justify-start gap-3 text-center md:text-left"><span class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary">chat</span></span>Clear Communication</h3>
-<ul class="space-y-4 text-gray-600">
-<li><strong class="text-deep-charcoal">Real-time updates:</strong> Notifications on task completion and progress. You always know where things stand.</li>
-<li><strong class="text-deep-charcoal">Dedicated Slack:</strong> One channel. All key people. Collaboration is easy for you.</li>
-<li><strong class="text-deep-charcoal">Weekly wrap-ups:</strong> Friday summaries. What's done. What's next. Short and clear.</li>
-</ul>
-</div>
-<div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
-<h3 class="text-xl font-black text-deep-charcoal uppercase mb-5 flex items-center justify-center md:justify-start gap-3 text-center md:text-left"><span class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary">groups</span></span>Collaborative Planning</h3>
-<ul class="space-y-4 text-gray-600">
-<li><strong class="text-deep-charcoal">Scheduled meetings:</strong> Bi-weekly or monthly. Alignment. Your questions answered.</li>
-<li><strong class="text-deep-charcoal">Transparency through data:</strong> Every decision on verifiable data. You see what works. What doesn't. No sugarcoating.</li>
-<li><strong class="text-deep-charcoal">Actionable insights:</strong> Key metrics. Frequent updates. You make data-driven decisions. With full visibility.</li>
-</ul>
-</div>
-</div>
-</div>
+{# 6. About #}
+<section class="fr-dark" id="about" data-section="about" style="border-top:0">
+  <div class="fr-wrap">
+    {{ v2.about("I run Sparksmetrics. Every A/B test we run depends on data you can trust, so we build analytics the way we need it ourselves: accurate, complete and checked against reality.", [('347+','tracking implementations'),('217+','brands optimized'),('104','clients in 20+ countries'),('100%','Job Success on Upwork')]) }}
+    {{ v2.cta(label="Book a call with me", note=cta_note) }}
+  </div>
 </section>
 
-<section class="py-16 md:py-20 bg-white border-t border-gray-100">
-<div class="content-narrow px-6 text-center">
-<h2 class="text-3xl md:text-5xl font-display font-black uppercase tracking-tighter text-deep-charcoal mb-10 md:mb-12 text-center">The Evidence Is <span class="text-primary">Inescapable.</span></h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-left">
-<div class="bg-light-base p-6 md:p-7 rounded-2xl border border-gray-200 shadow-sm">
-<span class="block text-5xl md:text-6xl font-black text-deep-charcoal mb-1 leading-none text-center">347+</span>
-<p class="text-xs font-bold uppercase tracking-widest text-primary mb-3 text-center">Tracking Implementations</p>
-<p class="text-gray-600 text-sm md:text-base leading-relaxed mb-0">We've built and fixed tracking for brands of every size. GA4, GTM, CAPI, server-side. You get that depth working for you.</p>
-</div>
-<div class="bg-light-base p-6 md:p-7 rounded-2xl border border-gray-200 shadow-sm">
-<span class="block text-5xl md:text-6xl font-black text-deep-charcoal mb-1 leading-none whitespace-nowrap text-center">100%</span>
-<p class="text-xs font-bold uppercase tracking-widest text-primary mb-3 text-center">Accuracy Guarantee</p>
-<p class="text-gray-600 text-sm md:text-base leading-relaxed mb-0">We don't hand over half-working setups. If your tracking isn't verifiably correct and usable for decision-making after implementation, we fix it until it is.</p>
-</div>
-</div>
-</div>
+{# 7. Reviews + cases #}
+<section class="fr-light" id="reviews" data-section="reviews">
+  <div class="fr-wrap">
+    {{ v2.reviews([
+      "Stijn is very knowledgeable about Google Analytics and was very helpful in sorting out discrepancies in our numbers.",
+      "Stijn helped us build event tracking in GTM and reporting in GA4. He was extremely knowledgeable and creative to find solutions for all of our unique requests, and had the patience to guide us and answer all of our questions.",
+      "Stijn was a star with helping us with a serious tracking issue and saved us hundreds of dollars! Thank you again.",
+    ]) }}
+    <div class="fr-light-head" style="margin-top:4.5rem">
+      <p class="fr-eyebrow">Case studies</p>
+      <h2 class="fr-display">Proven results <span class="fr-accent">in the wild</span></h2>
+    </div>
+    {{ v2.cases(3) }}
+    {{ v2.cta(light=true, label=cta_label, note=cta_note) }}
+  </div>
 </section>
 
-<section class="py-20 md:py-24 bg-light-base border-t border-gray-100 {{ 'sm-temporarily-hidden' if 'analytics_video_testimonials' in temporarily_hidden else '' }}">
-<div class="max-w-7xl mx-auto px-6">
-<div class="text-center mb-14">
-<h2 class="text-3xl md:text-5xl font-display font-black text-deep-charcoal uppercase tracking-tighter">The Results of Accurate Tracking</h2>
-<p class="text-gray-500 font-bold uppercase tracking-widest text-sm mt-4">Direct feedback from brands we've worked with.</p>
-</div>
-{% with quotes = ['Stijn is very knowledgeable about google analytics and was very helpful in sorting out discrepancies in our numbers.', 'Stijn helped us build event tracking in GTM and reporting in GA4, he was extremely knowledgeable and creative to find solutions for all of our unique requests and had the patience to guide us and answer all of our questions.', 'Stijn was a star with helping us with a serious tracking issue and saved us hundreds of dollars! Thank you again'] %}{% include "includes/_client_quotes.html" %}{% endwith %}
-</div>
-</section>
+{# 8. FAQ #}
+{{ v2.faq([
+  ('What do you check in the free tracking audit?', "We compare your store, GA4 and ad platform numbers, and check GTM, pixels, CAPI and consent. You see where the data goes wrong and what to fix first."),
+  ('Which tools and platforms do you work with?', "GTM (web and server-side), GA4 and BigQuery, Google Ads, Meta, TikTok, Pinterest, LinkedIn and Microsoft Ads, and Consent Mode v2 with Cookiebot, OneTrust or a custom banner. On Shopify, WooCommerce, WordPress and custom builds like React and Next.js."),
+  ('Do we need server-side tracking?', "Not always. If ad blockers, consent or browser limits cost you a real share of your conversions, server-side tracking and CAPI help win part of it back. The audit shows whether it's worth it for you."),
+  ('Will our tracking stay compliant?', "Yes. We set up Consent Mode v2 and your consent banner so you only track what visitors allow, without losing more data than you have to."),
+  ("What does 'verifiably correct' mean?", "After setup we compare every signal: store vs GA4 vs Google Ads vs Meta. If the numbers don't line up and aren't usable for decisions, we keep fixing until they are."),
+  ('Do we have to switch tools?', "No. We plug into the stack you already have and fix what's there before adding anything new."),
+]) }}
 
-<section class="py-24 bg-light-base" id="proof">
-<div class="content-narrow px-6">
-<h2 class="text-4xl md:text-6xl mb-12 text-center text-deep-charcoal">Why This Works <span class="text-primary">for You.</span></h2>
-<div class="grid md:grid-cols-2 gap-8">
-<div class="bg-white p-8 rounded-2xl border border-gray-200 text-center">
-<h4 class="text-xl font-black text-deep-charcoal mb-3 uppercase">Verifiable Accuracy Guarantee</h4>
-<p class="text-gray-600 text-base mb-0">If after implementation your tracking is not verifiably correct and usable for decision-making, we fix it until it is. No handover, no half-working setups.</p>
-</div>
-<div class="bg-white p-8 rounded-2xl border border-gray-200 text-center">
-<h4 class="text-xl font-black text-deep-charcoal mb-3 uppercase">Deep Experience in GA4, GTM &amp; CAPI</h4>
-<p class="text-gray-600 text-base mb-0">Tracking understood inside out. GA4, GTM, CAPI, consent, attribution. Every implementation built for accuracy and scale. Your results show it.</p>
-</div>
-<div class="bg-white p-8 rounded-2xl border border-gray-200 text-center">
-<h4 class="text-xl font-black text-deep-charcoal mb-3 uppercase">Honest &amp; Transparent</h4>
-<p class="text-gray-600 text-base mb-0">Trust through honesty. You get clear communication. What's working. What isn't. No sugarcoating.</p>
-</div>
-<div class="bg-white p-8 rounded-2xl border border-gray-200 text-center">
-<h4 class="text-xl font-black text-deep-charcoal mb-3 uppercase">Focused on Communication</h4>
-<p class="text-gray-600 text-base mb-0">Real-time updates. Dedicated Slack. Weekly wrap-ups. You're always in the loop. Bi-weekly or monthly alignment. You stay locked in.</p>
-</div>
-</div>
-</div>
-</section>
+{# 9. Final CTA #}
+{{ v2.final("Ready to trust your numbers?", "Data you can <span class=\"fr-accent\">scale on.</span>", "Book a call. We'll audit your tracking and set up data you can trust: accurate, consent-compliant and built for decisions.", label=cta_label, note="No pitch, just a clear next step for your data") }}
 
-<section class="py-24 bg-light-base border-t border-gray-100" id="cta">
-<div class="content-narrow px-6 text-center">
-<h2 class="text-4xl md:text-6xl mb-8 text-deep-charcoal text-center">Ready to Stop <span class="text-primary">Guessing?</span></h2>
-<p class="text-xl text-gray-600 mb-10">Schedule a call. Or email us. We'll audit your tracking and set up data you can trust. Accurate. Consent-compliant. Built for decision-making and scaling your ads.</p>
-<a class="w-full inline-flex items-center justify-center px-10 py-10 bg-primary text-white font-display text-2xl md:text-3xl font-black rounded-2xl shadow-[0_25px_60px_rgba(255,77,0,0.4)] hover:scale-105 transition-all" href="{{ url_for('main.schedule_a_call') }}">SCHEDULE A TRACKING CALL</a>
-<p class="mt-4 text-gray-500 font-bold uppercase tracking-widest text-sm">No pitch—just a clear next step for your data</p>
-</div>
-</section>
+{{ v2.sticky(desk="Free tracking audit · no pitch", btn_m="Book an audit", btn_d=cta_label) }}
+{% endblock %}
+{% block body_end %}
+<script src="{{ url_for('static', filename='js/sm-v2.js') }}?v=2" defer></script>
 {% endblock %}
