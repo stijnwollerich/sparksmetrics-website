@@ -3680,6 +3680,109 @@ def apply_cro_audit():
     return jsonify({"success": True, "qualified": qualified})
 
 
+@main_bp.route("/free-redesign/")
+@main_bp.route("/free-redesign")
+def free_redesign_landing():
+    """Free product page redesign offer: qualifying form, qualified brands book a call.
+
+    No automation: the application only goes to Spark leads / Brevo / Slack, the team
+    makes the redesign by hand before the call.
+    """
+    from app.services.spark_experiments import get_website_experiments
+
+    return render_template(
+        "landing_pages/free_redesign.html",
+        spark_experiments=get_website_experiments(),
+        spark_experiments_configured=spark_backend.enabled(),
+        revenue_options=APPLY_REVENUE_OPTIONS,
+    )
+
+
+@main_bp.route("/apply-free-redesign", methods=["POST"])
+def apply_free_redesign():
+    """Application from /free-redesign. qualified=True when revenue is $100k+/month."""
+    if _rate_limited("apply_free_redesign", per_ip=20):
+        return _too_many_requests()
+    data = request.get_json(silent=True) or {}
+    fname = (data.get("fname") or "").strip()[:80]
+    email = (data.get("email") or "").strip()[:200]
+    website_url = (data.get("website_url") or "").strip()[:500]
+    pdp_url = (data.get("pdp_url") or "").strip()[:500]
+    revenue = (data.get("monthly_revenue") or "").strip()
+    form_page_url = _ingest_form_page_url(data)
+
+    revenue_map = {k: (label, ok) for k, label, ok in APPLY_REVENUE_OPTIONS}
+
+    if revenue not in revenue_map:
+        return jsonify({"success": False, "error": "Please pick your monthly revenue"}), 400
+    if not website_url:
+        return jsonify({"success": False, "error": "Store URL required"}), 400
+    if not fname:
+        return jsonify({"success": False, "error": "First name required"}), 400
+    if not email or not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", email):
+        return jsonify({"success": False, "error": "Invalid email"}), 400
+
+    qualified = revenue_map[revenue][1]
+    website_url = _normalize_shopify_url(website_url) or website_url
+    parts = [
+        f"qualified: {'yes' if qualified else 'no'}",
+        f"revenue: {revenue_map[revenue][0]}",
+    ]
+    if pdp_url:
+        parts.append(f"product page: {pdp_url}")
+    business_stage = " | ".join(parts)
+
+    event_id = (data.get("event_id") or "").strip()[:100] or None
+
+    # Local preview: never write test applications to Spark, Brevo, Slack or Meta.
+    host = (request.host or "").split(":")[0]
+    if host in ("localhost", "127.0.0.1"):
+        current_app.logger.info("apply-free-redesign dry run (localhost): %s %s %s", fname, email, business_stage)
+        return jsonify({"success": True, "qualified": qualified, "dry_run": True})
+
+    if qualified:
+        _send_meta_capi_event(
+            "Lead",
+            event_id=event_id,
+            email=email,
+            first_name=fname,
+            source_url=form_page_url or request.referrer,
+            custom_data={"content_name": "free_redesign_application", "revenue_band": revenue},
+        )
+
+    _save_lead(
+        fname,
+        email,
+        "free_redesign_application",
+        resource_slug=None,
+        website_url=website_url,
+        form_page_url=form_page_url,
+        business_stage=business_stage,
+        skip_background_cro_scan=True,
+        enroll_nurture_override=False,
+    )
+    _sync_lead_to_brevo(
+        fname,
+        email,
+        "free_redesign_application",
+        resource_slug=None,
+        business_stage=business_stage,
+        website_url=website_url,
+    )
+    _notify_slack_lead(
+        fname,
+        email,
+        "free_redesign_application",
+        resource_slug=None,
+        business_stage=business_stage,
+        website_url=website_url,
+        slack_headline=(
+            "*Free redesign application: QUALIFIED*" if qualified else "*Free redesign application: not qualified*"
+        ),
+    )
+    return jsonify({"success": True, "qualified": qualified})
+
+
 CHAT_INBOX = "stijn@sparksmetrics.com"
 
 

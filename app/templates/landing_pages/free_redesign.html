@@ -1,0 +1,1129 @@
+{% extends "base.html" %} {% block title %}Free Product Page Redesign for Shopify Brands | Sparksmetrics{% endblock %} {% block meta_description %}We redesign your best-selling product page for free, mobile and desktop, built on 352+ A/B tests. For Shopify brands doing $100k+ a month. 5 spots a month.{% endblock %} {% block og_title %}We'll redesign your product page for free | Sparksmetrics{% endblock %} {% block og_description %}A conversion-focused redesign of your best-selling product page, built on 352+ A/B tests. For Shopify brands doing $100k+ a month.{% endblock %} {% block
+twitter_title %}We'll redesign your product page for free | Sparksmetrics{% endblock %} {% block twitter_description %}A conversion-focused redesign of your best-selling product page, built on 352+ A/B tests. For Shopify brands doing $100k+ a month.{% endblock %} {% block primary_bar %}{% endblock %}
+{% block header %}
+<header class="fr-header">
+  <div class="fr-wrap fr-header-in">
+    <a href="{{ url_for('main.index') }}" class="fr-logo" aria-label="Sparksmetrics home">
+      <span class="fr-logo-mark">S</span><span class="fr-logo-word">Sparksmetrics</span>
+    </a>
+    <a href="#apply" data-scroll-apply class="fr-btn fr-btn-sm">Check if I qualify</a>
+  </div>
+</header>
+{% endblock %}
+{% block footer %}
+<footer class="fr-footer">
+  <div class="fr-wrap fr-footer-in">
+    <p>&copy; {{ now().year }} Sparksmetrics, ecommerce CRO agency &middot; Heuvel 23, 5492&nbsp;AC Sint&#8209;Oedenrode, the Netherlands</p>
+    <p class="fr-footer-links">
+      <a href="{{ url_for('main.privacy_policy') }}">Privacy Policy</a>
+      <a href="{{ url_for('main.terms_of_service') }}">Terms of Service</a>
+    </p>
+  </div>
+</footer>
+{% endblock %} {% block audit_bar %}{% endblock %}
+{% block head_extras %}
+<meta name="robots" content="noindex, follow" />
+<style>
+  :root { --or:#FF4D00; --or-soft:rgba(255,77,0,.14); --ink:#1A1A1B; --ink-2:#232326; --ink-3:#2c2c30; --base:#F9F9FB; --line:rgba(255,255,255,.1); --muted:rgba(255,255,255,.62); }
+  body.fr-body { background:var(--ink); color:#fff; }
+  .fr-wrap { max-width:72rem; margin:0 auto; padding:0 16px; }
+  @media (min-width:640px){ .fr-wrap { padding:0 24px; } }
+  .fr-display { font-family:Lexend, sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:-.035em; line-height:1.02; margin:0; }
+  .fr-accent { color:var(--or); }
+  .fr-eyebrow { font-size:11px; font-weight:800; letter-spacing:.3em; text-transform:uppercase; color:var(--or); margin:0 0 .9rem; }
+  .fr-lead { color:var(--muted); font-size:1.05rem; line-height:1.65; margin:0; }
+  @media (min-width:768px){ .fr-lead { font-size:1.15rem; } }
+
+  /* Header */
+  .fr-header { position:sticky; top:0; z-index:100; background:rgba(26,26,27,.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .fr-header-in { height:64px; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .fr-logo { display:flex; align-items:center; gap:.55rem; text-decoration:none; }
+  .fr-logo-mark { width:34px; height:34px; background:var(--or); border-radius:6px; transform:rotate(3deg); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:1.15rem; }
+  .fr-logo-word { font-family:Lexend, sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:-.04em; font-size:1.05rem; color:#fff; }
+  @media (max-width:380px){ .fr-logo-word { display:none; } }
+
+  /* Buttons */
+  .fr-btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; background:var(--or); color:#fff !important; font-weight:800; font-size:1.08rem; border-radius:999px; min-height:60px; padding:0 2.2rem; text-decoration:none; box-shadow:0 14px 40px rgba(255,77,0,.35); transition:transform .15s, filter .15s; border:0; cursor:pointer; }
+  .fr-btn:hover { transform:translateY(-1px); filter:brightness(1.07); }
+  .fr-btn-sm { min-height:42px; padding:0 1.1rem; font-size:.88rem; box-shadow:none; white-space:nowrap; }
+  .fr-btn-block { width:100%; max-width:30rem; }
+  .fr-scarcity { display:flex; align-items:center; justify-content:center; gap:.55rem; color:var(--muted); font-size:.9rem; margin:1rem 0 0; }
+  .fr-dot { width:8px; height:8px; border-radius:50%; background:var(--or); position:relative; flex-shrink:0; }
+  .fr-dot::after { content:""; position:absolute; inset:-4px; border-radius:50%; background:var(--or); opacity:.35; animation:frPulse 1.8s ease-out infinite; }
+  @keyframes frPulse { 0%{ transform:scale(.6); opacity:.5 } 100%{ transform:scale(1.8); opacity:0 } }
+
+  /* Hero */
+  .fr-hero { position:relative; overflow:hidden; padding:1.8rem 0 3rem; text-align:center; background:radial-gradient(ellipse 70% 55% at 50% 62%, rgba(255,77,0,.2), transparent 70%), var(--ink); }
+  .fr-stars { display:inline-flex; align-items:center; gap:.5rem; color:var(--muted); font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.9rem; }
+  .fr-stars .material-symbols-outlined { color:var(--or); font-size:1.05rem; }
+  .fr-hero h1 { font-size:clamp(2rem, 1rem + 3.4vw, 3.5rem); max-width:21ch; margin:0 auto; }
+  .fr-free { position:relative; display:inline-block; color:var(--or); }
+  .fr-worth { position:absolute; right:-.5em; bottom:-1.25em; transform:rotate(-7deg); font-family:Inter, sans-serif; font-weight:800; font-size:clamp(.7rem, .5rem + .6vw, 1rem); letter-spacing:0; text-transform:none; color:var(--or); border:2px solid var(--or); border-radius:8px; padding:.08em .45em; background:var(--ink); white-space:nowrap; }
+  .fr-worth s { text-decoration-thickness:2px; }
+  .fr-hero .fr-lead { max-width:38rem; margin:1.3rem auto 0; }
+  .fr-hero-cta { margin-top:1.6rem; }
+  .fr-hero-cta .fr-btn { max-width:24rem; }
+  .fr-proofbar { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin:2.2rem auto 0; max-width:40rem; }
+  .fr-proofbar span { border:1px solid var(--line); background:rgba(255,255,255,.04); border-radius:999px; padding:.4rem .9rem; font-size:.85rem; color:var(--muted); }
+  .fr-proofbar b { color:#fff; }
+
+  /* Results */
+  .fr-results { display:grid; gap:14px; margin-top:2.6rem; text-align:left; }
+  @media (min-width:768px){ .fr-results { grid-template-columns:repeat(3,1fr); } }
+  .fr-result { background:#fff; border:1px solid #e9e9f0; border-radius:22px; padding:1.5rem; display:flex; flex-direction:column; }
+  .fr-result b { font-family:Lexend, sans-serif; font-weight:900; color:var(--or); font-size:clamp(2.4rem, 1.6rem + 2vw, 3.2rem); letter-spacing:-.04em; line-height:1; }
+  .fr-result .metric { font-weight:800; color:var(--ink); margin:.5rem 0 .2rem; }
+  .fr-result .who { font-size:.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#9ca3af; margin:0 0 .9rem; }
+  .fr-result p { margin:0; color:#4b5563; line-height:1.6; font-size:.95rem; flex:1; }
+  .fr-result a { margin-top:1rem; color:var(--or); font-weight:800; font-size:.92rem; text-decoration:none; }
+  .fr-wins { margin-top:14px; background:var(--ink); color:#fff; border-radius:22px; padding:1.5rem; text-align:left; }
+  .fr-wins h3 { margin:0 0 1rem; font-size:1.05rem; font-weight:800; }
+  .fr-wins h3 span { color:var(--or); }
+  .fr-wins ul { list-style:none; margin:0; padding:0; display:grid; gap:0; }
+  @media (min-width:768px){ .fr-wins ul { grid-template-columns:repeat(2,1fr); column-gap:2rem; } }
+  .fr-wins li { display:flex; justify-content:space-between; gap:1rem; padding:.7rem 0; border-bottom:1px solid var(--line); font-size:.95rem; color:var(--muted); }
+  .fr-wins li b { color:#fff; white-space:nowrap; }
+  .fr-wins li b em { font-style:normal; color:var(--or); margin-left:.5rem; }
+  .fr-upwork { display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.6rem 1.2rem; margin-top:1rem; color:#4b5563; font-size:.92rem; }
+  .fr-upwork b { color:var(--ink); }
+  .fr-upwork .sep { width:4px; height:4px; border-radius:50%; background:#cbd5e1; }
+
+  .fr-fan { position:relative; height:300px; margin:2.4rem auto 0; }
+  @media (min-width:768px){ .fr-fan { height:400px; } }
+  .fr-fan .fr-phone { position:absolute; left:50%; bottom:0; }
+  .fr-fan .f4 { transform:translateX(-50%); z-index:5; }
+  .fr-fan .f3 { transform:translateX(-50%) translateX(-88%) rotate(-5deg) translateY(12px) scale(.9); z-index:4; }
+  .fr-fan .f5 { transform:translateX(-50%) translateX(88%) rotate(5deg) translateY(12px) scale(.9); z-index:4; }
+  .fr-fan .f2 { transform:translateX(-50%) translateX(-170%) rotate(-10deg) translateY(36px) scale(.8); z-index:3; }
+  .fr-fan .f6 { transform:translateX(-50%) translateX(170%) rotate(10deg) translateY(36px) scale(.8); z-index:3; }
+  .fr-fan .f1 { transform:translateX(-50%) translateX(-245%) rotate(-14deg) translateY(66px) scale(.7); z-index:2; }
+  .fr-fan .f7 { transform:translateX(-50%) translateX(245%) rotate(14deg) translateY(66px) scale(.7); z-index:2; }
+  @media (max-width:1100px){ .fr-fan .f1, .fr-fan .f7 { display:none; } }
+  @media (max-width:767px){ .fr-fan .f3 { transform:translateX(-50%) translateX(-72%) rotate(-8deg) translateY(16px) scale(.86); } .fr-fan .f5 { transform:translateX(-50%) translateX(72%) rotate(8deg) translateY(16px) scale(.86); } .fr-fan .f2, .fr-fan .f6 { display:none; } }
+  .fr-fan-cta { position:relative; z-index:5; padding:0 16px; }
+
+  .fr-phone { width:150px; height:310px; border-radius:26px; border:5px solid #0c0c0d; background:#fff; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); }
+  .fr-phone img { width:100%; height:auto; display:block; }
+  @media (min-width:768px){ .fr-phone { width:190px; height:390px; border-radius:32px; border-width:6px; } }
+
+  .fr-logos { display:grid; grid-template-columns:repeat(2,1fr); gap:1.6rem 1rem; max-width:56rem; margin:2.6rem auto 0; align-items:center; }
+  @media (min-width:768px){ .fr-logos { grid-template-columns:repeat(4,1fr); } }
+  .fr-logo-item { display:flex; flex-direction:column; align-items:center; gap:.7rem; }
+  .fr-logo-img { height:56px; display:flex; align-items:center; justify-content:center; }
+  .fr-logos img { max-height:40px; max-width:140px; width:auto; margin:0 auto; filter:brightness(0) invert(1); opacity:.9; }
+  .fr-logos img.is-wide { max-height:56px; max-width:170px; }
+  .fr-logo-item span { display:inline-block; font-size:.72rem; font-weight:600; color:rgba(255,255,255,.72); background:rgba(255,255,255,.08); border-radius:999px; padding:.3rem .8rem; white-space:nowrap; }
+  @media (min-width:768px){ .fr-logo-item span { font-size:.8rem; } .fr-logos { row-gap:2.4rem; } }
+
+  /* Light section */
+  .fr-light { background:var(--base); color:var(--ink); border-radius:32px 32px 0 0; padding:4rem 0 0; position:relative; overflow:hidden; }
+  .fr-light .fr-lead { color:#4b5563; }
+  .fr-light-head { text-align:center; max-width:44rem; margin:0 auto; }
+  .fr-light-head h2 { font-size:clamp(1.8rem, 1rem + 3.4vw, 3.2rem); color:var(--ink); }
+  .fr-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; max-width:60rem; margin:3rem auto 0; height:620px; overflow:hidden; -webkit-mask-image:linear-gradient(#000 70%, transparent); mask-image:linear-gradient(#000 70%, transparent); }
+  @media (min-width:768px){ .fr-grid { grid-template-columns:repeat(4, 1fr); gap:20px; height:700px; } }
+  .fr-grid-col { display:flex; flex-direction:column; gap:14px; }
+  .fr-grid-col:nth-child(2n) { padding-top:56px; }
+  .fr-shot { border-radius:22px; overflow:hidden; background:#fff; border:1px solid #e5e7eb; box-shadow:0 18px 40px rgba(26,26,27,.08); }
+  .fr-shot img { width:100%; height:auto; display:block; }
+  @media (max-width:767px){ .fr-grid-col:nth-child(n+3) { display:none; } }
+
+  /* Dark sections */
+  .fr-dark { padding:4.5rem 0; border-top:1px solid var(--line); }
+  .fr-dark h2 { font-size:clamp(1.8rem, 1rem + 3.2vw, 3rem); }
+  .fr-center { text-align:center; }
+
+  /* Stepper + form */
+  .fr-stepper { display:flex; justify-content:space-between; gap:4px; max-width:34rem; margin:0 auto 1.6rem; padding:5px; border:1px solid var(--line); border-radius:999px; background:var(--ink-2); }
+  .fr-stepper span { flex:1; text-align:center; padding:.7rem .4rem; border-radius:999px; color:var(--muted); font-weight:700; font-size:.92rem; white-space:nowrap; transition:background .2s, color .2s; }
+  .fr-stepper span.is-on { background:var(--or); color:#fff; }
+  .fr-stepper span.is-done { color:#fff; }
+  .fr-stepper span.is-done::before { content:"\2713"; color:var(--or); font-weight:900; margin-right:.35rem; }
+  .apply-row { display:grid; gap:.75rem; margin-top:1rem; }
+  @media (min-width:520px){ .apply-row { grid-template-columns:1fr 1fr; } }
+  .fr-form-card { max-width:34rem; margin:0 auto; background:#fff; color:var(--ink); border-radius:24px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.45); text-align:left; }
+  .apply-q { font-size:clamp(1.1rem,2.2vw,1.35rem); font-weight:800; color:#1A1A1B; line-height:1.4; margin:0 0 1rem; }
+  .apply-hint { font-size:.85rem; color:#6b7280; margin:.4rem 0 0; }
+  .apply-opt { display:flex; align-items:center; gap:.9rem; width:100%; min-height:56px; padding:.75rem 1.1rem; background:#fff; border:1px solid #e5e7eb; border-radius:14px; font-size:1.02rem; font-weight:600; color:#1A1A1B; cursor:pointer; text-align:left; transition:border-color .15s, background .15s; }
+  .apply-opt + .apply-opt { margin-top:.55rem; }
+  .apply-opt:hover { border-color:#ffb38f; }
+  .apply-opt .dot { flex-shrink:0; width:22px; height:22px; border-radius:50%; border:2px solid #cbd5e1; display:flex; align-items:center; justify-content:center; }
+  .apply-opt.is-on { border-color:#FF4D00; background:#fff3ed; }
+  .apply-opt.is-on .dot { border-color:#FF4D00; }
+  .apply-opt.is-on .dot::after { content:""; width:10px; height:10px; border-radius:50%; background:#FF4D00; }
+  .apply-input { width:100%; min-height:56px; border:1px solid #e5e7eb; border-radius:14px; padding:.8rem 1.1rem; font-size:1.02rem; background:#fff; color:#1A1A1B; }
+  .apply-input:focus { outline:none; border-color:#FF4D00; box-shadow:0 0 0 3px rgba(255,77,0,.15); }
+  .apply-body { padding:1.6rem; }
+  @media (min-width:640px){ .apply-body { padding:2rem; } }
+  .apply-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0 1.6rem 1.6rem; }
+  @media (min-width:640px){ .apply-bar { padding:0 2rem 2rem; } }
+  .apply-next { min-height:52px; padding:0 1.8rem; border-radius:999px; background:var(--or); color:#fff; font-weight:800; font-size:1.02rem; border:0; cursor:pointer; }
+  .apply-next:hover { filter:brightness(1.07); }
+  .apply-next:disabled { opacity:.6; }
+  .apply-next, .apply-back { white-space:nowrap; }
+  @media (max-width:479px){ .apply-next { padding:0 1.15rem; font-size:.95rem; } .apply-bar { gap:.6rem; } }
+  .apply-back { color:#6b7280; font-size:.92rem; font-weight:600; background:none; border:0; cursor:pointer; }
+  .apply-steps { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.1rem 1.6rem 0; }
+  @media (min-width:640px){ .apply-steps { padding:1.4rem 2rem 0; } }
+  .apply-free { display:flex; flex-wrap:wrap; gap:.4rem; padding:.9rem 1.6rem 0; }
+  @media (min-width:640px){ .apply-free { padding:1rem 2rem 0; } }
+  .apply-free > span { display:inline-flex; align-items:center; gap:.3rem; font-size:.78rem; font-weight:700; color:#15803d; background:#ecfdf3; border:1px solid #bbf7d0; border-radius:999px; padding:.25rem .65rem; }
+  .apply-free .material-symbols-outlined { font-size:1rem; }
+  .apply-steps-label { font-size:.82rem; font-weight:700; color:#6b7280; white-space:nowrap; }
+  .apply-steps-label b { color:#FF4D00; }
+  .apply-segs { display:flex; gap:6px; flex:1; max-width:220px; }
+  .apply-segs i { flex:1; height:6px; border-radius:999px; background:#ececf1; transition:background .25s; }
+  .apply-segs i.is-on { background:#FF4D00; }
+  .apply-steps.is-done .apply-steps-label b { color:#16a34a; }
+  .apply-steps.is-done .apply-segs i { background:#16a34a; }
+  .apply-body > [data-step] { padding-top:.2rem; }
+  .fr-book-btn { display:inline-flex; align-items:center; gap:.5rem; margin-top:.4rem; }
+  .apply-error { margin:1rem 0 0; font-size:.9rem; color:#dc2626; }
+  #apply-calendly iframe { width:100%; height:680px; border:0; }
+  .fr-hidden { display:none !important; }
+  .fr-invisible { visibility:hidden; }
+  .fr-founder { display:flex; align-items:center; justify-content:center; gap:.75rem; margin-top:1.3rem; }
+  .fr-founder img { width:40px; height:40px; border-radius:50%; object-fit:cover; margin:0; }
+  .fr-founder p { margin:0; font-size:.9rem; color:var(--muted); text-align:left; line-height:1.35; }
+  .fr-founder b { color:#fff; }
+
+  /* Timeline */
+  .fr-timeline { max-width:40rem; margin:3.5rem auto 0; position:relative; }
+  .fr-tl-item { position:relative; display:flex; gap:1.2rem; padding-bottom:2.2rem; }
+  .fr-tl-item:last-child { padding-bottom:0; }
+  .fr-tl-item::before { content:""; position:absolute; left:19px; top:44px; bottom:4px; width:2px; background:linear-gradient(var(--or), rgba(255,77,0,.1)); }
+  .fr-tl-item:last-child::before { display:none; }
+  .fr-tl-num { width:40px; height:40px; border-radius:50%; flex-shrink:0; border:1px solid rgba(255,77,0,.6); background:var(--ink-2); display:flex; align-items:center; justify-content:center; font-weight:800; }
+  .fr-tl-item h3 { font-size:1.15rem; font-weight:800; margin:.45rem 0 .35rem; color:#fff; }
+  .fr-tl-item p { margin:0; color:var(--muted); line-height:1.6; }
+
+  /* Before / after carousel */
+  .fr-ba { display:flex; flex-direction:column; align-items:center; margin-top:2.6rem; }
+  .fr-ba .fr-phone { width:260px; height:540px; overflow-y:auto; scrollbar-width:none; position:relative; }
+  .fr-ba .fr-phone::-webkit-scrollbar { display:none; }
+  @media (min-width:768px){ .fr-ba .fr-phone { width:300px; height:620px; } }
+  .fr-ba-tag { position:sticky; top:10px; left:10px; z-index:2; display:inline-block; margin:10px 0 -38px 10px; padding:.3rem .75rem; border-radius:999px; background:var(--ink); color:#fff; font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+  .fr-ba-tag.is-after { background:var(--or); }
+  .fr-toggle { display:flex; gap:4px; padding:4px; border-radius:999px; background:var(--ink-2); border:1px solid var(--line); margin-bottom:1.2rem; }
+  .fr-toggle button { border:0; background:none; color:var(--muted); font-weight:800; padding:.55rem 1.3rem; border-radius:999px; cursor:pointer; font-size:.92rem; }
+  .fr-toggle button.is-on { background:#fff; color:var(--ink); }
+  .fr-ba-nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; width:100%; max-width:330px; margin-top:1.4rem; }
+  .fr-ba-arrow { width:52px; height:52px; border-radius:50%; border:1px solid var(--line); background:var(--ink-2); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .fr-ba-arrow.is-next { background:var(--or); border-color:var(--or); }
+  .fr-ba-meta { text-align:center; }
+  .fr-ba-meta p { margin:0; font-weight:800; }
+  .fr-ba-meta small { color:var(--or); font-weight:800; }
+  .fr-ba-note { color:var(--muted); font-size:.85rem; text-align:center; margin:1.2rem auto 0; max-width:26rem; }
+  .fr-scroll-hint { color:var(--muted); font-size:.8rem; margin:.7rem 0 0; }
+
+  /* What you get */
+  .fr-get { display:grid; gap:12px; max-width:56rem; margin:2.6rem auto 0; }
+  @media (min-width:768px){ .fr-get { grid-template-columns:repeat(2,1fr); } }
+  .fr-get-item { display:flex; gap:.9rem; align-items:flex-start; background:#fff; border:1px solid #e9e9f0; border-radius:18px; padding:1.1rem 1.2rem; }
+  .fr-get-item .material-symbols-outlined { color:var(--or); }
+  .fr-get-item p { margin:0; color:#374151; line-height:1.55; }
+  .fr-get-item b { color:var(--ink); display:block; }
+
+  /* Team + stats */
+  .fr-about { display:grid; gap:2rem; align-items:center; max-width:60rem; margin:0 auto; }
+  @media (min-width:768px){ .fr-about { grid-template-columns:240px 1fr; gap:3rem; } }
+  .fr-about-photo { width:100%; max-width:150px; border-radius:24px; margin:0; display:block; }
+  @media (min-width:768px){ .fr-about-photo { max-width:240px; } }
+  .fr-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:1.4rem 0; }
+  @media (min-width:768px){ .fr-stats { grid-template-columns:repeat(4,1fr); } }
+  .fr-stat { background:var(--ink-2); border:1px solid var(--line); border-radius:16px; padding:.9rem 1rem; }
+  .fr-stat b { display:block; font-family:Lexend, sans-serif; font-weight:900; color:var(--or); font-size:1.5rem; letter-spacing:-.03em; line-height:1; }
+  .fr-stat span { display:block; color:var(--muted); font-size:.78rem; margin-top:.35rem; line-height:1.35; }
+  .fr-team { display:flex; flex-wrap:wrap; gap:10px; }
+  .fr-team div { display:flex; align-items:center; gap:.6rem; background:var(--ink-2); border:1px solid var(--line); border-radius:999px; padding:.35rem 1rem .35rem .35rem; }
+  .fr-team img, .fr-team .plus { width:36px; height:36px; border-radius:50%; object-fit:cover; margin:0; }
+  .fr-team .plus { background:var(--or); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:.85rem; }
+  .fr-team p { margin:0; font-size:.88rem; color:#fff; font-weight:700; line-height:1.2; }
+  .fr-team small { display:block; color:var(--muted); font-weight:500; font-size:.75rem; }
+
+  /* Reviews */
+  .fr-reviews { display:grid; gap:14px; margin-top:2.6rem; }
+  @media (min-width:768px){ .fr-reviews { grid-template-columns:repeat(3,1fr); } }
+  .fr-review { background:#fff; border:1px solid #e9e9f0; border-radius:20px; padding:1.4rem; }
+  .fr-review p { margin:0 0 .9rem; color:#374151; line-height:1.6; font-size:.98rem; }
+  .fr-review small { color:#9ca3af; font-weight:800; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; }
+  .fr-review .stars { color:var(--or); font-size:1rem; letter-spacing:2px; margin-bottom:.5rem; display:block; }
+
+  /* FAQ */
+  .fr-faq { max-width:44rem; margin:2.6rem auto 0; display:flex; flex-direction:column; gap:10px; }
+  .fr-faq details { background:var(--ink-2); border:1px solid var(--line); border-radius:18px; padding:1.1rem 1.3rem; transition:border-color .2s; }
+  .fr-faq details[open] { border-color:rgba(255,77,0,.55); background:var(--ink-3); }
+  .fr-faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:1rem; font-weight:700; font-size:1.02rem; color:#fff; }
+  .fr-faq summary::-webkit-details-marker { display:none; }
+  .fr-faq summary .material-symbols-outlined { color:var(--or); transition:transform .2s; }
+  .fr-faq details[open] summary .material-symbols-outlined { transform:rotate(45deg); }
+  .fr-faq details p { margin:.8rem 0 0; color:var(--muted); line-height:1.65; }
+
+  .fr-faq-inline { max-width:34rem; margin:2.4rem auto 0; }
+  .fr-faq-inline details { padding:.95rem 1.15rem; }
+  .fr-faq-inline summary { font-size:.98rem; }
+  .fr-faq-inline details p { font-size:.95rem; margin-top:.6rem; }
+  .fr-faq-title { margin:2.6rem 0 0; font-size:.78rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  .fr-faq-title + .fr-faq-inline { margin-top:.9rem; }
+  /* Final CTA */
+  .fr-final { padding:5rem 0; text-align:center; background:radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255,77,0,.22), transparent 70%), var(--ink); border-top:1px solid var(--line); }
+  .fr-final h2 { font-size:clamp(2rem, 1rem + 4vw, 3.6rem); max-width:18ch; margin:0 auto; }
+  .fr-final .fr-lead { max-width:36rem; margin:1.4rem auto 2rem; }
+  .fr-final { padding-bottom:0; overflow:hidden; }
+  .fr-final-grid { display:grid; gap:1rem; align-items:end; }
+  .fr-final-copy { padding-bottom:4.5rem; }
+  .fr-final-photo { display:flex; justify-content:center; }
+  
+  @media (max-width:899px){ .fr-final-photo { order:-1; padding-bottom:1rem; } .fr-final-copy { padding-bottom:4rem; } }
+  @media (min-width:900px){ .fr-final-grid { grid-template-columns:1fr 300px; text-align:left; gap:3rem; } .fr-final h2, .fr-final .fr-lead { margin-left:0; } .fr-final .fr-scarcity { justify-content:flex-start; } .fr-final-grid { align-items:center; } }
+
+
+  /* Case studies */
+  .fr-cases { display:grid; gap:16px; margin-top:2.6rem; }
+  @media (min-width:768px){ .fr-cases { grid-template-columns:repeat(3,1fr); } }
+  .fr-case { display:flex; flex-direction:column; background:#fff; border:1px solid #e9e9f0; border-radius:22px; overflow:hidden; text-decoration:none; color:inherit; box-shadow:0 18px 40px rgba(26,26,27,.06); transition:transform .2s, box-shadow .2s; }
+  .fr-case:hover { transform:translateY(-3px); box-shadow:0 24px 50px rgba(26,26,27,.12); }
+  .fr-case-img { position:relative; aspect-ratio:4/3; overflow:hidden; background:#f1f1f4; }
+  .fr-case-img img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; margin:0; transition:transform .4s; }
+  .fr-case:hover .fr-case-img img { transform:scale(1.04); }
+  .fr-case-badge { position:absolute; left:14px; bottom:14px; background:var(--or); color:#fff; border-radius:999px; padding:.45rem 1rem; font-weight:700; font-size:.9rem; box-shadow:0 10px 24px rgba(255,77,0,.35); }
+  .fr-case-badge b { font-family:Lexend, sans-serif; font-weight:900; font-size:1.25rem; letter-spacing:-.02em; margin-right:.2rem; }
+  .fr-case-body { padding:1.2rem 1.3rem 1.4rem; display:flex; flex-direction:column; flex:1; }
+  .fr-case-body .who { font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#9ca3af; margin:0 0 .5rem; }
+  .fr-case-body p { margin:0; color:#374151; line-height:1.55; flex:1; }
+  .fr-case-body .more { margin-top:.9rem; color:var(--or); font-weight:800; font-size:.92rem; }
+
+  /* Winning tests, before/after */
+  .fr-tests { display:grid; gap:18px; margin-top:2rem; max-width:62rem; margin-left:auto; margin-right:auto; }
+  @media (min-width:768px){ .fr-tests { grid-template-columns:repeat(2,1fr); } }
+  .fr-test { background:#fff; border:1px solid #e9e9f0; border-radius:22px; overflow:hidden; display:flex; flex-direction:column; }
+  .fr-test-pair { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:8px; background:#f4f4f7; }
+  .fr-test-pair div { position:relative; aspect-ratio:3/4; border-radius:12px; overflow:hidden; background:#fff; border:1px solid #e5e7eb; }
+  .fr-test-pair div.is-after { border:2px solid rgba(255,77,0,.5); }
+  .fr-test-pair img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; margin:0; }
+  .fr-test-pair span { position:absolute; top:6px; left:6px; z-index:1; font-size:.6rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:.2rem .5rem; border-radius:999px; background:var(--ink); color:#fff; }
+  .fr-test-pair .is-after span { background:var(--or); }
+  .fr-test-body { padding:1rem 1.1rem 1.2rem; }
+  .fr-test-body b { font-family:Lexend, sans-serif; font-weight:900; color:var(--or); font-size:1.7rem; letter-spacing:-.03em; }
+  .fr-test-body .lbl { margin-left:.4rem; font-size:.8rem; font-weight:700; color:#6b7280; }
+  .fr-test-body p { margin:.3rem 0 0; color:#4b5563; font-size:.9rem; line-height:1.5; }
+  .fr-test-body p.t { color:var(--ink); font-weight:800; font-size:.98rem; margin-top:.5rem; }
+
+  /* Final CTA photo card */
+  .fr-final-card { margin:0 0 3rem; background:var(--ink-2); border:1px solid var(--line); border-radius:24px; padding:10px 10px 16px; width:250px; transform:rotate(2deg); box-shadow:0 30px 60px rgba(0,0,0,.4); }
+  .fr-final-card img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:16px; display:block; margin:0; }
+  .fr-final-card figcaption { padding:.8rem .4rem 0; color:var(--muted); font-size:.85rem; line-height:1.4; text-align:left; }
+  .fr-final-card figcaption b { display:block; color:#fff; font-size:1rem; }
+  @media (max-width:899px){ .fr-final-card { margin:0 auto; width:200px; } }
+
+
+  /* Section CTAs */
+  .fr-cta { text-align:center; margin-top:2.6rem; }
+  .fr-cta.is-light .fr-scarcity { color:#6b7280; }
+  .fr-light .fr-cta { position:relative; z-index:2; }
+  .fr-grid + .fr-cta { margin-top:-3rem; padding-bottom:3.5rem; }
+
+  /* Sticky CTA bar: full-width on mobile, floating pill on desktop */
+  .fr-sticky { position:fixed; left:0; right:0; bottom:0; z-index:97; display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.7rem 12px calc(.7rem + env(safe-area-inset-bottom)); background:rgba(26,26,27,.96); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); transform:translateY(120%); opacity:0; pointer-events:none; transition:transform .3s ease, opacity .3s ease; }
+  .fr-sticky.is-on { transform:translateY(0); opacity:1; pointer-events:auto; }
+  .fr-sticky-proof { display:flex; align-items:center; gap:.6rem; min-width:0; }
+  .fr-sticky-proof img { width:36px; height:36px; border-radius:50%; object-fit:cover; margin:0; border:2px solid var(--or); flex-shrink:0; }
+  .fr-sticky-proof p { margin:0; font-size:.75rem; line-height:1.3; color:var(--muted); white-space:nowrap; }
+  .fr-sticky-proof b { display:block; color:#fff; font-size:.8rem; }
+  .fr-sticky-proof .st { color:var(--or); letter-spacing:1px; }
+  .fr-sticky .fr-btn { min-height:44px; padding:0 1.1rem; font-size:.9rem; white-space:nowrap; box-shadow:none; flex-shrink:0; }
+  .fr-sticky .d-only { display:none; }
+  @media (min-width:768px){
+    .fr-sticky { left:50%; right:auto; bottom:20px; width:max-content; max-width:calc(100vw - 32px); transform:translate(-50%, 140%); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:.5rem .5rem .5rem .6rem; gap:1.4rem; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+    .fr-sticky.is-on { transform:translate(-50%, 0); }
+    .fr-sticky-proof img { width:42px; height:42px; }
+    .fr-sticky-proof p { font-size:.85rem; }
+    .fr-sticky-proof b { font-size:.9rem; }
+    .fr-sticky .d-only { display:inline; }
+    .fr-sticky .m-only { display:none; }
+    .fr-sticky .fr-btn { min-height:48px; padding:0 1.5rem; font-size:.98rem; box-shadow:0 8px 24px rgba(255,77,0,.35); }
+  }
+  /* Keep one CTA on screen: hide chat bubble / header button while the bar shows (chat only where they could overlap) */
+  @media (max-width:1199px){ body.fr-sticky-on #sm-chat-btn { opacity:0; transform:translateY(12px); pointer-events:none; } }
+  .fr-header .fr-btn-sm { transition:opacity .2s; }
+  @media (max-width:767px){ body.fr-sticky-on .fr-header .fr-btn-sm { opacity:0; pointer-events:none; } }
+
+  /* YouTube */
+  .fr-yt { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:2.6rem; text-align:left; }
+  @media (max-width:767px){ .fr-yt { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-left:-16px; margin-right:-16px; padding:0 16px 6px; scrollbar-width:none; } .fr-yt::-webkit-scrollbar { display:none; } .fr-yt-card { flex:0 0 84%; scroll-snap-align:center; } }
+  .fr-yt-card { background:var(--ink-2); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .fr-yt-media { position:relative; aspect-ratio:16/9; background:#000; cursor:pointer; border:0; padding:0; width:100%; display:block; }
+  .fr-yt-media img { width:100%; height:100%; object-fit:cover; display:block; margin:0; transition:transform .3s; }
+  .fr-yt-card:hover .fr-yt-media img { transform:scale(1.03); }
+  .fr-yt-media iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .fr-yt-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:var(--or); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(255,77,0,.5); }
+  .fr-yt-play .material-symbols-outlined { color:#fff; font-size:2.2rem; margin-left:3px; }
+  .fr-yt-body { padding:1rem 1.2rem 1.2rem; }
+  .fr-yt-body p { margin:0; font-weight:800; color:#fff; line-height:1.35; }
+  .fr-yt-body small { display:block; margin-top:.35rem; color:var(--muted); font-size:.85rem; line-height:1.45; }
+  .fr-yt-link { display:inline-flex; align-items:center; gap:.4rem; margin-top:1.6rem; color:#fff; font-weight:700; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.3); padding-bottom:2px; }
+  .fr-yt-link:hover { border-color:var(--or); }
+  .fr-small-note { color:rgba(255,255,255,.45); font-size:.82rem; margin:.7rem 0 0; }
+
+  /* Footer */
+  .fr-footer { background:#111112; border-top:1px solid var(--line); }
+  .fr-footer-in { padding:2rem 16px 6rem; display:flex; flex-direction:column; gap:.75rem; align-items:center; text-align:center; }
+  @media (min-width:768px){ .fr-footer-in { flex-direction:row; justify-content:space-between; padding-bottom:2rem; text-align:left; } }
+  .fr-footer p { margin:0; font-size:.78rem; color:rgba(255,255,255,.45); }
+  .fr-footer-links { display:flex; gap:1rem; }
+  .fr-footer a { color:rgba(255,255,255,.55); }
+
+  /* Chat widget */
+  #sm-chat-btn { transition:opacity .2s, transform .2s; position:fixed; right:20px; bottom:20px; z-index:95; display:flex; align-items:center; gap:.6rem; background:#fff; color:var(--ink); border-radius:999px; padding:.45rem 1.1rem .45rem .45rem; box-shadow:0 12px 30px rgba(0,0,0,.35); font-weight:700; font-size:14px; border:0; }
+  @media (max-width:639px){ #sm-chat-btn.is-hidden { opacity:0; transform:translateY(12px); pointer-events:none; } #sm-chat-btn { right:12px; bottom:12px; } #sm-chat { right:12px; bottom:76px; } }
+  #sm-chat-btn img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid #fff; margin:0; }
+  #sm-chat-btn .live { position:absolute; left:34px; bottom:8px; width:11px; height:11px; border-radius:50%; background:#22c55e; border:2px solid #fff; }
+  #sm-chat { position:fixed; right:20px; bottom:84px; z-index:96; width:min(360px, calc(100vw - 32px)); background:#fff; color:var(--ink); border-radius:1.1rem; box-shadow:0 24px 60px rgba(0,0,0,.4); overflow:hidden; display:none; }
+  #sm-chat.open { display:block; }
+  #sm-chat .head { background:var(--ink); color:#fff; padding:1rem 1.1rem; display:flex; align-items:center; gap:.75rem; }
+  #sm-chat .head img { width:42px; height:42px; border-radius:50%; object-fit:cover; margin:0; }
+  #sm-chat .bubble { margin:0; background:#f3f4f6; border-radius:1rem 1rem 1rem .25rem; padding:.7rem .9rem; font-size:14px; color:#1f2937; line-height:1.45; max-width:85%; }
+  #sm-chat .bubble.me { background:#FF4D00; color:#fff; border-radius:1rem 1rem .25rem 1rem; margin-left:auto; }
+  #sm-chat input, #sm-chat textarea { width:100%; border:1px solid #e5e7eb; border-radius:.6rem; padding:.6rem .75rem; font-size:14px; color:var(--ink); }
+  #sm-chat textarea { resize:none; }
+  #sm-chat input:focus, #sm-chat textarea:focus { outline:none; border-color:#FF4D00; }
+</style>
+{% endblock %} {% block body_class %}fr-body font-sans{% endblock %} {% block content %}
+{% macro cta(light=false, label="See if your store qualifies") %}
+<div class="fr-cta{% if light %} is-light{% endif %}">
+  <a href="#apply" data-scroll-apply class="fr-btn">{{ label }}</a>
+  <p class="fr-scarcity"><span class="fr-dot"></span>Only 5 free redesigns a month</p>
+</div>
+{% endmacro %}
+{% set calendly_url = "https://calendly.com/stijn-wollerich/free-30-minute-strategy-session?hide_gdpr_banner=1" %}
+{% set img = 'images/pdp_redesign/' %}
+
+{# 1. Hero #}
+<section class="fr-hero" data-section="hero">
+  <div class="fr-wrap">
+    <a href="#reviews" class="fr-stars" style="text-decoration:none">
+      <span>{% for _ in range(5) %}<span class="material-symbols-outlined star-filled">star</span>{% endfor %}</span>4.8 by 318 brands
+    </a>
+    <h1 class="fr-display">Your ads bring the traffic. We'll redesign the page that sells. <span class="fr-free">Free.<span class="fr-worth">worth <s>$972</s></span></span></h1>
+    <p class="fr-lead">Your best-selling product page, redesigned for mobile and desktop using what won in 352+ A/B tests. Made by hand, walked through with you on a call.</p>
+    <div class="fr-hero-cta fr-fan-cta">
+      <a href="#apply" data-scroll-apply class="fr-btn fr-btn-block">See if your store qualifies</a>
+      <p class="fr-scarcity"><span class="fr-dot"></span>Only 5 free redesigns a month</p>
+    </div>
+
+  </div>
+
+  <div class="fr-fan" aria-hidden="true">
+    {% set rep = '/ab-tests/img/' %}
+    {% for cls, src in [
+      ('f1', url_for('static', filename=img ~ 'exp17-before-full.webp')),
+      ('f2', rep ~ 'cart-declutter-ab-test-11-1-more-conversions-for-a-hobby-kit-brand-after.webp'),
+      ('f3', rep ~ 'benefit-led-pdp-ab-test-22-5-more-conversions-for-a-home-wellness-after.webp'),
+      ('f4', url_for('static', filename=img ~ 'atf-after-raw.webp')),
+      ('f5', rep ~ 'size-selector-ab-test-12-5-more-conversions-for-an-underwear-brand-before.webp'),
+      ('f6', url_for('static', filename=img ~ 'exp18-after.webp')),
+      ('f7', url_for('static', filename=img ~ 'figma.webp')),
+    ] %}
+    <div class="fr-phone {{ cls }}"><img src="{{ src }}" alt="" loading="eager" /></div>
+    {% endfor %}
+  </div>
+  <div class="fr-wrap">
+      <div class="fr-proofbar">
+      <span><b>352+</b> A/B tests run</span>
+      <span><b>217+</b> brands optimized</span>
+      <span><b>100%</b> Job Success on Upwork</span>
+    </div>
+  </div>
+
+
+  <div class="fr-wrap">
+    <div class="fr-logos" data-section="logos">
+      {% for file, name, tag, size in [
+        ('outdoor-research.png', 'Outdoor Research', 'Outdoor apparel · $30M+/yr', 'is-wide'),
+        ('client-2.png', 'TUSHY', 'DTC bidets · $40M+/yr', ''),
+        ('edikted.png', 'Edikted', 'Fashion · $100M+/yr', ''),
+        ('canopy.png', 'Canopy', 'Wellness DTC · $10M+/yr', ''),
+        ('lpc.png', 'Le Petit Chef', 'Dining · 100+ locations', 'is-wide'),
+        ('vacation-renter.png', 'VacationRenter', 'Travel · $600M bookings', 'is-wide'),
+        ('argenx.png', 'Argenx', 'Biotech · $4B+/yr', ''),
+        ('alle.png', 'Neil Patel', 'Agency · $100M+/yr', ''),
+      ] %}
+      <div class="fr-logo-item">
+        <div class="fr-logo-img"><img class="{{ size }}" src="{{ url_for('static', filename='images/logos/' ~ file) }}" alt="{{ name }}" loading="lazy" /></div>
+        <span>{{ tag }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 2. Light section: wall of product pages #}
+<section class="fr-light" data-section="pages_wall">
+  <div class="fr-wrap">
+    <div class="fr-light-head">
+      <p class="fr-eyebrow">Your product page</p>
+      <h2 class="fr-display">Find the sales <span class="fr-accent">hiding</span> in your product page</h2>
+      <p class="fr-lead" style="margin-top:1.2rem">Every page below was redesigned and A/B tested by our team. Yours is next: same research, same test data, no cost.</p>
+    </div>
+    <div class="fr-grid" aria-hidden="true">
+      {% set rep = '/ab-tests/img/' %}
+      {% set s = url_for('static', filename=img) %}
+      {% for col in [
+        [rep ~ 'benefit-led-pdp-ab-test-22-5-more-conversions-for-a-home-wellness-after.webp', s ~ 'exp18-before.webp', s ~ 'bidet-pdp.webp'],
+        [s ~ 'atf-after-raw.webp', rep ~ 'size-selector-ab-test-12-5-more-conversions-for-an-underwear-brand-after.webp', s ~ 'exp17-after-full.webp'],
+        [rep ~ 'cart-declutter-ab-test-11-1-more-conversions-for-a-hobby-kit-brand-after.webp', s ~ 'figma.webp', url_for('static', filename='images/cro-deck-v2/design-example-1.png')],
+        [s ~ 'exp18-after.webp', rep ~ 'benefit-led-pdp-ab-test-22-5-more-conversions-for-a-home-wellness-before.webp', s ~ 'before.webp'],
+      ] %}
+      <div class="fr-grid-col">
+        {% for src in col %}<div class="fr-shot"><img src="{{ src }}" alt="" loading="lazy" /></div>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    {{ cta(light=true, label="Get your free redesign") }}
+  </div>
+</section>
+
+{# 3. Apply: stepper + form + timeline #}
+<section class="fr-dark fr-center" id="apply-section" data-section="apply" style="border-top:0">
+  <div class="fr-wrap">
+    <p class="fr-eyebrow">Takes a minute</p>
+    <h2 class="fr-display" style="margin-bottom:.8rem">Get your <span class="fr-accent">free</span> redesign</h2>
+    <p class="fr-lead" style="max-width:34rem;margin:0 auto 2rem">100% free, no strings attached. One question about your store, then where to send your redesign. You know right away if you're in.</p>
+
+    <div id="apply" style="scroll-margin-top:84px">
+      <div class="fr-form-card">
+        <div class="apply-steps" id="apply-steps">
+          <span class="apply-steps-label" id="apply-steps-label">Step <b id="step-num">1</b> of 3</span>
+          <div class="apply-segs" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+        </div>
+        <div class="apply-free" id="apply-free">
+          <span><span class="material-symbols-outlined">redeem</span>100% free</span>
+          <span><span class="material-symbols-outlined">credit_card_off</span>No card needed</span>
+          <span><span class="material-symbols-outlined">handshake</span>No obligation</span>
+        </div>
+        <form id="apply-form" data-form-name="Free Redesign Application" data-sm-manual novalidate>
+          <div class="apply-body">
+            <div data-step="1">
+              <p class="apply-q">What's your store's monthly revenue?</p>
+              <div data-choice="monthly_revenue">
+                {% for key, label, _ok in revenue_options %}<button type="button" class="apply-opt" data-value="{{ key }}"><span class="dot"></span>{{ label }}</button>{% endfor %}
+              </div>
+            </div>
+            <div data-step="2" class="fr-hidden">
+              <p class="apply-q">Which page should we redesign?</p>
+              <input class="apply-input" id="website_url" type="text" inputmode="url" autocomplete="url" placeholder="Your store, e.g. yourstore.com" />
+              <input class="apply-input" id="pdp_url" type="text" inputmode="url" placeholder="Product page link (optional)" style="margin-top:.75rem" />
+              <p class="apply-hint">No product page link? We'll pick your best seller.</p>
+            </div>
+            <div data-step="3" class="fr-hidden">
+              <p class="apply-q">Where should we send your redesign?</p>
+              <input class="apply-input" id="fname" type="text" autocomplete="given-name" placeholder="First name" />
+              <input class="apply-input" id="email" type="email" autocomplete="email" placeholder="Work email" style="margin-top:.75rem" />
+            </div>
+            <p id="apply-error" class="apply-error fr-hidden"></p>
+          </div>
+          <div class="apply-bar">
+            <button type="button" id="apply-back" class="apply-back fr-invisible">&larr; Back</button>
+            <button type="submit" id="apply-next" class="apply-next">Next &rarr;</button>
+          </div>
+        </form>
+
+        <div id="apply-qualified" class="fr-hidden apply-body">
+          <p class="apply-q" style="margin-bottom:.3rem">You qualify. We're starting on your free redesign.</p>
+          <p class="apply-hint" style="margin:0 0 1.2rem">Book your <b>free 30-minute walkthrough</b> for 5 or more working days from now (from <span id="earliest-day"></span>). That gives us time to finish your page. The redesign and the call are both free: no sales pitch, no obligation.</p>
+          <button type="button" class="apply-next fr-book-btn" id="book-now">Book my free walkthrough <span class="material-symbols-outlined" style="font-size:1.2rem">calendar_month</span></button>
+          <div id="apply-calendly" style="margin-top:1.2rem"></div>
+        </div>
+
+        <div id="apply-not-qualified" class="fr-hidden apply-body" style="text-align:center">
+          <span class="material-symbols-outlined" style="color:#FF4D00;font-size:3rem">mark_email_read</span>
+          <p class="apply-q" style="margin:.5rem 0">Thanks, got it</p>
+          <p class="apply-hint" style="margin:0 auto 1.4rem;max-width:26rem;line-height:1.6">Our free redesigns are for stores doing $100k+/month, because that's where a new product page pays off fastest. Below you can see real tests we ran and what won, so you can borrow the ideas.</p>
+          <a href="#results" class="apply-next" style="display:inline-flex;align-items:center;text-decoration:none">See the test results</a>
+        </div>
+      </div>
+      <div class="fr-founder">
+        <img src="{{ url_for('static', filename=img ~ 'stijn.jpg') }}" alt="Stijn Wollerich" />
+        <p><b>Stijn Wollerich, founder.</b><br />I review every redesign myself.</p>
+      </div>
+      <p class="fr-scarcity" style="margin-top:.8rem;flex-wrap:wrap;gap:.2rem .5rem;text-align:center"><span style="color:#FF4D00;letter-spacing:2px">★★★★★</span><span>4.8/5 from 318 brands &middot; 100% Job Success on Upwork</span></p>
+      <p class="fr-faq-title">Quick questions</p>
+      <div class="fr-faq fr-faq-inline" data-section="faq" style="text-align:left">
+        {% for q, a in [
+          ('Is it really free?', "Yes. You get the redesign and the call at no cost. We only talk about paid work if you ask how we'd build and test it."),
+          ('What exactly do I get?', "A redesign of one product page, mobile and desktop, in Figma. On the call we walk you through every change, why it should sell more, and which 3 to build first. You keep the design."),
+          ('Why do you do this?', "Because it's the best way to show how we work. Brands that see what we'd change on their own page are the ones who later ask us to test it."),
+        ] %}
+        <details{% if loop.first and true %} open{% endif %}>
+          <summary>{{ q }}<span class="material-symbols-outlined">add</span></summary>
+          <p>{{ a }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# 4a. YouTube: Stijn taking apart product pages #}
+<section class="fr-dark fr-center" data-section="youtube">
+  <div class="fr-wrap">
+    <p class="fr-eyebrow">On YouTube</p>
+    <h2 class="fr-display">See how I think <span class="fr-accent">before we meet</span></h2>
+    <p class="fr-lead" style="max-width:38rem;margin:1.2rem auto 0">Every week I share what I see working on Shopify stores, straight from our tests. This is the thinking that goes into your redesign.</p>
+    <div class="fr-yt">
+      {% for vid, title, sub in [
+        ('rSV8f5ltPkQ', 'How I find winning A/B tests with AI', 'My full workflow, from a weak product page to a test that wins.'),
+        ('uzSu-sRSXfI', 'What converts on Shopify in 2027', 'What changed this year on product pages, and what stopped working.'),
+        ('bALO3KcpMHE', 'Stop making new ad creatives. Fix this first.', 'Why ROAS drops when you scale, and the page fix that helps.'),
+        ('j5TapeYJ9d0', 'Two changes, $58,000 in 90 days', 'How we made a Shopify brand $58k without more traffic.'),
+      ] %}
+      <div class="fr-yt-card">
+        <button type="button" class="fr-yt-media" data-yt="{{ vid }}" aria-label="Play video: {{ title }}">
+          <img src="https://i.ytimg.com/vi/{{ vid }}/maxresdefault.jpg" alt="{{ title }}" loading="lazy" />
+          <span class="fr-yt-play"><span class="material-symbols-outlined">play_arrow</span></span>
+        </button>
+        <div class="fr-yt-body"><p>{{ title }}</p><small>{{ sub }}</small></div>
+      </div>
+      {% endfor %}
+    </div>
+    <a class="fr-yt-link" href="https://www.youtube.com/@stijnwollerich" target="_blank" rel="noopener">See all videos on YouTube <span class="material-symbols-outlined" style="font-size:1.1rem">arrow_outward</span></a>
+    {{ cta() }}
+  </div>
+</section>
+
+{# 4b. Results: case studies with real screenshots + winning tests as before/after #}
+<section class="fr-light" id="results" style="padding:4.5rem 0;scroll-margin-top:64px" data-section="results_proof">
+  <div class="fr-wrap">
+    <div class="fr-light-head">
+      <p class="fr-eyebrow">Results</p>
+      <h2 class="fr-display">What a better page <span class="fr-accent">did for them</span></h2>
+      <p class="fr-lead" style="margin-top:1.2rem">Real stores, real pages, tested against the original. Here's what changed and what it did.</p>
+    </div>
+    <div class="fr-cases">
+      {% for imgfile, big, metric, who, text, slug in [
+        ('location-page-800.webp', '+62%', 'booking starts', 'Global dining brand', 'New location pages, a simpler checkout and proof on the homepage.', 'global-restaurant-bookings'),
+        ('wellness-main-800.webp', '+22.5%', 'conversion rate', 'Shopify home-wellness brand', 'Clearer product page story, reviews in the right place, an easier subscription choice.', 'shopify-premium-home-wellness-brand'),
+        ('bidet-main-800.webp', '+20%', 'conversion rate', 'Shopify bidet brand', 'A rebuilt top of the product page: trust, clear differences, a calmer layout.', 'shopify-bidet-brand'),
+      ] %}
+      <a class="fr-case" href="/results/{{ slug }}" target="_blank" rel="noopener">
+        <div class="fr-case-img">
+          <img src="{{ url_for('static', filename='images/' ~ imgfile) }}" alt="{{ who }} page we redesigned" loading="lazy" />
+          <span class="fr-case-badge"><b>{{ big }}</b> {{ metric }}</span>
+        </div>
+        <div class="fr-case-body">
+          <p class="who">{{ who }}</p>
+          <p>{{ text }}</p>
+          <span class="more">Read the case study &rarr;</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="fr-light-head" style="margin-top:4rem">
+      <h3 class="fr-display" style="font-size:clamp(1.4rem,1rem + 1.6vw,2.1rem)">Tests that <span class="fr-accent">won</span>, before and after</h3>
+      <p class="fr-lead" style="margin-top:.8rem;font-size:1rem">Recreated with made-up brand names, so our clients stay private. The changes and results are real.</p>
+    </div>
+    <div class="fr-tests">
+      {% set rep = '/ab-tests/img/' %}
+      {% for slug, big, title, text in [
+        ('benefit-led-pdp-ab-test-22-5-more-conversions-for-a-home-wellness', '+22.5%', 'Product page that explains the problem first', 'Why it matters, then proof, then features. Revenue per visitor +28%.'),
+        ('size-selector-ab-test-12-5-more-conversions-for-an-underwear-brand', '+12.5%', 'Size picker that takes the fit worry away', 'Bigger size buttons and a size chart people actually see.'),
+        ('cart-declutter-ab-test-11-1-more-conversions-for-a-hobby-kit-brand', '+11.1%', 'A calmer cart', 'Fewer distractions between the items and the checkout button.'),
+        ('collection-card-ab-test-10-1-more-conversions-for-a-miniature-kit', '+10.1%', 'Product cards that sell before the click', 'Bigger cards, swipeable photos, difficulty tags instead of discount badges.'),
+      ] %}
+      <div class="fr-test">
+        <div class="fr-test-pair">
+          <div><span>Before</span><img src="{{ rep ~ slug }}-before.webp" alt="{{ title }}, before" loading="lazy" /></div>
+          <div class="is-after"><span>After</span><img src="{{ rep ~ slug }}-after.webp" alt="{{ title }}, after" loading="lazy" /></div>
+        </div>
+        <div class="fr-test-body">
+          <b>{{ big }}</b><span class="lbl">conversion rate</span>
+          <p class="t">{{ title }}</p>
+          <p>{{ text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="fr-center" style="margin-top:2.4rem">
+      <a href="#apply" data-scroll-apply class="fr-btn">Get this for your product page</a>
+    </div>
+  </div>
+</section>
+
+{# 5. What you get (light) #}
+<section class="fr-light" style="border-radius:0;padding:4.5rem 0;border-top:1px solid #ececf2" data-section="what_you_get">
+  <div class="fr-wrap">
+    <div class="fr-light-head">
+      <p class="fr-eyebrow">What you get</p>
+      <h2 class="fr-display">Everything you need to <span class="fr-accent">sell more</span> from the same traffic</h2>
+    </div>
+    <div class="fr-get">
+      {% for title, text in [
+        ('A redesign of one product page', 'Mobile and desktop, in Figma, so your developer can build it straight away.'),
+        ('Every change explained', 'Why each change should sell more, with the test results behind it.'),
+        ('The 3 changes to build first', "If you only do a few things, you'll know which ones matter most."),
+        ('A 30-minute walkthrough with me', 'We go through your new page together and answer every question.'),
+        ('Made by hand, not by a tool', 'Our designer and I study your page, your products and your reviews.'),
+        ("Yours to keep", "Whether we work together after or not. No catch, no contract."),
+      ] %}
+      <div class="fr-get-item">
+        <span class="material-symbols-outlined">check_circle</span>
+        <p><b>{{ title }}</b>{{ text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {{ cta(light=true, label="Claim your free redesign") }}
+  </div>
+</section>
+
+{# 7. Who's behind it #}
+<section class="fr-dark" id="about" data-section="about">
+  <div class="fr-wrap">
+    <div class="fr-about">
+      <img class="fr-about-photo" src="{{ url_for('static', filename=img ~ 'stijn.jpg') }}" alt="Stijn Wollerich" loading="lazy" />
+      <div>
+        <p class="fr-eyebrow">Who's behind Sparksmetrics</p>
+        <h2 class="fr-display" style="font-size:clamp(1.8rem,1rem + 2.4vw,2.6rem)">Hi, I'm Stijn.</h2>
+        <p class="fr-lead" style="margin-top:1rem">I run Sparksmetrics: a small team that finds where Shopify stores lose money, and proves every fix with an A/B test. Your redesign is built on what won in those tests, not on taste. Every week I also share what works for Shopify stores <a href="https://www.youtube.com/@stijnwollerich" target="_blank" rel="noopener" style="color:#FF4D00;font-weight:700">on YouTube</a>.</p>
+        <div class="fr-stats">
+          {% for big, small in [('352+','A/B tests run'),('217+','brands optimized'),('104','clients in 20+ countries'),('100%','Job Success on Upwork')] %}
+          <div class="fr-stat"><b>{{ big }}</b><span>{{ small }}</span></div>
+          {% endfor %}
+        </div>
+        <div class="fr-team">
+          <div><img src="{{ url_for('static', filename=img ~ 'stijn.jpg') }}" alt="" /><p>Stijn<small>Founder &amp; strategy</small></p></div>
+          <div><img src="{{ url_for('static', filename='images/team/mariana.jpg') }}" alt="" /><p>Mariana<small>Designer</small></p></div>
+          <div><img src="{{ url_for('static', filename='images/team/eze.jpg') }}" alt="" /><p>Eze<small>CRO lead</small></p></div>
+          <div><span class="plus">+4</span><p>Developers<small>&amp; specialists</small></p></div>
+        </div>
+      </div>
+    </div>
+    {{ cta(label="Get my page redesigned") }}
+  </div>
+</section>
+
+{# 8. Reviews (light) #}
+<section class="fr-light" id="reviews" style="border-radius:32px 32px 0 0;padding:4.5rem 0" data-section="reviews">
+  <div class="fr-wrap">
+    <div class="fr-light-head">
+      <p class="fr-eyebrow">Reviews</p>
+      <h2 class="fr-display">Rated <span class="fr-accent">4.8/5</span> by 318 brands</h2>
+      <div class="fr-upwork">
+        <span><b>100%</b> Job Success on Upwork</span><span class="sep"></span>
+        <span><b>104</b> clients in 20+ countries</span><span class="sep"></span>
+        <span><b>217+</b> brands optimized</span>
+      </div>
+    </div>
+    <div class="fr-reviews">
+      {% for r in [
+        "Stijn was super professional, efficient and knowledgeable. He surpassed my expectations and allowed us to achieve more from the project than we had first aimed for.",
+        "Stijn is a great go-to resource when it comes to CRO and analytics. You only need to explain the purpose and he will outline a great strategy. This is awesome!",
+        "We were impressed with his speed of delivery, and his presentation of the work he had completed via Loom so that our team could watch the updates and make sure everything was fully understood.",
+        "Stijn is super responsive. Very easy to work with. Knows what he is doing. Followed instructions and also provided guidance to complete the project in the best possible way, possibly even better than the original direction.",
+        "Brilliant experience. Really easy and fast communication, knowledgeable, and completed on time. Impressed with how this project was executed and would use again.",
+        "Stijn was a star with helping us with a serious tracking issue and saved us hundreds of dollars!",
+      ] %}
+      <div class="fr-review"><span class="stars">★★★★★</span><p>"{{ r }}"</p><small>Verified Upwork review</small></div>
+      {% endfor %}
+    </div>
+    {{ cta(light=true) }}
+  </div>
+</section>
+
+{# FAQ: faq_more #}
+<section class="fr-dark" data-section="faq_more" style="">
+  <div class="fr-wrap fr-center">
+    <p class="fr-eyebrow">More questions</p>
+    <h2 class="fr-display">Everything else <span class="fr-accent">you might ask</span></h2>
+    <div class="fr-faq" style="text-align:left">
+      {% for q, a in [
+        ('Why only 5 a month?', "Every redesign is made by hand by our designer and me. Five a month is what we can do properly next to our client work."),
+        ('Who builds the new page?', "Your own developer can build it from the Figma file. If you'd rather have us build it and A/B test it against your current page, we can talk about that on the call."),
+        ('What do I need to give you?', "Nothing but your store link. We don't need access to your store, your theme or your analytics."),
+        ('How long does it take?', "About 5 working days from your application. That's why you book the walkthrough at least 5 working days out: your new page is ready when we meet."),
+        ('Is the call a sales pitch?', "No. The call is about your redesign: what we changed and why. If you want to know how we'd build and test it, we can talk about that, but only if you ask."),
+        ('What if I don\'t like the redesign?', "Then you've lost nothing but 30 minutes, and you still know which parts of your current page hold sales back."),
+        ('What if my store does less than $100k a month?', "Then a redesign usually pays off too slowly to be worth your time yet. You'll see our test results instead, so you can borrow the ideas that won."),
+      ] %}
+      <details{% if loop.first and false %} open{% endif %}>
+        <summary>{{ q }}<span class="material-symbols-outlined">add</span></summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 10. Final CTA #}
+<section class="fr-final" data-section="final_cta">
+  <div class="fr-wrap fr-final-grid">
+    <div class="fr-final-copy">
+      <p class="fr-eyebrow">Your traffic is already there</p>
+      <h2 class="fr-display">Find out what stands between your visitor and the <span class="fr-accent">sale.</span></h2>
+      <p class="fr-lead">Send us your most important product page. We study where shoppers hesitate and redesign it by hand. No generic audit, no obligation: a before and after of your own page.</p>
+      <a href="#apply" data-scroll-apply class="fr-btn fr-btn-block">See if your store qualifies</a>
+      <p class="fr-scarcity"><span class="fr-dot"></span>Only 5 free redesigns a month</p>
+      <p class="fr-small-note">For Shopify brands doing $100k or more a month.</p>
+    </div>
+    <div class="fr-final-photo">
+      <figure class="fr-final-card">
+        <img src="{{ url_for('static', filename=img ~ 'stijn.jpg') }}" alt="Stijn Wollerich, founder of Sparksmetrics" loading="lazy" />
+        <figcaption><b>Stijn Wollerich</b>Founder. I review every redesign myself.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+{# Sticky CTA with social proof (mobile bar / desktop pill) #}
+<div class="fr-sticky" id="fr-sticky" aria-hidden="true">
+  <div class="fr-sticky-proof">
+    <img src="{{ url_for('static', filename=img ~ 'stijn.jpg') }}" alt="" />
+    <p><b><span class="st">★★★★★</span> 4.8/5<span class="d-only"> from 318 brands</span></b><span class="m-only">318 brands · 5 spots/mo</span><span class="d-only">Free product page redesign · only 5 a month</span></p>
+  </div>
+  <a href="#apply" data-scroll-apply class="fr-btn"><span class="m-only">Check if I qualify</span><span class="d-only">See if your store qualifies</span></a>
+</div>
+
+{# Chat widget: messages go to Stijn's inbox + Slack, reply by email #}
+<button type="button" id="sm-chat-btn" aria-controls="sm-chat" aria-expanded="false">
+  <img src="{{ url_for('static', filename=img ~ 'stijn.jpg') }}" alt="" /><span class="live"></span>
+  <span>Questions? Ask Stijn</span>
+</button>
+<div id="sm-chat" role="dialog" aria-label="Chat with Stijn">
+  <div class="head">
+    <img src="{{ url_for('static', filename=img ~ 'stijn.jpg') }}" alt="" />
+    <div style="flex:1">
+      <p style="margin:0;font-weight:700;line-height:1.2">Stijn Wollerich</p>
+      <p style="margin:.15rem 0 0;font-size:.75rem;color:rgba(255,255,255,.6)">Founder · usually replies within a few hours</p>
+    </div>
+    <button type="button" id="sm-chat-close" style="color:rgba(255,255,255,.7);background:none;border:0;cursor:pointer" aria-label="Close"><span class="material-symbols-outlined">close</span></button>
+  </div>
+  <div style="padding:1rem;display:flex;flex-direction:column;gap:.75rem" id="sm-chat-log">
+    <div class="bubble">Hi! Got a question about the free redesign or your store? Send it here and I'll get back to you personally by email.</div>
+  </div>
+  <form id="sm-chat-form" data-sm-manual style="padding:0 1rem 1rem;display:flex;flex-direction:column;gap:.5rem" novalidate>
+    <textarea id="sm-chat-msg" rows="3" placeholder="Type your question…"></textarea>
+    <div style="display:flex;gap:.5rem">
+      <input id="sm-chat-name" type="text" placeholder="Name" autocomplete="given-name" />
+      <input id="sm-chat-email" type="email" placeholder="Email (for my reply)" autocomplete="email" />
+    </div>
+    <p id="sm-chat-err" class="fr-hidden" style="margin:0;font-size:.75rem;color:#dc2626"></p>
+    <button type="submit" style="width:100%;min-height:44px;background:#FF4D00;color:#fff;font-weight:700;border-radius:.6rem;border:0;cursor:pointer">Send</button>
+  </form>
+</div>
+
+
+<script>
+  (function () {
+    var CALENDLY = {{ calendly_url|tojson }};
+    var STATIC_IMG = {{ url_for('static', filename=img)|tojson }};
+    var FORM_ID = "free-redesign-form";
+    var FORM_NAME = "Free Redesign Application";
+    var LEAD_TYPE = "free_redesign";
+    var STEP_NAMES = { 1: "monthly_revenue", 2: "store", 3: "contact" };
+    var form = document.getElementById("apply-form");
+    var err = document.getElementById("apply-error");
+    var nextBtn = document.getElementById("apply-next");
+    var backBtn = document.getElementById("apply-back");
+    function setProgress(n, done) {
+      var num = document.getElementById("step-num"); if (num) num.textContent = Math.min(n, TOTAL);
+      document.querySelectorAll(".apply-segs i").forEach(function (seg, i) { seg.classList.toggle("is-on", i < n); });
+      var box = document.getElementById("apply-steps");
+      if (box && done) { box.classList.add("is-done"); document.getElementById("apply-steps-label").innerHTML = "<b>Done</b>, application sent"; }
+    }
+    var TOTAL = 3;
+    var step = 1;
+    var answers = { monthly_revenue: "" };
+    var revenueLabel = "";
+    var params = new URLSearchParams(window.location.search);
+
+    // Calendly bookings inside this page are attributed to this form (sm-analytics listens to Calendly).
+    window.smScheduleFormId = FORM_ID;
+    window.smScheduleFormName = FORM_NAME;
+    window.smScheduleLeadType = "free_redesign_qualified";
+    window.smScheduleCalendlyUrl = CALENDLY;
+
+    function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    function uuid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); }
+    function show(el, on) { el.classList.toggle("fr-hidden", !on); }
+    // Earliest walkthrough day: 5 working days from today (Mon-Fri).
+    function workingDaysFromNow(n) {
+      var d = new Date();
+      while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) n--; }
+      return d;
+    }
+    function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+    function ga(eventName, data) {
+      try {
+        if (window.SmAnalytics) {
+          window.SmAnalytics.push(eventName, Object.assign({ form_id: FORM_ID, form_name: FORM_NAME, lead_type: LEAD_TYPE }, data || {}));
+        }
+      } catch (e) {}
+    }
+    function meta(eventName, data, standard) {
+      try { if (typeof fbq === "function") fbq(standard ? "track" : "trackCustom", eventName, Object.assign({ offer: LEAD_TYPE }, data || {})); } catch (e) {}
+    }
+
+    function showError(msg) {
+      err.textContent = msg; show(err, true);
+      ga("form_error", { form_step: step, form_step_total: TOTAL, form_step_name: STEP_NAMES[step], click_text: msg });
+    }
+    function clearError() { show(err, false); }
+
+    var started = false;
+    function markStarted() {
+      if (started) return;
+      started = true;
+      ga("apply_form_start", { form_step: 1, form_step_total: TOTAL, form_step_name: STEP_NAMES[1] });
+      meta("ApplyFormStart");
+    }
+
+    function goTo(n) {
+      step = n;
+      form.querySelectorAll("[data-step]").forEach(function (el) {
+        show(el, Number(el.getAttribute("data-step")) === n);
+      });
+      setProgress(n);
+      backBtn.classList.toggle("fr-invisible", n === 1);
+      nextBtn.innerHTML = n === TOTAL ? "Claim my free redesign" : "Next &rarr;";
+      clearError();
+      ga("apply_step_view", { form_step: n, form_step_total: TOTAL, form_step_name: STEP_NAMES[n] });
+      var focusEl = form.querySelector('[data-step="' + n + '"] input');
+      if (focusEl) focusEl.focus();
+    }
+
+    function completeStep(n, extra) {
+      ga("form_step", Object.assign({ form_step: n, form_step_total: TOTAL, form_step_name: STEP_NAMES[n] }, extra || {}));
+      meta("ApplyStep", Object.assign({ step: n, step_name: STEP_NAMES[n] }, extra && extra.revenue_band ? { revenue_band: extra.revenue_band } : {}));
+    }
+
+    function validate(n) {
+      if (n === 1 && !answers.monthly_revenue) return "Please pick your monthly revenue.";
+      if (n === 2 && !val("website_url")) return "Please enter your store URL.";
+      if (n === 3) {
+        if (!val("fname")) return "Please enter your first name.";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"))) return "Please enter a valid email.";
+      }
+      return "";
+    }
+
+    form.addEventListener("focusin", markStarted);
+    form.querySelectorAll("[data-choice]").forEach(function (group) {
+      var key = group.getAttribute("data-choice");
+      group.querySelectorAll(".apply-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          markStarted();
+          group.querySelectorAll(".apply-opt").forEach(function (b) { b.classList.remove("is-on"); });
+          btn.classList.add("is-on");
+          answers[key] = btn.getAttribute("data-value");
+          if (key === "monthly_revenue") {
+            revenueLabel = btn.textContent.trim();
+            completeStep(1, { question_id: "monthly_revenue", answer: answers[key], answer_label: revenueLabel, revenue_band: answers[key] });
+          }
+          setTimeout(function () { if (step < TOTAL) goTo(step + 1); }, 220);
+        });
+      });
+    });
+
+    backBtn.addEventListener("click", function () {
+      if (step > 1) { ga("apply_step_back", { form_step: step, form_step_name: STEP_NAMES[step] }); goTo(step - 1); }
+    });
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var problem = validate(step);
+      if (problem) return showError(problem);
+      if (step === 2) completeStep(2, { revenue_band: answers.monthly_revenue, has_pdp_url: !!val("pdp_url") });
+      if (step < TOTAL) return goTo(step + 1);
+      completeStep(3, { revenue_band: answers.monthly_revenue });
+
+      nextBtn.disabled = true; nextBtn.textContent = "Sending…";
+      var eventId = uuid();
+      var payload = {
+        website_url: val("website_url"),
+        pdp_url: val("pdp_url"),
+        monthly_revenue: answers.monthly_revenue,
+        fname: val("fname"),
+        email: val("email"),
+        event_id: eventId,
+        form_page_url: window.location.href,
+        utm_source: params.get("utm_source") || "",
+        utm_campaign: params.get("utm_campaign") || "",
+        utm_content: params.get("utm_content") || "",
+      };
+      ga("form_submit", { revenue_band: payload.monthly_revenue, answer_label: revenueLabel });
+      try {
+        var res = await fetch("/apply-free-redesign", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        var json = await res.json();
+        if (!json.success) throw new Error(json.error || "Something went wrong. Please try again.");
+        show(form, false);
+        setProgress(TOTAL, true);
+        show(document.getElementById("apply-free"), false);
+        if (json.qualified) {
+          try { if (typeof fbq === "function") fbq("init", "829320988492915", { em: payload.email.toLowerCase(), fn: payload.fname.toLowerCase() }); } catch (e2) {}
+          if (window.SmAnalytics && window.SmAnalytics.formSuccess) {
+            window.SmAnalytics.formSuccess({ form_id: FORM_ID, form_name: FORM_NAME, lead_type: "free_redesign_qualified", event_id: eventId, revenue_band: payload.monthly_revenue, answer_label: revenueLabel });
+          } else if (typeof fbq === "function") {
+            fbq("track", "Lead", { content_name: "free_redesign_application" }, { eventID: eventId });
+          }
+          var earliest = workingDaysFromNow(5);
+          var dayEl = document.getElementById("earliest-day");
+          if (dayEl) dayEl.textContent = earliest.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+          var url = CALENDLY + "&month=" + ymd(earliest).slice(0, 7) + "&date=" + ymd(earliest) + "&embed_type=Inline&embed_domain=" + encodeURIComponent(window.location.hostname) + "&name=" + encodeURIComponent(payload.fname) + "&email=" + encodeURIComponent(payload.email) + "&a1=" + encodeURIComponent(payload.pdp_url || payload.website_url);
+          var bookBtn = document.getElementById("book-now");
+          bookBtn.addEventListener("click", function () {
+            if (document.querySelector("#apply-calendly iframe")) return;
+            var iframe = document.createElement("iframe");
+            iframe.src = url; iframe.title = "Book your redesign walkthrough";
+            document.getElementById("apply-calendly").appendChild(iframe);
+            bookBtn.style.display = "none";
+            ga("cta_click", { click_text: "Book my free walkthrough", trigger_location: "thank_you" });
+          });
+          show(document.getElementById("apply-qualified"), true);
+        } else {
+          ga("apply_not_qualified", { revenue_band: payload.monthly_revenue, answer_label: revenueLabel });
+          meta("ApplicationNotQualified", { revenue_band: payload.monthly_revenue });
+          show(document.getElementById("apply-not-qualified"), true);
+        }
+        document.getElementById("apply").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (ex) {
+        showError(ex.message || "Network error. Please try again.");
+        nextBtn.disabled = false; nextBtn.innerHTML = "Claim my free redesign";
+      }
+    });
+
+
+    var ncs = document.querySelector("#apply-not-qualified a");
+    if (ncs) ncs.addEventListener("click", function () { ga("click", { click_label: "not_qualified_results", click_url: ncs.href }); });
+
+    // YouTube cards: play inline on click (thumbnail until then, so the page stays light)
+    document.querySelectorAll("[data-yt]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.querySelector("iframe")) return;
+        var id = btn.getAttribute("data-yt");
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        f.title = btn.getAttribute("aria-label") || "YouTube video";
+        btn.appendChild(f);
+        var play = btn.querySelector(".fr-yt-play"); if (play) play.remove();
+        ga("video_start", { video_provider: "youtube", video_id: id, click_text: (btn.getAttribute("aria-label") || "").slice(0, 100) });
+      });
+    });
+
+
+    document.querySelectorAll(".fr-faq details").forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (d.open) ga("faq_open", { question: null, click_text: ((d.querySelector("summary") || d).firstChild.textContent || "").trim().slice(0, 120) });
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      var seen = {};
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var id = en.target.getAttribute("data-section");
+          if (en.isIntersecting && !seen[id]) { seen[id] = true; ga("section_view", { section_id: id }); }
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll("[data-section]").forEach(function (el) { io.observe(el); });
+    }
+
+    // Sticky mobile CTA: shows once the hero button has scrolled away, hides while the form or final CTA is on screen.
+    (function () {
+      var bar = document.getElementById("fr-sticky");
+      var heroCta = document.querySelector(".fr-hero-cta");
+      var blockers = [document.getElementById("apply"), document.querySelector(".fr-final")].filter(Boolean);
+      if (!bar || !heroCta || !("IntersectionObserver" in window)) return;
+      var heroGone = false, blocked = {}, shownOnce = false;
+      function update() {
+        var anyBlocked = Object.keys(blocked).some(function (k) { return blocked[k]; });
+        var on = heroGone && !anyBlocked;
+        bar.classList.toggle("is-on", on);
+        bar.setAttribute("aria-hidden", on ? "false" : "true");
+        document.body.classList.toggle("fr-sticky-on", on);
+        if (on && !shownOnce) { shownOnce = true; ga("sticky_cta_view"); }
+      }
+      new IntersectionObserver(function (es) {
+        heroGone = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+        update();
+      }).observe(heroCta);
+      var bo = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { blocked[blockers.indexOf(en.target)] = en.isIntersecting; });
+        update();
+      }, { threshold: 0.05 });
+      blockers.forEach(function (el) { bo.observe(el); });
+    })();
+
+    // Chat widget: on mobile it stays hidden while the hero button or the form is on screen, so it never covers them.
+    (function () {
+      var b = document.getElementById("sm-chat-btn");
+      var watched = [document.querySelector(".fr-fan-cta"), document.getElementById("apply")].filter(Boolean);
+      if (!("IntersectionObserver" in window) || !b || !watched.length) return;
+      var visible = {};
+      b.classList.add("is-hidden");
+      var obs = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { visible[watched.indexOf(en.target)] = en.isIntersecting; });
+        b.classList.toggle("is-hidden", Object.keys(visible).some(function (k) { return visible[k]; }));
+      }, { threshold: 0.15 });
+      watched.forEach(function (el) { obs.observe(el); });
+    })();
+    var chat = document.getElementById("sm-chat");
+    var chatBtn = document.getElementById("sm-chat-btn");
+    function setChat(open) { chat.classList.toggle("open", open); chatBtn.setAttribute("aria-expanded", open ? "true" : "false"); if (open) document.getElementById("sm-chat-msg").focus(); }
+    chatBtn.addEventListener("click", function () {
+      setChat(!chat.classList.contains("open"));
+      if (chat.classList.contains("open")) ga("chat_open");
+    });
+    document.getElementById("sm-chat-close").addEventListener("click", function () { setChat(false); ga("chat_close"); });
+    document.getElementById("sm-chat-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var msg = val("sm-chat-msg"), name = val("sm-chat-name"), email = val("sm-chat-email");
+      var cErr = document.getElementById("sm-chat-err");
+      show(cErr, false);
+      if (!msg) { cErr.textContent = "Type a message first."; return show(cErr, true); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { cErr.textContent = "Add your email so I can reply."; return show(cErr, true); }
+      var btn = this.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = "Sending…";
+      try {
+        var res = await fetch("/chat-message", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, email: email, message: msg, page: window.location.href }) });
+        var json = await res.json();
+        if (!json.success) throw new Error(json.error || "Couldn't send. Please try again.");
+        var log = document.getElementById("sm-chat-log");
+        var mine = document.createElement("div"); mine.className = "bubble me"; mine.textContent = msg; log.appendChild(mine);
+        var reply = document.createElement("div"); reply.className = "bubble";
+        reply.textContent = "Thanks" + (name ? " " + name : "") + "! Got your message. I'll reply to " + email + " personally, usually within a few hours.";
+        log.appendChild(reply);
+        this.style.display = "none";
+        ga("chat_message_sent", { form_id: "sm-chat", form_name: "Chat widget" });
+        meta("Contact", {}, true);
+      } catch (ex) {
+        cErr.textContent = ex.message; show(cErr, true);
+        btn.disabled = false; btn.textContent = "Send";
+      }
+    });
+
+    // Every CTA on this page goes to the application form.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-audit-modal], [data-scroll-apply]");
+      if (!a) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var sec = a.closest("[data-section]");
+      ga("cta_click", { click_text: (a.textContent || "").trim().slice(0, 80), trigger_location: sec ? sec.getAttribute("data-section") : null });
+      document.getElementById("apply").scrollIntoView({ behavior: "smooth", block: "start" });
+    }, true);
+
+    document.querySelectorAll(".spark-exp-strip").forEach(function (sec) {
+      var track_ = sec.querySelector(".spark-exp-strip-track");
+      var prev = sec.querySelector(".spark-exp-strip-prev");
+      var next = sec.querySelector(".spark-exp-strip-next");
+      if (!track_) return;
+      function scrollByDir(dir) { track_.scrollBy({ left: dir * Math.max(track_.clientWidth * 0.85, 300), behavior: "smooth" }); }
+      if (prev) prev.addEventListener("click", function () { scrollByDir(-1); });
+      if (next) next.addEventListener("click", function () { scrollByDir(1); });
+    });
+  })();
+</script>
+{% endblock %}
