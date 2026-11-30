@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Book a {{ call.title }} | Sparksmetrics{% endblock %}
+{% block meta_description %}Book a {{ call.title|lower }} with Stijn Wollerich, founder of Sparksmetrics. 30 minutes on Google Meet, no pitch.{% endblock %}
+{% block head_extras %}<meta name="robots" content="noindex, follow" />{% endblock %}
+{% block content %}
+<section class="bg-light-base py-10 md:py-14">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-center gap-3 mb-4">
+      <img src="{{ url_for('static', filename='images/pdp_redesign/stijn.jpg') }}" alt="Stijn Wollerich" class="w-12 h-12 rounded-full object-cover m-0" />
+      <p class="m-0 text-sm text-gray-500 text-left leading-snug"><span class="font-bold text-deep-charcoal">Stijn Wollerich</span><br />Founder, Sparksmetrics</p>
+    </div>
+    <h1 class="text-center text-2xl md:text-4xl font-display font-black text-deep-charcoal uppercase tracking-tighter mb-2">Book your {{ call.title|lower }}</h1>
+    <p class="text-center text-gray-600 mb-8">30 minutes on Google Meet with me. Pick a time that works for you.</p>
+    <div data-sm-booking data-type="{{ call_type }}" data-source="book-page"
+         data-name="{{ prefill_name }}" data-email="{{ prefill_email }}" data-website="{{ prefill_website }}"
+         data-form-id="book-page" data-form-name="Book page" data-lead-type="booking_{{ call_type }}"></div>
+  </div>
+</section>
+{% endblock %}

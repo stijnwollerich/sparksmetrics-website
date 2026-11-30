@@ -1,0 +1,11 @@
+[Unit]
+Description=Send booking reminder emails (24h and 1h before calls)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/sparksmetrics
+EnvironmentFile=/var/www/sparksmetrics/.env
+ExecStart=/var/www/sparksmetrics/.venv/bin/python tasks/booking_reminders.py

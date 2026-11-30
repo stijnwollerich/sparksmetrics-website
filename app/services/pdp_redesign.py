@@ -61,10 +61,12 @@ def stripe_configured() -> bool:
 
 
 def get_calendly_url() -> str:
-    return (
-        os.environ.get("PDP_REDESIGN_CALENDLY_URL")
-        or "https://calendly.com/stijn-wollerich/conversion-rate-optimization?hide_gdpr_banner=1"
-    ).strip()
+    """Booking link for the PDP pages. Calendly is gone: always our own /book page
+    (an old PDP_REDESIGN_CALENDLY_URL pointing at calendly.com is ignored)."""
+    url = (os.environ.get("PDP_REDESIGN_CALENDLY_URL") or "").strip()
+    if url and "calendly.com" not in url:
+        return url
+    return "/book"
 
 
 def get_meta_pixel_id() -> str:

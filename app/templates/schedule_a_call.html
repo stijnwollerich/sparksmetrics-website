@@ -80,48 +80,7 @@ your funnel and next steps. Used by 217+ brands.{% endblock %} {% block og_title
 
 <section class="py-12 md:py-16 bg-white border-b border-gray-100" id="cta">
   <div class="max-w-7xl mx-auto px-6 w-full">
-    <div
-      class="calendly-inline-widget w-full"
-      data-url="https://calendly.com/stijn-wollerich/free-30-minute-strategy-session?hide_gdpr_banner=1"
-      style="min-width: 100%; height: 700px"
-    ></div>
+    <div data-sm-booking data-type="call" data-source="schedule-a-call" data-form-id="schedule-page" data-form-name="Schedule a Call page" data-lead-type="strategy_session"></div>
   </div>
 </section>
-<script
-  type="text/javascript"
-  src="https://assets.calendly.com/assets/external/widget.js"
-  async
-></script>
-<script>
-  // Push a datalayer event when the inline Calendly widget iframe is added & loaded
-  (function () {
-    try {
-      var container = document.querySelector(".calendly-inline-widget");
-      if (!container) return;
-      // Observe for iframe insertion
-      var mo = new MutationObserver(function (mutations) {
-        mutations.forEach(function (m) {
-          m.addedNodes.forEach(function (node) {
-            if (node.tagName === "IFRAME") {
-              node.addEventListener("load", function () {
-                if (window.SmAnalytics) {
-                  window.smScheduleFormId = "calendly-inline";
-                  window.smScheduleFormName = "Schedule a Call — Calendly";
-                  window.smScheduleCalendlyUrl = container.getAttribute("data-url");
-                  window.SmAnalytics.scheduleOpen({
-                    form_id: "calendly-inline",
-                    form_name: "Schedule a Call — Calendly",
-                    lead_type: "strategy_session",
-                    calendly_url: container.getAttribute("data-url"),
-                  });
-                }
-              });
-            }
-          });
-        });
-      });
-      mo.observe(container, { childList: true, subtree: true });
-    } catch (err) {}
-  })();
-</script>
 {% endblock %}

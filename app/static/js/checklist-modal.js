@@ -1,6 +1,4 @@
 (function () {
-  var CALENDLY_URL =
-    "https://calendly.com/stijn-wollerich/free-30-minute-strategy-session?hide_gdpr_banner=1";
 
   var modal = document.getElementById("lead-modal");
   var form = document.getElementById("lead-form");
@@ -337,18 +335,31 @@
         : "Your audit is on its way to your inbox. Book a call below and we’ll walk through it together — we’ll show you exactly where you’re leaking and what to fix first.";
     }
     if (calendlyIframe) {
-      calendlyIframe.src = CALENDLY_URL;
+      var meta = leadFormMeta(currentModalType, currentResourceSlug);
+      window.smScheduleFormId = "lead-form";
+      window.smScheduleFormName = meta.form_name;
+      window.smScheduleLeadType = meta.lead_type;
+      if (window.SmBooking) {
+        var fnameEl = document.getElementById("lead-fname");
+        var emailEl = document.getElementById("lead-email");
+        var siteEl = document.getElementById("lead-website-url");
+        window.SmBooking.replaceIframe(calendlyIframe, {
+          type: currentModalType === "audit" ? "audit" : "call",
+          source: "lead-modal-" + (currentModalType || "resource"),
+          name: fnameEl ? fnameEl.value.trim() : "",
+          email: emailEl ? emailEl.value.trim() : "",
+          website: siteEl ? siteEl.value.trim() : "",
+          formId: "lead-form",
+          formName: meta.form_name,
+          leadType: meta.lead_type,
+        });
+      }
       if (window.SmAnalytics) {
-        window.smScheduleFormId = "lead-form";
-        window.smScheduleFormName = leadFormMeta(currentModalType, currentResourceSlug).form_name;
-        window.smScheduleLeadType = leadFormMeta(currentModalType, currentResourceSlug).lead_type;
-        window.smScheduleCalendlyUrl = CALENDLY_URL;
         window.SmAnalytics.scheduleOpen({
           form_id: "lead-form",
-          form_name: window.smScheduleFormName,
-          lead_type: window.smScheduleLeadType,
+          form_name: meta.form_name,
+          lead_type: meta.lead_type,
           user_data: collectLeadUserData(),
-          calendly_url: CALENDLY_URL,
         });
       }
     }

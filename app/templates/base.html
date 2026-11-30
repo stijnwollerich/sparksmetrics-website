@@ -43,6 +43,8 @@
       });
     </script>
     <script src="{{ url_for('static', filename='js/sm-analytics.js') }}?v=10"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sm-booking.css') }}?v=7" />
+    <script src="{{ url_for('static', filename='js/sm-booking.js') }}?v=4" defer></script>
     <!-- PostMessage wrapper removed to avoid interfering with third-party embeds -->
     <!-- Global error suppression removed to avoid hiding root causes -->
     <meta charset="utf-8" />
@@ -98,7 +100,6 @@
     <link rel="icon" type="image/x-icon" href="{{ url_for('main.favicon') }}" />
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="https://calendly.com" rel="preconnect" />
     {# Load fonts async to avoid render-blocking (saves ~8s on slow connections)
     #}
     <link
@@ -449,7 +450,7 @@
     ) %}
     {% if not _pdp_funnel %}
     {% include 'includes/_lead_modal.html' %}
-    {# Schedule-a-call modal: Calendly only, no form. Opened by links to
+    {# Schedule-a-call modal: our own booking widget (sm-booking.js), no form. Opened by links to
     schedule-a-call. #}
     <div
       id="schedule-modal"
@@ -467,11 +468,11 @@
         class="absolute inset-0 flex items-center justify-center p-4 md:p-6 pointer-events-none"
       >
         <div
-          class="bg-white rounded-3xl shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-hidden pointer-events-auto flex flex-col border border-gray-100"
+          class="bg-white rounded-3xl shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-hidden smb-mpanel smb-mpanel--copyfirst pointer-events-auto flex flex-col border border-gray-100"
         >
           <div class="flex flex-col md:flex-row flex-1 min-h-0">
             <div
-              class="flex flex-col md:w-[55%] min-h-[70vh] md:min-h-[80vh] bg-gray-50"
+              class="flex flex-col md:w-[55%] min-h-[70vh] md:min-h-[80vh] bg-gray-50 smb-mcol"
             >
               <div
                 class="flex items-center justify-between p-4 border-b border-gray-200 shrink-0"
@@ -489,7 +490,7 @@
                   <span class="material-symbols-outlined">close</span>
                 </button>
               </div>
-              <div class="flex-1 min-h-0">
+              <div class="flex-1 min-h-0 overflow-y-auto p-3 md:p-4">
                 <iframe
                   id="schedule-calendly-iframe"
                   title="Schedule a call"
@@ -499,7 +500,7 @@
               </div>
             </div>
             <div
-              class="p-8 md:p-12 md:w-[45%] flex flex-col overflow-y-auto bg-white border-t md:border-t-0 md:border-l border-gray-100 rounded-b-3xl md:rounded-b-none md:rounded-r-3xl"
+              class="p-8 md:p-12 md:w-[45%] flex flex-col overflow-y-auto bg-white border-t md:border-t-0 md:border-l border-gray-100 rounded-b-3xl md:rounded-b-none md:rounded-r-3xl smb-mcopy"
             >
               <h2
                 id="schedule-modal-title"
@@ -524,7 +525,7 @@
                   <span class="text-sm font-semibold text-deep-charcoal">Same process we use for $10M+ brands.</span>
                 </li>
               </ul>
-              <div class="pt-5 border-t border-gray-200">
+              <div class="pt-5 border-t border-gray-200 smb-mhide">
                 <p class="text-gray-500 text-xs italic leading-snug">
                   "Stijn is a great go-to resource for CRO and analytics. He shows you exactly where conversions break down."
                 </p>
@@ -703,7 +704,7 @@
       defer
     ></script>
     <script
-      src="{{ url_for('static', filename='js/checklist-modal.js') }}?v=13"
+      src="{{ url_for('static', filename='js/checklist-modal.js') }}?v=14"
       defer
     ></script>
     {% endif %}
@@ -756,25 +757,30 @@
     </script>
     <script>
       (function () {
-        var CALENDLY_URL =
-          "https://calendly.com/stijn-wollerich/free-30-minute-strategy-session?hide_gdpr_banner=1";
         var modal = document.getElementById("schedule-modal");
         var iframe = document.getElementById("schedule-calendly-iframe");
         if (!modal || !iframe) return;
         function openScheduleModal() {
-          iframe.src = CALENDLY_URL;
+          window.smScheduleFormId = "schedule-modal";
+          window.smScheduleFormName = "Schedule a Call (Header Modal)";
+          window.smScheduleLeadType = "strategy_session";
+          if (window.SmBooking) {
+            window.SmBooking.replaceIframe(iframe, {
+              type: "call",
+              source: "header-modal",
+              formId: "schedule-modal",
+              formName: "Schedule a Call (Header Modal)",
+              leadType: "strategy_session",
+            });
+          }
           modal.classList.remove("hidden");
           modal.setAttribute("aria-hidden", "false");
           document.body.style.overflow = "hidden";
           if (window.SmAnalytics) {
-            window.smScheduleFormId = "schedule-modal";
-            window.smScheduleFormName = "Schedule a Call (Header Modal)";
-            window.smScheduleCalendlyUrl = CALENDLY_URL;
             window.SmAnalytics.scheduleOpen({
               form_id: "schedule-modal",
               form_name: "Schedule a Call (Header Modal)",
               lead_type: "strategy_session",
-              calendly_url: CALENDLY_URL,
               trigger_location: "header",
             });
           }
@@ -782,7 +788,6 @@
         function closeScheduleModal() {
           modal.classList.add("hidden");
           modal.setAttribute("aria-hidden", "true");
-          iframe.src = "about:blank";
           document.body.style.overflow = "";
         }
         document.addEventListener("click", function (e) {

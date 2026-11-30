@@ -84,15 +84,8 @@
           where you're leaking revenue—without spending more on ads.
         </p>
       </div>
-      <!-- Calendly inline widget begin -->
-      <div
-        id="mss-calendly-inline"
-        class="calendly-inline-widget"
-        data-url="https://calendly.com/stijn-wollerich/conversion-rate-optimization?hide_gdpr_banner=1"
-        data-auto-load="false"
-        style="min-width: 320px; height: 700px"
-      ></div>
-      <!-- Calendly inline widget end -->
+      <!-- Booking widget (sm-booking.js), mounted by strategy-session-funnel.js -->
+      <div id="mss-calendly-inline" data-sm-booking="manual"></div>
       <p class="sr-only">
         Trouble booking?
         <a href="mailto:connect@sparksmetrics.com">connect@sparksmetrics.com</a>
@@ -293,15 +286,8 @@
       <p class="mss-step-calendly-copy">
         Pick a time — 30 minutes, video call.
       </p>
-      <!-- Calendly inline widget begin -->
-      <div
-        id="mss-calendly-inline"
-        class="calendly-inline-widget"
-        data-url="https://calendly.com/stijn-wollerich/conversion-rate-optimization?hide_gdpr_banner=1"
-        data-auto-load="false"
-        style="min-width: 320px; height: 700px"
-      ></div>
-      <!-- Calendly inline widget end -->
+      <!-- Booking widget (sm-booking.js), mounted by strategy-session-funnel.js -->
+      <div id="mss-calendly-inline" data-sm-booking="manual"></div>
       <p class="sr-only">
         Trouble booking?
         <a href="mailto:connect@sparksmetrics.com">connect@sparksmetrics.com</a>
@@ -370,9 +356,4 @@
 </div>
 {% endif %}
 
-<script
-  type="text/javascript"
-  src="https://assets.calendly.com/assets/external/widget.js"
-  async
-></script>
-<script src="{{ url_for('static', filename='js/strategy-session-funnel.js') }}?v=2" defer></script>
+<script src="{{ url_for('static', filename='js/strategy-session-funnel.js') }}?v=3" defer></script>

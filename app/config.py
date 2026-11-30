@@ -205,7 +205,7 @@ class Config:
     META_PIXEL_ID = os.environ.get("META_PIXEL_ID", "").strip()
     PDP_REDESIGN_CALENDLY_URL = (
         os.environ.get("PDP_REDESIGN_CALENDLY_URL")
-        or "https://calendly.com/stijn-wollerich/conversion-rate-optimization?hide_gdpr_banner=1"
+        or "/book"
     ).strip()
 
 

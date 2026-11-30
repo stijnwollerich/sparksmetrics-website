@@ -268,7 +268,6 @@ backed by data.{% endblock %} {% block primary_bar %}{% endblock %} {% block foo
 </style>
 {% endblock %} {% block body_class %}bg-white text-gray-800 font-sans{% endblock
 %} {% block content %}
-{% set calendly_url = "https://calendly.com/stijn-wollerich/free-30-minute-strategy-session?hide_gdpr_banner=1" %}
 <style>
   .apply-card { background:#fbfbfd; border:1px solid #e9e9f0; border-radius:1.25rem; overflow:hidden; box-shadow:0 20px 50px rgba(26,26,27,.06); text-align:left; }
   .apply-q { font-size:clamp(1.05rem,2.2vw,1.3rem); font-weight:700; color:#1A1A1B; line-height:1.45; margin-bottom:1rem; }
@@ -1010,7 +1009,6 @@ backed by data.{% endblock %} {% block primary_bar %}{% endblock %} {% block foo
 
 <script>
   (function () {
-    var CALENDLY = {{ calendly_url|tojson }};
     var FORM_ID = "apply-form";
     var FORM_NAME = "CRO Audit Application";
     var STEP_NAMES = { 1: "monthly_revenue", 2: "store_url", 3: "contact" };
@@ -1030,7 +1028,6 @@ backed by data.{% endblock %} {% block primary_bar %}{% endblock %} {% block foo
     window.smScheduleFormId = FORM_ID;
     window.smScheduleFormName = FORM_NAME;
     window.smScheduleLeadType = "apply_qualified";
-    window.smScheduleCalendlyUrl = CALENDLY;
 
     function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
     function uuid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); }
@@ -1151,10 +1148,13 @@ backed by data.{% endblock %} {% block primary_bar %}{% endblock %} {% block foo
           } else if (typeof fbq === "function") {
             fbq("track", "Lead", { content_name: "cro_audit_application" }, { eventID: eventId });
           }
-          var url = CALENDLY + "&embed_type=Inline&embed_domain=" + encodeURIComponent(window.location.hostname) + "&name=" + encodeURIComponent(payload.fname) + "&email=" + encodeURIComponent(payload.email) + "&a1=" + encodeURIComponent(payload.website_url);
-          var iframe = document.createElement("iframe");
-          iframe.src = url; iframe.title = "Book your audit call";
-          document.getElementById("apply-calendly").appendChild(iframe);
+          if (window.SmBooking) {
+            window.SmBooking.mount(document.getElementById("apply-calendly"), {
+              type: "audit", source: "apply", flat: true,
+              name: payload.fname, email: payload.email, website: payload.website_url,
+              formId: FORM_ID, formName: FORM_NAME, leadType: "apply_qualified",
+            });
+          }
           document.getElementById("apply-qualified").classList.remove("hidden");
         } else {
           ga("apply_not_qualified", { revenue_band: payload.monthly_revenue, answer_label: revenueLabel });

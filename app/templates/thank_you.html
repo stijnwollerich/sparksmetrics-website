@@ -151,7 +151,7 @@ endblock %} {% block footer %}{% endblock %} {% block audit_bar %}{% endblock %}
     </div>
   </section>
 
-  {# 4. Calendly — the CTA #}
+  {# 4. Booking widget: the CTA #}
   <section class="flex-1 py-8 md:py-12" id="calendly">
     <div class="w-full max-w-[1100px] mx-auto px-4 md:px-6">
       <h2
@@ -162,11 +162,7 @@ endblock %} {% block footer %}{% endblock %} {% block audit_bar %}{% endblock %}
       <p class="text-gray-500 text-sm text-center mb-4">
         Free strategy session. No strings attached.
       </p>
-      <div
-        class="calendly-inline-widget w-full"
-        data-url="https://calendly.com/stijn-wollerich/free-30-minute-strategy-session?hide_gdpr_banner=1"
-        style="min-width: 320px; height: 700px"
-      ></div>
+      <div data-sm-booking data-type="call" data-source="thank-you" data-form-id="thank-you-booking" data-form-name="Thank You page booking" data-lead-type="strategy_session"></div>
     </div>
   </section>
 
@@ -1044,37 +1040,4 @@ endblock %} {% block footer %}{% endblock %} {% block audit_bar %}{% endblock %}
   </span>
 </a>
 
-<script
-  type="text/javascript"
-  src="https://assets.calendly.com/assets/external/widget.js"
-  async
-></script>
-<script>
-  (function () {
-    var container = document.querySelector(".calendly-inline-widget");
-    if (!container) return;
-    var mo = new MutationObserver(function (mutations) {
-      mutations.forEach(function (m) {
-        m.addedNodes.forEach(function (node) {
-          if (node.tagName === "IFRAME") {
-            node.addEventListener("load", function () {
-              if (window.SmAnalytics) {
-                window.smScheduleFormId = "calendly-inline";
-                window.smScheduleFormName = "Thank You — Calendly";
-                window.smScheduleCalendlyUrl = container.getAttribute("data-url");
-                window.SmAnalytics.scheduleOpen({
-                  form_id: "calendly-inline",
-                  form_name: "Thank You — Calendly",
-                  lead_type: "strategy_session",
-                  calendly_url: container.getAttribute("data-url"),
-                });
-              }
-            });
-          }
-        });
-      });
-    });
-    mo.observe(container, { childList: true, subtree: true });
-  })();
-</script>
 {% endblock %}

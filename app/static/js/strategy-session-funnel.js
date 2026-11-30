@@ -2,8 +2,6 @@
   var funnel = document.getElementById("mss-funnel");
   if (!funnel) return;
 
-  var CALENDLY_URL =
-    "https://calendly.com/stijn-wollerich/conversion-rate-optimization?hide_gdpr_banner=1";
   var TOTAL = 6;
   var EMBED = funnel.getAttribute("data-embed") === "1";
   var CALENDLY_FIRST = funnel.getAttribute("data-calendly-first") === "1";
@@ -256,15 +254,10 @@
     }).catch(function () {});
   }
 
-  function buildCalendlyUrl(fname, email) {
-    var url = CALENDLY_URL;
-    if (fname) url += "&name=" + encodeURIComponent(fname);
-    if (email) url += "&email=" + encodeURIComponent(email);
-    return url;
-  }
-
   function sizeCalendlyViewport() {
-    if (!calendlyInline || !funnel.classList.contains("is-calendly-step")) {
+    // Own booking widget sizes itself; nothing to do (kept so resize hooks still work).
+    if (calendlyInline) return;
+    if (!funnel.classList.contains("is-calendly-step")) {
       return;
     }
     if (EMBED) {
@@ -293,33 +286,21 @@
     var emailEl = funnel.querySelector("#mss-email");
     var fname = fnameEl ? fnameEl.value.trim() : "";
     var email = emailEl ? emailEl.value.trim() : "";
-    var widgetUrl = buildCalendlyUrl(fname, email);
-
-    calendlyInline.setAttribute("data-url", widgetUrl);
     calendlyInline.innerHTML = "";
-    calendlyInline.removeAttribute("data-processed");
-    sizeCalendlyViewport();
-
-    var attempts = 0;
-    function initWidget() {
-      if (window.Calendly && window.Calendly.initInlineWidget) {
-        window.Calendly.initInlineWidget({
-          url: widgetUrl,
-          parentElement: calendlyInline,
-          prefill: { name: fname, email: email },
-          resize: true,
-        });
-        window.setTimeout(sizeCalendlyViewport, 120);
-        return;
-      }
-      if (++attempts > 160) return;
-      window.setTimeout(initWidget, 50);
+    if (window.SmBooking) {
+      window.SmBooking.mount(calendlyInline, {
+        // Standalone page shows the calendar first (no questions asked): generic call. After the form: strategy call.
+        type: CALENDLY_FIRST ? "call" : "strategy",
+        source: EMBED ? "strategy-session-embed" : "strategy-session",
+        name: fname,
+        email: email,
+        formId: window.smScheduleFormId || "mss-funnel",
+        formName: window.smScheduleFormName || "30 Minute Strategy Session",
+        leadType: "strategy_session",
+      });
     }
-    initWidget();
     syncStrategyStep(6);
-    pushStrategySessionGtm("calendly_open", 6, "", {
-      calendly_url: widgetUrl,
-    });
+    pushStrategySessionGtm("calendly_open", 6, "", {});
   }
 
   function steps() {

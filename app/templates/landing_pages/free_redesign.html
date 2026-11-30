@@ -395,7 +395,6 @@ twitter_title %}We'll redesign your product page for free | Sparksmetrics{% endb
   <p class="fr-scarcity"><span class="fr-dot"></span>Only 5 free redesigns a month</p>
 </div>
 {% endmacro %}
-{% set calendly_url = "https://calendly.com/stijn-wollerich/free-30-minute-strategy-session?hide_gdpr_banner=1" %}
 {% set img = 'images/pdp_redesign/' %}
 
 {# 1. Hero #}
@@ -814,7 +813,6 @@ twitter_title %}We'll redesign your product page for free | Sparksmetrics{% endb
 
 <script>
   (function () {
-    var CALENDLY = {{ calendly_url|tojson }};
     var STATIC_IMG = {{ url_for('static', filename=img)|tojson }};
     var FORM_ID = "free-redesign-form";
     var FORM_NAME = "Free Redesign Application";
@@ -840,7 +838,6 @@ twitter_title %}We'll redesign your product page for free | Sparksmetrics{% endb
     window.smScheduleFormId = FORM_ID;
     window.smScheduleFormName = FORM_NAME;
     window.smScheduleLeadType = "free_redesign_qualified";
-    window.smScheduleCalendlyUrl = CALENDLY;
 
     function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
     function uuid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); }
@@ -969,13 +966,15 @@ twitter_title %}We'll redesign your product page for free | Sparksmetrics{% endb
           var earliest = workingDaysFromNow(5);
           var dayEl = document.getElementById("earliest-day");
           if (dayEl) dayEl.textContent = earliest.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-          var url = CALENDLY + "&month=" + ymd(earliest).slice(0, 7) + "&date=" + ymd(earliest) + "&embed_type=Inline&embed_domain=" + encodeURIComponent(window.location.hostname) + "&name=" + encodeURIComponent(payload.fname) + "&email=" + encodeURIComponent(payload.email) + "&a1=" + encodeURIComponent(payload.pdp_url || payload.website_url);
           var bookBtn = document.getElementById("book-now");
           bookBtn.addEventListener("click", function () {
-            if (document.querySelector("#apply-calendly iframe")) return;
-            var iframe = document.createElement("iframe");
-            iframe.src = url; iframe.title = "Book your redesign walkthrough";
-            document.getElementById("apply-calendly").appendChild(iframe);
+            var host = document.getElementById("apply-calendly");
+            if (host.__smBooking || !window.SmBooking) return;
+            window.SmBooking.mount(host, {
+              type: "walkthrough", source: "free-redesign", flat: true,
+              name: payload.fname, email: payload.email, website: payload.pdp_url || payload.website_url,
+              formId: FORM_ID, formName: FORM_NAME, leadType: "free_redesign_qualified",
+            });
             bookBtn.style.display = "none";
             ga("cta_click", { click_text: "Book my free walkthrough", trigger_location: "thank_you" });
           });

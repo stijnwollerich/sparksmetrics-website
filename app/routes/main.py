@@ -3786,6 +3786,228 @@ def apply_free_redesign():
     return jsonify({"success": True, "qualified": qualified})
 
 
+
+# ---------------------------------------------------------------- own booking (replaces Calendly)
+
+_booking_alert_last = {"t": 0.0}
+
+
+def _booking_alert(msg: str) -> None:
+    """Slack ping (max once an hour) when the calendar connection breaks, so no booking silently fails."""
+    import time as _t
+
+    if _t.time() - _booking_alert_last["t"] < 3600:
+        return
+    _booking_alert_last["t"] = _t.time()
+    _notify_slack_simple(f":warning: *Booking widget problem:* {msg}")
+
+
+def _send_booking_email_async(kind: str, booking_data: dict) -> None:
+    """Confirmation / moved email from Stijn's mailbox, off the request thread (SMTP takes a few seconds)."""
+    import threading
+
+    host = (request.host or "").split(":")[0]
+    if host in ("localhost", "127.0.0.1"):
+        current_app.logger.info("booking %s email skipped on localhost for %s", kind, booking_data.get("email"))
+        return
+    logger = current_app.logger
+
+    def run():
+        from app.services import booking_emails
+
+        try:
+            ok = (booking_emails.send_confirmation if kind == "confirmation" else booking_emails.send_moved)(booking_data)
+            if not ok:
+                logger.warning("booking %s email not sent to %s", kind, booking_data.get("email"))
+        except Exception:
+            logger.exception("booking %s email failed", kind)
+
+    threading.Thread(target=run, daemon=True).start()
+
+
+def _booking_when(start_dt) -> str:
+    from app.services.booking import TZ
+
+    return start_dt.astimezone(TZ).strftime("%a %d %b %Y, %H:%M") + " (Amsterdam)"
+
+
+@main_bp.route("/api/booking/slots")
+def booking_slots():
+    from app.services import booking
+
+    try:
+        data = booking.available_slots(request.args.get("type"))
+    except booking.BookingError as e:
+        _booking_alert(str(e))
+        return jsonify({"error": str(e)}), 503
+    except Exception as e:  # network etc.
+        current_app.logger.exception("booking slots failed")
+        _booking_alert(f"slots failed: {e}")
+        return jsonify({"error": "The calendar is not reachable right now. Please try again in a minute."}), 503
+    _, ct = booking.call_type(data["type"])
+    data["question"] = ct["question"]
+    resp = jsonify(data)
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+@main_bp.route("/api/booking/book", methods=["POST"])
+def booking_book():
+    from app.services import booking
+
+    if _rate_limited("booking_book", per_ip=10, global_limit=300):
+        return _too_many_requests()
+    data = request.get_json(silent=True) or {}
+    name = (data.get("name") or "").strip()[:100]
+    email = (data.get("email") or "").strip()[:200]
+    website = (data.get("website") or "").strip()[:300]
+    note = (data.get("note") or "").strip()[:2000]
+    source = (data.get("source") or "").strip()[:200]
+    page = _ingest_form_page_url(data) or (data.get("page") or "")[:500]
+    event_id = (data.get("event_id") or "").strip()[:100] or None
+    if not name:
+        return jsonify({"success": False, "error": "Please add your name."}), 400
+    if not email or not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", email):
+        return jsonify({"success": False, "error": "Please add a valid email."}), 400
+    website_norm = (_normalize_shopify_url(website) or website) if website else ""
+    try:
+        res = booking.create_booking(
+            type_key=data.get("type"),
+            start_iso=data.get("start") or "",
+            name=name,
+            email=email,
+            website=website_norm,
+            note=note,
+            source=source or (page or ""),
+            tz=(data.get("tz") or "").strip()[:64],
+            manage_base_url=url_for("main.booking_manage", token="x", _external=True).rsplit("/", 1)[0],
+        )
+    except booking.BookingError as e:
+        return jsonify({"success": False, "error": str(e)}), 409
+    except Exception as e:
+        current_app.logger.exception("booking create failed")
+        _booking_alert(f"booking failed for {email}: {e}")
+        return jsonify({"success": False, "error": "Booking failed on our side. Please try again, or email stijn@sparksmetrics.com."}), 500
+
+    key, ct = booking.call_type(res["type"])
+    from datetime import datetime as _dt
+
+    when = _booking_when(_dt.fromisoformat(res["start"].replace("Z", "+00:00")))
+    stage = f"{ct['title']} | {when} | from: {source or page or '-'}"
+    if note:
+        stage += f" | note: {note[:300]}"
+    if res.get("dry_run"):
+        current_app.logger.info("booking dry run (no Google credentials): %s %s %s", name, email, stage)
+        return jsonify({"success": True, "dry_run": True, "manage_url": res["manage_url"], "start": res["start"]})
+
+    host = (request.host or "").split(":")[0]
+    if host in ("localhost", "127.0.0.1"):
+        # Local test: the calendar event is real, but no Spark lead, Slack post or Meta event.
+        current_app.logger.info("booking on localhost (no lead/Slack/Meta): %s %s %s", name, email, stage)
+        return jsonify({"success": True, "manage_url": res["manage_url"], "start": res["start"], "meet_link": res.get("meet_link")})
+
+    _send_booking_email_async(
+        "confirmation",
+        {
+            "name": name, "email": email, "start": _dt.fromisoformat(res["start"].replace("Z", "+00:00")),
+            "tz": res.get("tz"), "type": key, "meet_link": res.get("meet_link"),
+            "manage_url": res["manage_url"], "event_id": res.get("event_id"), "duration": ct["duration"],
+            "website": website_norm,
+        },
+    )
+    _send_meta_capi_event(
+        "Schedule",
+        event_id=event_id,
+        email=email,
+        first_name=name.split(" ")[0],
+        source_url=page or request.referrer,
+        custom_data={"content_name": f"booking_{key}"},
+    )
+    _save_lead(
+        name, email, "booking", resource_slug=None, website_url=website_norm or None,
+        form_page_url=page or None, business_stage=stage,
+        skip_background_cro_scan=True, enroll_nurture_override=False,
+    )
+    _notify_slack_lead(
+        name, email, "booking", resource_slug=None, business_stage=stage, website_url=website_norm or None,
+        slack_headline=f"*:calendar: Call booked: {ct['title']}*\n• When: {when}\n• Meet: {res.get('meet_link') or '-'}",
+        form_id="sm-booking", form_name=ct["title"], lead_type=f"booking_{key}", event="schedule_booked",
+    )
+    return jsonify({"success": True, "manage_url": res["manage_url"], "start": res["start"], "meet_link": res.get("meet_link")})
+
+
+@main_bp.route("/booking/<token>")
+def booking_manage(token):
+    from app.services import booking
+
+    b = None
+    error = None
+    try:
+        b = booking.find_booking(token)
+    except Exception as e:
+        current_app.logger.exception("booking lookup failed")
+        error = "We couldn't load your booking right now. Please try again in a minute."
+    if b:
+        b["when"] = _booking_when(b["start"])
+        b["title"] = booking.call_type(b["type"])[1]["title"]
+    return render_template("booking_manage.html", booking=b, token=token, error=error)
+
+
+@main_bp.route("/api/booking/<token>/cancel", methods=["POST"])
+def booking_cancel(token):
+    from app.services import booking
+
+    if _rate_limited("booking_cancel", per_ip=20):
+        return _too_many_requests()
+    try:
+        b = booking.cancel_booking(token)
+    except booking.BookingError as e:
+        return jsonify({"success": False, "error": str(e)}), 404
+    except Exception:
+        current_app.logger.exception("booking cancel failed")
+        return jsonify({"success": False, "error": "Cancelling failed on our side. Please email stijn@sparksmetrics.com."}), 500
+    _notify_slack_simple(f":x: *Call cancelled:* {b['name']} ({b['email']}), was {_booking_when(b['start'])}")
+    return jsonify({"success": True})
+
+
+@main_bp.route("/api/booking/<token>/reschedule", methods=["POST"])
+def booking_reschedule(token):
+    from app.services import booking
+
+    if _rate_limited("booking_reschedule", per_ip=20):
+        return _too_many_requests()
+    data = request.get_json(silent=True) or {}
+    try:
+        old = booking.find_booking(token)
+        b = booking.reschedule_booking(token, data.get("start") or "")
+    except booking.BookingError as e:
+        return jsonify({"success": False, "error": str(e)}), 409
+    except Exception:
+        current_app.logger.exception("booking reschedule failed")
+        return jsonify({"success": False, "error": "Rescheduling failed on our side. Please email stijn@sparksmetrics.com."}), 500
+    was = _booking_when(old["start"]) if old else "?"
+    b["manage_url"] = url_for("main.booking_manage", token=token, _external=True)
+    _send_booking_email_async("moved", b)
+    _notify_slack_simple(f":arrows_counterclockwise: *Call moved:* {b['name']} ({b['email']}) from {was} to {_booking_when(b['start'])}")
+    return jsonify({"success": True, "start": b["start"].isoformat()})
+
+
+@main_bp.route("/book/")
+@main_bp.route("/book")
+def book_page():
+    """Standalone booking page (replaces direct Calendly links)."""
+    from app.services import booking
+
+    key, ct = booking.call_type(request.args.get("type"))
+    return render_template(
+        "book.html",
+        call_type=key,
+        call=ct,
+        prefill_name=(request.args.get("name") or "")[:100],
+        prefill_email=(request.args.get("email") or "")[:200],
+        prefill_website=(request.args.get("website") or "")[:300],
+    )
+
 CHAT_INBOX = "stijn@sparksmetrics.com"
 
 

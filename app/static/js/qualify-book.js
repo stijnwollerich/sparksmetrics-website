@@ -1,7 +1,5 @@
 (function () {
   var STORAGE_KEY = "qualify_quiz_results";
-  var CALENDLY_BASE =
-    "https://calendly.com/stijn-wollerich/conversion-rate-optimization?hide_gdpr_banner=1";
   var BOOK_STEP = 9;
 
   var bookStep = document.getElementById("qualify-book-step");
@@ -150,37 +148,22 @@
     }).catch(function () {});
   }
 
-  function buildCalendlyUrl(data) {
-    var url = CALENDLY_BASE + "&utm_source=qualify_quiz";
-    if (data.email) url += "&email=" + encodeURIComponent(data.email);
-    if (data.fname) url += "&name=" + encodeURIComponent(data.fname);
-    return url;
-  }
-
   function mountCalendly(data) {
     if (calendlyMounted || !calendlyHost) return;
     calendlyMounted = true;
-    var widgetUrl = buildCalendlyUrl(data);
-    calendlyHost.setAttribute("data-url", widgetUrl);
-
-    function initWidget() {
-      if (window.Calendly && window.Calendly.initInlineWidget) {
-        window.Calendly.initInlineWidget({
-          url: widgetUrl,
-          parentElement: calendlyHost,
-          prefill: {
-            email: data.email || "",
-            name: data.fname || "",
-          },
-          resize: true,
-        });
-        pushGtm("calendly_open", { calendly_url: widgetUrl });
-        return;
-      }
-      window.setTimeout(initWidget, 50);
+    if (window.SmBooking) {
+      window.SmBooking.mount(calendlyHost, {
+        type: "strategy",
+        source: "qualify-quiz",
+        name: data.fname || "",
+        email: data.email || "",
+        website: data.website_url || data.website || "",
+        formId: window.smScheduleFormId || "qualify-quiz",
+        formName: window.smScheduleFormName || "Qualify Quiz",
+        leadType: window.smScheduleLeadType || "qualify_quiz",
+      });
     }
-
-    initWidget();
+    pushGtm("calendly_open", {});
   }
 
   function scrollToCalendly(source) {

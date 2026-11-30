@@ -11,10 +11,7 @@
 {% block audit_bar %}{% endblock %}
 {% block head_extras %}
 <meta name="robots" content="noindex, follow" />
-<link rel="preconnect" href="https://calendly.com" />
-<link rel="preconnect" href="https://assets.calendly.com" crossorigin />
 <link rel="preconnect" href="https://www.youtube.com" />
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
 {% include 'includes/_strategy_session_funnel_styles.html' %}
 {% include 'includes/_qualify_book_styles.html' %}
 <style>
@@ -812,7 +809,6 @@
 <script src="{{ url_for('static', filename='js/qualify-quiz-gtm.js') }}?v=2" defer></script>
 <script src="{{ url_for('static', filename='js/vsl-video-analytics.js') }}?v=2" defer></script>
 <script src="{{ url_for('static', filename='js/vsl-youtube-simple.js') }}?v=5" defer></script>
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-<script src="{{ url_for('static', filename='js/qualify-book.js') }}?v=13" defer></script>
+<script src="{{ url_for('static', filename='js/qualify-book.js') }}?v=14" defer></script>
 <script src="{{ url_for('static', filename='js/cro-qualify-quiz.js') }}?v=22" defer></script>
 {% endblock %}
