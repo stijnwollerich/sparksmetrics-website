@@ -18,7 +18,7 @@
 ] %}
 {% block head_extras %}
 <link rel="preconnect" href="https://www.youtube.com" />
-<link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=7" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=8" />
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for q, a in faq_items %}{"@type": "Question", "name": {{ q|tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ a|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
 </script>
@@ -53,7 +53,7 @@
       ('f4', rep ~ 'benefit-led-pdp-ab-test-22-5-more-conversions-for-a-home-wellness-after.webp'),
       ('f5', url_for('static', filename=img ~ 'atf-after-raw.webp')),
       ('f6', url_for('static', filename=img ~ 'exp18-after.webp')),
-      ('f7', rep ~ 'collection-card-ab-test-10-1-more-conversions-for-a-miniature-kit-after.webp'),
+      ('f7', rep ~ 'pdp-video-gallery-ab-test-5-8-higher-conversion-for-a-hobby-kit-brand-after.webp'),
     ] %}
     <div class="fr-phone {{ cls }}"><img src="{{ src }}" alt="" loading="eager" /></div>
     {% endfor %}
