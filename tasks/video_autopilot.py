@@ -305,6 +305,23 @@ def validate(data: dict, length_seconds: int) -> dict:
 
 # --------------------------------------------------------------------------- save + notify
 
+def youtube_publish_date(video_id: str) -> str:
+    """UTC upload date (YYYY-MM-DD) from the watch page, for videos older than the RSS feed. '' if not found."""
+    try:
+        req = urllib.request.Request(
+            f"https://www.youtube.com/watch?v={video_id}",
+            headers={"User-Agent": USER_AGENT, "Accept-Language": "en"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            html = resp.read().decode("utf-8", "replace")
+        m = re.search(r'"uploadDate":"([^"]+)"', html) or re.search(r'itemprop="datePublished" content="([^"]+)"', html)
+        if m:
+            return datetime.fromisoformat(m.group(1)).astimezone(timezone.utc).date().isoformat()
+    except Exception as exc:
+        log.warning("Could not read publish date for %s: %s", video_id, exc)
+    return ""
+
+
 def best_thumbnail(video_id: str) -> str:
     """maxresdefault exists for custom thumbnails; fall back to hqdefault (always there)."""
     url = f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg"
@@ -324,7 +341,11 @@ def save_page(video: dict, transcript: dict, data: dict, out_dir: Path) -> dict:
     same = existing.get(slug)
     if same and same["youtube_id"] != video["youtube_id"]:
         slug = f"{slug}-{video['youtube_id'][:5].lower()}"
-    published = (video.get("published") or "")[:10] or date.today().isoformat()
+    published = (
+        (video.get("published") or "")[:10]
+        or youtube_publish_date(video["youtube_id"])
+        or date.today().isoformat()
+    )
     page = {
         "thumbnail": best_thumbnail(video["youtube_id"]),
         "slug": slug,
