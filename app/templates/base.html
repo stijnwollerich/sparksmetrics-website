@@ -161,7 +161,7 @@
         ]
       }
     </script>
-    {% if sm_site %}<link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=6" />{% endif %}
+    {% if sm_site %}<link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=7" />{% endif %}
     {% block head_extras %}{% endblock %}
   </head>
   <body
@@ -551,6 +551,10 @@
     </div>
     <script>window.SM_V2_PAGE = window.SM_V2_PAGE || {{ request.path|tojson }};</script>
     <script src="{{ url_for('static', filename='js/sm-v2.js') }}?v=2" defer></script>
+    {% endif %}
+    {% if sm_site and not _p.startswith(('/schedule-a-call', '/book')) %}
+    {% include 'includes/_newsletter_popup.html' %}
+    <script src="{{ url_for('static', filename='js/sm-newsletter.js') }}?v=1" defer></script>
     {% endif %}
     {% block audit_bar %}{% if not sm_site %}
     <div

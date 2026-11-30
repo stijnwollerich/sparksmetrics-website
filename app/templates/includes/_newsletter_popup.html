@@ -1,0 +1,52 @@
+{# CRO newsletter popup (site pages only, see base.html). Logic: static/js/sm-newsletter.js #}
+<div class="nl-pop" id="nl-pop" role="dialog" aria-modal="true" aria-labelledby="nl-title" aria-hidden="true" hidden>
+  <div class="nl-backdrop" data-nl-close></div>
+  <div class="nl-card">
+    <button type="button" class="nl-close" data-nl-close aria-label="Close">&times;</button>
+
+    <div class="nl-visual" aria-hidden="true">
+      <div class="nl-test">
+        <span class="nl-test-tag"><i class="fr-dot"></i> Winning test</span>
+        <b>Size selector redesign</b>
+        <div class="nl-bars">
+          <div><span>Original</span><i style="--w:62%"></i></div>
+          <div class="is-win"><span>Variant</span><i style="--w:78%"></i></div>
+        </div>
+        <p class="nl-lift">+12.5% <small>conversion rate</small></p>
+      </div>
+      <div class="nl-mail">
+        <span>New edition</span>
+        <b>3 tests worth running this week</b>
+      </div>
+    </div>
+
+    <div class="nl-body">
+      <p class="fr-eyebrow">Free CRO newsletter</p>
+      <h2 class="fr-display nl-title" id="nl-title">Get the tests <span class="fr-accent">that won</span></h2>
+      <p class="nl-lead">What we learn from 350+ A/B tests on ecommerce stores, sent to your inbox. Free.</p>
+      <ul class="nl-list">
+        <li>Latest CRO trends we see across stores</li>
+        <li>A/B test ideas you can run this week</li>
+        <li>Winning site changes, with the real numbers</li>
+      </ul>
+
+      <form class="nl-form" id="nl-form" novalidate>
+        <label class="nl-sr" for="nl-fname">First name</label>
+        <input id="nl-fname" name="fname" type="text" autocomplete="given-name" placeholder="First name" required />
+        <label class="nl-sr" for="nl-email">Email</label>
+        <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Work email" required />
+        <input class="nl-hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" class="fr-btn nl-submit">Send me the newsletter</button>
+        <p class="nl-error" id="nl-error" role="alert"></p>
+        <p class="nl-fine">Free. No spam. Unsubscribe anytime.</p>
+      </form>
+
+      <div class="nl-done" id="nl-done" hidden>
+        <p class="nl-done-icon" aria-hidden="true">&#10003;</p>
+        <h3 class="fr-display">You're in<span id="nl-done-name"></span></h3>
+        <p class="nl-lead">The next edition lands in your inbox. Want a look at your own store sooner?</p>
+        <a href="{{ url_for('main.schedule_a_call') }}" class="fr-btn fr-btn-ghost nl-done-cta" data-nl-close-after>Book a free CRO call</a>
+      </div>
+    </div>
+  </div>
+</div>

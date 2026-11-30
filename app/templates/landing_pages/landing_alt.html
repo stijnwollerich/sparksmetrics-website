@@ -18,7 +18,7 @@
 ] %}
 {% block head_extras %}
 <link rel="preconnect" href="https://www.youtube.com" />
-<link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=6" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=7" />
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{% for q, a in faq_items %}{"@type": "Question", "name": {{ q|tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ a|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
 </script>

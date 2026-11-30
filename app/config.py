@@ -159,6 +159,8 @@ class Config:
     # CRO scan (Shopify) lead list: list ID for cro-scan thank-you signups (default 12).
     _cro_scan_list = (os.environ.get("BREVO_CRO_SCAN_LIST_ID") or "12").strip()
     BREVO_CRO_SCAN_LIST_ID = int(_cro_scan_list) if _cro_scan_list.isdigit() else 12
+    _newsletter_list = (os.environ.get("BREVO_NEWSLETTER_LIST_ID") or "").strip()
+    BREVO_NEWSLETTER_LIST_ID = int(_newsletter_list) if _newsletter_list.isdigit() else None
 
     # Slack: webhook URL for lead notifications. If set, every lead submission posts to Slack.
     SLACK_WEBHOOK_URL = os.environ.get("SLACK_WEBHOOK_URL", "").strip()

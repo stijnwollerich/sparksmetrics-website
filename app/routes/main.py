@@ -1784,6 +1784,10 @@ def _sync_lead_to_brevo(
         audit_list_id = current_app.config.get("BREVO_AUDIT_LIST_ID")
         if audit_list_id and audit_list_id not in list_ids:
             list_ids.append(audit_list_id)
+    if submission_type == "newsletter":
+        newsletter_list_id = current_app.config.get("BREVO_NEWSLETTER_LIST_ID")
+        if newsletter_list_id and newsletter_list_id not in list_ids:
+            list_ids.append(newsletter_list_id)
     attributes = {"FNAME": fname}
     if business_stage:
         attributes["BUSINESS_STAGE"] = business_stage
@@ -1956,6 +1960,7 @@ _SLACK_FORM_IDS: dict[str, str] = {
     "cro_cost_roi": "ccr-lead-form",
     "strategy_session": "mss-funnel",
     "pdp_intake": "pdp-redesign-intake",
+    "newsletter": "newsletter-form",
 }
 
 
@@ -1997,6 +2002,8 @@ def _derive_form_name(
         return "30 Minute Strategy Session"
     if lead_type == "pdp_intake":
         return "PDP Redesign Intake"
+    if lead_type == "newsletter":
+        return "CRO Newsletter (popup)"
     if lead_type == "vsl":
         return "Free CRO Video (VSL Gate)"
     if lead_type == "ebook":
@@ -2995,6 +3002,33 @@ def download_resource():
         return jsonify(payload)
     download_url = url_for("main.serve_download", slug=slug)
     return jsonify({"success": True, "download_url": download_url})
+
+
+@main_bp.route("/newsletter/subscribe", methods=["POST"])
+def newsletter_subscribe():
+    """CRO newsletter signup (popup on site pages). Lead type 'newsletter': into Spark + Brevo
+    newsletter list, no sales nurture sequence."""
+    if _rate_limited("newsletter_subscribe", per_ip=10):
+        return _too_many_requests()
+    data = request.get_json(silent=True) or {}
+    if (data.get("company") or "").strip():  # honeypot: bots fill every field
+        return jsonify({"success": True})
+    fname = (data.get("fname") or "").strip()[:100]
+    email = (data.get("email") or "").strip()[:254]
+    if not fname:
+        return jsonify({"success": False, "error": "First name required"}), 400
+    if not email or not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", email):
+        return jsonify({"success": False, "error": "Please enter a valid email"}), 400
+    _save_lead(
+        fname,
+        email,
+        "newsletter",
+        form_page_url=_ingest_form_page_url(data),
+        enroll_nurture_override=False,
+    )
+    _sync_lead_to_brevo(fname, email, "newsletter")
+    _notify_slack_lead(fname, email, "newsletter")
+    return jsonify({"success": True})
 
 
 @main_bp.route("/download/<slug>")
