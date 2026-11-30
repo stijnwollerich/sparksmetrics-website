@@ -3779,6 +3779,9 @@ def apply_free_redesign():
         slack_headline=(
             "*Free redesign application: QUALIFIED*" if qualified else "*Free redesign application: not qualified*"
         ),
+        form_id="free-redesign-form",
+        form_name="Free Product Page Redesign (/free-redesign)",
+        lead_type="free_redesign_qualified" if qualified else "free_redesign",
     )
     return jsonify({"success": True, "qualified": qualified})
 

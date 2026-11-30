@@ -140,7 +140,8 @@
     return (
       leadType === "audit_qualified" ||
       leadType === "cro_cost_roi_qualified" ||
-      leadType === "apply_qualified"
+      leadType === "apply_qualified" ||
+      leadType === "free_redesign_qualified"
     );
   }
 
@@ -156,6 +157,7 @@
       leadType === "cro_scan" ||
       leadType === "cro_cost_roi" ||
       leadType === "cro_cost_roi_qualified" ||
+      leadType === "free_redesign_qualified" ||
       leadType === "strategy_session"
     ) {
       return "lead";
