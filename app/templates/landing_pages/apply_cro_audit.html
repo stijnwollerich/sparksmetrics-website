@@ -896,7 +896,7 @@ backed by data.{% endblock %} {% block primary_bar %}{% endblock %} {% block foo
       </div>
 
       {# Team #}
-      <div class="grid grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] gap-3 md:gap-4">
+      <div class="grid grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto] gap-3 md:gap-4">
         <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-3 bg-light-base rounded-xl border border-gray-200 px-3 py-3">
           <img src="{{ url_for('static', filename='images/pdp_redesign/stijn.jpg') }}" alt="Stijn" class="w-11 h-11 rounded-full object-cover flex-shrink-0" loading="lazy" />
           <div><p class="font-bold text-deep-charcoal m-0">Stijn</p><p class="text-xs text-gray-500 m-0 mt-0.5">Founder &amp; strategy</p></div>
@@ -906,14 +906,10 @@ backed by data.{% endblock %} {% block primary_bar %}{% endblock %} {% block foo
           <div><p class="font-bold text-deep-charcoal m-0">Eze</p><p class="text-xs text-gray-500 m-0 mt-0.5">CRO lead</p></div>
         </div>
         <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-3 bg-light-base rounded-xl border border-gray-200 px-3 py-3">
-          <img src="{{ url_for('static', filename='images/team/isaac.jpg') }}" alt="Isaac" class="w-11 h-11 rounded-full object-cover flex-shrink-0" loading="lazy" />
-          <div><p class="font-bold text-deep-charcoal m-0">Isaac</p><p class="text-xs text-gray-500 m-0 mt-0.5">Tracking &amp; analytics</p></div>
-        </div>
-        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-2 sm:gap-3 bg-light-base rounded-xl border border-gray-200 px-3 py-3">
           <img src="{{ url_for('static', filename='images/team/mariana.jpg') }}" alt="Mariana" class="w-11 h-11 rounded-full object-cover flex-shrink-0" loading="lazy" />
           <div><p class="font-bold text-deep-charcoal m-0">Mariana</p><p class="text-xs text-gray-500 m-0 mt-0.5">Designer</p></div>
         </div>
-        <div class="flex lg:flex-col items-center justify-center gap-3 lg:gap-1 bg-light-base rounded-xl border border-dashed border-gray-300 px-3 py-3 lg:px-4 col-span-2 lg:col-span-1">
+        <div class="flex lg:flex-col items-center justify-center gap-3 lg:gap-1 bg-light-base rounded-xl border border-dashed border-gray-300 px-3 py-3 lg:px-4">
           <span class="w-11 h-11 rounded-full flex-shrink-0 bg-deep-charcoal text-white font-display font-black text-base flex items-center justify-center">+4</span>
           <p class="text-sm text-gray-500 m-0 lg:text-center leading-snug">developers &amp;<br class="hidden lg:block"> specialists</p>
         </div>

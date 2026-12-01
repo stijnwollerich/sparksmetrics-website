@@ -1,6 +1,6 @@
 # Sparksmetrics — GTM & dataLayer Spec
 
-**For:** Isaac (GTM setup)  
+**For:** analytics team (GTM setup)  
 **Site:** sparksmetrics.com  
 **GTM container:** `GTM-ML2ZDNH2`  
 **GA4:** `G-LHY1QG6J5T`  
