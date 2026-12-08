@@ -18,7 +18,7 @@
   <div class="fr-wrap">
     {{ v2.stars() }}
     <h1 class="fr-display">Know where you lose revenue. We fix it and prove it. <span class="fr-accent">Money back if we don't.</span></h1>
-    <p class="fr-lead">No more guessing. We audit your funnel, find the leaks, rank what moves the needle and run real A/B tests. You get data that says "this works" or "this doesn't". Positive ROI within 150 days, or we refund you.</p>
+    <p class="fr-lead">No more guessing. We audit your funnel, find the leaks, rank what moves the needle and run real A/B tests. You get data that says "this works" or "this doesn't". Positive ROI guaranteed, or we refund you.</p>
     <div class="fr-hero-cta">
       <a href="{{ url_for('main.schedule_a_call') }}" class="fr-btn fr-btn-block">Book your free CRO call</a>
       <p class="fr-scarcity"><span class="fr-dot"></span>Free audit, no pitch</p>
@@ -32,7 +32,7 @@
     <div class="v2-chip is-b" style="top:auto;bottom:4%"><i><span class="material-symbols-outlined">payments</span></i><div><b>8.53x</b><small>return on investment</small></div></div>
   </div>
   <div class="fr-wrap">
-    {{ v2.proofbar([('352+', 'A/B tests run'), ('217+', 'brands optimized'), ('150 days', 'positive ROI or money back')]) }}
+    {{ v2.proofbar([('352+', 'A/B tests run'), ('217+', 'brands optimized'), ('ROI', 'guaranteed, or your money back')]) }}
     {{ v2.logos() }}
   </div>
 </section>
@@ -72,7 +72,7 @@
         <p style="margin:1rem 0 0;color:#6b7280;font-size:.88rem">More spend, same (or worse) conversion. That gap is the leak.</p>
       </div>
     </div>
-    {{ v2.cta(light=true, label="Yes, I want data-driven CRO", note="Positive ROI within 150 days, or your money back") }}
+    {{ v2.cta(light=true, label="Yes, I want data-driven CRO", note="Positive ROI guaranteed, or your money back") }}
   </div>
 </section>
 
@@ -104,7 +104,7 @@
     </div>
     <div class="v2-guarantee">
       <span class="material-symbols-outlined">verified</span>
-      <div><b>Money-back guarantee.</b><p>We're confident enough in the process to back it. If we don't deliver a positive ROI within 150 days, you get your money back.</p></div>
+      <div><b>Money-back guarantee.</b><p>We're confident enough in the process to back it. If we don't deliver a positive ROI, you get your money back.</p></div>
     </div>
     {{ v2.cta(label="Get the CRO roadmap", note="We'll align on scope and next steps on the call") }}
   </div>
@@ -212,7 +212,7 @@
   ('How much traffic do we need?', "Enough to get a clear test result in a few weeks. On the call we look at your traffic and orders and tell you honestly how many tests a month your store can carry."),
   ('Do you work with our team or replace them?', "We work alongside your team. We handle strategy, design, development and running the tests, and you stay in the loop through Slack, weekly summaries and regular calls."),
   ('What is in the free audit?', "We look at your data and your pages to find where visitors drop off and where the biggest wins are. You leave the call knowing what leaks and what to fix first. No obligation."),
-  ('How does the money-back guarantee work?', "If your CRO program doesn't reach a positive ROI within 150 days, you get your money back. We only offer it because the process is built on tests, not guesses."),
+  ('How does the money-back guarantee work?', "If your CRO program doesn't reach a positive ROI, you get your money back. We only offer it because the process is built on tests, not guesses."),
 ]) }}
 
 {# 10. Final CTA #}

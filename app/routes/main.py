@@ -4129,7 +4129,7 @@ def llms_txt():
         "",
         "> Sparksmetrics is a conversion rate optimization (CRO) agency for Shopify and D2C ecommerce brands doing "
         "$100k+ a month. We find where a store loses revenue, then design, build and A/B test the fixes, so the same "
-        "traffic and ad spend bring in more revenue. Positive ROI within 150 days or your money back.",
+        "traffic and ad spend bring in more revenue. Positive ROI guaranteed or your money back.",
         "",
         "Founded and run by Stijn Wollerich, who reviews every store himself. 217+ brands optimized, rated 4.8 by 318 brands, "
         "100% success rate on Upwork. Brands we've worked with include TUSHY, Edikted, Canopy, Outdoor Research and Le Petit Chef. "
@@ -4152,7 +4152,7 @@ def llms_txt():
         "If tracking isn't verifiably correct after implementation, we fix it until it is.",
         "- Testing tools: Visually, Convert, VWO, Mida, or tests built straight into the theme code. Platforms: Shopify (most clients), WordPress/WooCommerce and custom builds.",
         "- Working rhythm: a shared Slack channel, weekly summaries and regular review calls. We work alongside the brand's own team.",
-        "- Guarantee: positive ROI within 150 days or your money back.",
+        "- Guarantee: positive ROI guaranteed or your money back.",
         "",
         "## Get started",
         "",
