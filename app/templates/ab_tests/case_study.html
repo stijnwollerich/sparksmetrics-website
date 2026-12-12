@@ -12,6 +12,7 @@
 <meta name="twitter:image" content="{{ url_for('main.ab_test_image', name=cs.images.winner, _external=True) }}" />
 {% endblock %}
 {% block head_extras %}
+<meta name="robots" content="noindex, nofollow" />
 <link rel="stylesheet" href="{{ url_for('static', filename='css/video-page.css') }}?v={{ video_css_v }}" />
 <script type="application/ld+json">{{ schema | tojson }}</script>
 {% endblock %}

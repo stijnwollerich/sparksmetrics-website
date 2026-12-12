@@ -1,0 +1,11 @@
+{# Login / sign-up form for the free Library. Set lib_next, lib_src, lib_button before including. #}
+<form class="vp-form" data-library-form data-next="{{ lib_next or '' }}" data-src="{{ lib_src or '' }}" novalidate>
+  <div class="vp-form-row">
+    <label>First name<input type="text" name="fname" autocomplete="given-name" required maxlength="80"></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+  </div>
+  <div class="vp-hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+  <button type="submit" class="vp-btn">{{ lib_button or 'Send me the login link' }}</button>
+  <p class="vp-form-error" aria-live="polite"></p>
+  <p class="vp-form-note">Free. No password: we email you a login link. Already in? Same form, you get a fresh link.</p>
+</form>

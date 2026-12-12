@@ -383,15 +383,20 @@
                   >Videos</a
                 >
               </li>
-              {% if ab_tests_public %}
               <li>
                 <a
                   class="text-sm text-slate-400 hover:text-white transition-colors"
                   href="{{ url_for('main.ab_tests_index') }}"
-                  >A/B Test Results</a
+                  >Winners Library</a
                 >
               </li>
-              {% endif %}
+              <li>
+                <a
+                  class="text-sm text-slate-400 hover:text-white transition-colors"
+                  href="{{ url_for('main.live_fix_landing') }}"
+                  >Live Fix</a
+                >
+              </li>
               <li>
                 <a
                   class="text-sm text-slate-400 hover:text-white transition-colors"
@@ -552,7 +557,8 @@
     <script>window.SM_V2_PAGE = window.SM_V2_PAGE || {{ request.path|tojson }};</script>
     <script src="{{ url_for('static', filename='js/sm-v2.js') }}?v=2" defer></script>
     {% endif %}
-    {% if sm_site and not _p.startswith(('/schedule-a-call', '/book')) %}
+    {# No newsletter popup next to the Library offers (Winners Library, video scorecards, Live Fix) or for Library members #}
+    {% if sm_site and not library_member and not _p.startswith(('/schedule-a-call', '/book', '/ab-tests', '/library', '/live-fix')) and not (page is defined and page.resource) %}
     {% include 'includes/_newsletter_popup.html' %}
     <script src="{{ url_for('static', filename='js/sm-newsletter.js') }}?v=1" defer></script>
     {% endif %}

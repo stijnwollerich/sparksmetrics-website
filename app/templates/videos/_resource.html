@@ -1,0 +1,33 @@
+{# Scorecard or prompt pack for this video (page.resource). Free Library members see everything; others see 2 items + the unlock form. #}
+{% set res = page.resource %}
+{% set is_prompts = res.kind == 'prompt_pack' %}
+{% macro ritem(it) %}
+<li class="vp-ritem">
+  <h3>{{ it.title }}</h3>
+  {% if it.detail %}<p>{{ rich(it.detail) }}</p>{% endif %}
+  {% if it.pass %}<p class="vp-pass"><strong>Pass if:</strong> {{ it.pass }}</p>{% endif %}
+  {% if it.prompt %}<pre>{{ it.prompt }}</pre><button type="button" class="vp-copy" data-copy>Copy prompt</button>{% endif %}
+</li>
+{% endmacro %}
+<section class="vp-resource" id="scorecard">
+  <p class="vp-resource-kicker">Free {{ 'prompt pack' if is_prompts else 'scorecard' }} · {{ res['items']|length }} {{ 'prompts' if is_prompts else 'checks' }}</p>
+  <h2>{{ res.title }}</h2>
+  <p>{{ rich(res.intro) }}</p>
+  {% if library_member %}
+    <ol class="vp-ritems">{% for it in res['items'] %}{{ ritem(it) }}{% endfor %}</ol>
+    {% if not is_prompts %}<button type="button" class="vp-copy vp-print" onclick="window.print()">Print or save as PDF</button>{% endif %}
+  {% else %}
+    <ol class="vp-ritems">{% for it in res['items'][:2] %}{{ ritem(it) }}{% endfor %}</ol>
+    {% if res['items']|length > 2 %}
+    <div class="vp-rlocked" aria-hidden="true">
+      <ol class="vp-ritems" style="counter-reset:r 2">{% for it in res['items'][2:5] %}<li class="vp-ritem"><h3>{{ it.title }}</h3><p>{{ plain(it.detail or it.prompt or '')[:160] }}</p></li>{% endfor %}</ol>
+    </div>
+    {% endif %}
+    <div class="vp-runlock">
+      <h3>Get the full {{ 'prompt pack' if is_prompts else 'scorecard' }}, free</h3>
+      <p>Log in to the free Sparksmetrics Library with your email. You also get the Winners Library: every winning A/B test we can publish.</p>
+      {% set lib_next = request.path ~ '#scorecard' %}{% set lib_src = 'video-' ~ page.slug %}{% set lib_button = 'Send me the ' ~ ('prompts' if is_prompts else 'scorecard') %}
+      {% include "library/_form.html" %}
+    </div>
+  {% endif %}
+</section>

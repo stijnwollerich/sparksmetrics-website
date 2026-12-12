@@ -394,7 +394,14 @@ def build_one(video: dict, out_dir: Path) -> dict:
             log.warning("Generation for %s failed (%s), retrying", video["youtube_id"], exc)
             time.sleep(20 * (attempt + 1))
     data = validate(raw, transcript["length_seconds"])
-    return save_page(video, transcript, data, out_dir)
+    page = save_page(video, transcript, data, out_dir)
+    try:  # the scorecard / prompt pack for the page; a failure here never blocks the page
+        from tasks.video_resources import build as build_resource
+
+        build_resource(page)
+    except Exception as exc:
+        log.warning("Scorecard for %s failed (run tasks/video_resources.py later): %s", video["youtube_id"], exc)
+    return page
 
 
 def run(args) -> int:

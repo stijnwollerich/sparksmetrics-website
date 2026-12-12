@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Log in to the free Sparksmetrics Library{% endblock %}
+{% block meta_description %}Free access to our winning Shopify A/B tests and the scorecard or prompt pack from every video.{% endblock %}
+{% block head_extras %}
+<meta name="robots" content="noindex" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/video-page.css') }}?v={{ video_css_v }}" />
+{% endblock %}
+{% block content %}
+<div class="vp">
+  <section class="vp-hero" style="padding:56px 0 72px">
+    <div class="vp-wrap vp-gate">
+      <div>
+        <h1>{% if expired %}That login link has expired{% else %}The free Sparksmetrics Library{% endif %}</h1>
+        <p class="vp-lead">{% if expired %}Links work for 3 days. Fill in the form and we'll send you a fresh one.{% else %}Everything we can share from running A/B tests on Shopify stores, in one place. Log in once with your email.{% endif %}</p>
+        <ul class="vp-gate-points">
+          <li>The Winners Library: every winning test we can publish, before and after, the lift, why it worked</li>
+          <li>The scorecard or prompt pack from every video</li>
+          <li>New tests added every week</li>
+        </ul>
+      </div>
+      <div class="vp-gate-box">
+        <h2>Get your login link</h2>
+        {% set lib_next = next_path %}{% set lib_src = src or 'login' %}
+        {% include "library/_form.html" %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block body_end %}<script src="{{ url_for('static', filename='js/library.js') }}?v={{ video_css_v }}"></script>{% endblock %}

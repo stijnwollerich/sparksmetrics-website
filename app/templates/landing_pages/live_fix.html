@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Live Fix: Get Your Shopify Store Fixed on Camera | Sparksmetrics{% endblock %}
+{% block meta_description %}Submit your Shopify store. Each month Stijn picks stores and fixes their biggest conversion leaks on camera for YouTube, for free.{% endblock %}
+{% block og_title %}Live Fix: get your Shopify store fixed on camera{% endblock %}
+{% block twitter_title %}Live Fix: get your Shopify store fixed on camera{% endblock %}
+{% block og_description %}Submit your store. We pick stores each month and fix their biggest conversion leaks on camera, free.{% endblock %}
+{% block twitter_description %}Submit your store. We pick stores each month and fix their biggest conversion leaks on camera, free.{% endblock %}
+{% block head_extras %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/video-page.css') }}?v={{ video_css_v }}" />
+{% endblock %}
+{% block content %}
+<div class="vp">
+  <section class="vp-hero" style="padding:48px 0 56px">
+    <div class="vp-wrap">
+      <h1>Get your store fixed on camera</h1>
+      <p class="vp-lead">Every month I pick a few Shopify stores from this list and go through them on YouTube: where the store loses sales, and exactly what I'd change and test first. You get a free teardown from someone who has run tests on 200+ Shopify brands. Everyone else watching learns from it too.</p>
+    </div>
+  </section>
+  <section class="vp-main">
+    <div class="vp-wrap vp-grid">
+      <div>
+        <div id="lf-done" hidden class="vp-done"></div>
+        <form id="lf-form" class="vp-form" novalidate>
+          <div class="vp-form-row">
+            <label>First name<input type="text" name="fname" autocomplete="given-name" required maxlength="80"></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>
+          </div>
+          <div class="vp-form-row">
+            <label>Store URL<input type="url" name="website_url" placeholder="yourstore.com" required maxlength="500"></label>
+            <label>Monthly revenue
+              <select name="monthly_revenue" required>
+                <option value="">Pick one</option>
+                {% for key, label, _ok in revenue_options %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+              </select>
+            </label>
+          </div>
+          <label>Which page should I look at? <small>Optional. Your best-selling product page works well.</small><input type="url" name="page_url" placeholder="https://yourstore.com/products/..." maxlength="500"></label>
+          <label>What's bugging you about it? <small>Optional. Low conversion on mobile, people add to cart but don't buy, ...</small><textarea name="problem" maxlength="600"></textarea></label>
+          <label>How did you find us?
+            <select name="found_via">
+              <option value="">Pick one</option>
+              <optgroup label="A YouTube video">
+                {% for v in videos %}<option value="video: {{ v.slug }}">{{ v.title }}</option>{% endfor %}
+                <option value="video: other">Another video</option>
+              </optgroup>
+              <option value="youtube channel">The YouTube channel in general</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="google">Google</option>
+              <option value="referral">Someone recommended you</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <label class="vp-check"><input type="checkbox" name="permission" required><span>I'm OK with my store being shown and discussed in a public YouTube video. (Nothing private: we only use what any visitor can see. You'll get an email before it goes live.)</span></label>
+          <div class="vp-hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
+          <button type="submit" class="vp-btn">Submit my store</button>
+          <p class="vp-form-error" aria-live="polite"></p>
+        </form>
+      </div>
+      <aside class="vp-aside">
+        <div class="vp-side">
+          <h3>How it works</h3>
+          <ol style="list-style:decimal;padding-left:20px;margin:0;font-size:15px;line-height:1.6;color:#34343b">
+            <li>Submit your store (2 minutes).</li>
+            <li>We pick stores each month where the fixes teach the most.</li>
+            <li>You get an email with the video before it goes public.</li>
+          </ol>
+        </div>
+        <div class="vp-side vp-cta">
+          <h3>Rather keep it private?</h3>
+          <p>Stores doing $100k+ a month can get a free product page redesign instead, just for you.</p>
+          <a class="vp-btn" href="{{ url_for('main.free_redesign_landing') }}?utm_source=live_fix&amp;utm_medium=referral">Free PDP redesign</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block body_end %}
+<script>
+(function () {
+  var form = document.getElementById('lf-form');
+  var err = form.querySelector('.vp-form-error');
+  var btn = form.querySelector('button');
+  var redesign = {{ url_for('main.free_redesign_landing')|tojson }};
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(form);
+    var body = {};
+    fd.forEach(function (v, k) { body[k] = v; });
+    body.permission = form.permission.checked;
+    body.form_page_url = location.href;
+    err.textContent = '';
+    if (!body.fname || !body.email || !body.website_url || !body.monthly_revenue) { err.textContent = 'Please fill in your name, email, store URL and revenue.'; return; }
+    if (!body.permission) { err.textContent = 'We need your OK to show your store on camera.'; return; }
+    btn.disabled = true;
+    fetch('/apply-live-fix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+      .then(function (j) {
+        if (!j.success) { btn.disabled = false; err.textContent = j.error || 'Something went wrong. Please try again.'; return; }
+        if (window.gtag) gtag('event', 'generate_lead', { form_id: 'live-fix-form', qualified: j.qualified ? 'yes' : 'no' });
+        var done = document.getElementById('lf-done');
+        done.innerHTML = '<strong>Got it, your store is on the list.</strong>We pick stores every month. If yours is picked, you get an email with the video before it goes live.' +
+          (j.qualified ? ' Don’t want to wait? Stores your size also qualify for a <a href="' + redesign + '?utm_source=live_fix&utm_medium=referral">free product page redesign</a>, just for you.' : '');
+        done.hidden = false;
+        form.remove();
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function () { btn.disabled = false; err.textContent = 'Network error. Please try again.'; });
+  });
+})();
+</script>
+{% endblock %}

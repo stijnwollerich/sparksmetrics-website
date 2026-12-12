@@ -20,6 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SEED_DIR = ROOT / "app" / "video_pages"
 AUTO_DIR = ROOT / "instance" / "video_pages"
 
+# Scorecards / prompt packs (tasks/video_resources.py), one <youtube_id>.json per video, same two-folder setup.
+RES_SEED_DIR = ROOT / "app" / "video_resources"
+RES_AUTO_DIR = ROOT / "instance" / "video_resources"
+
 _cache: dict = {"at": 0.0, "pages": []}
 _CACHE_SECONDS = 60
 
@@ -53,6 +57,16 @@ def load_video_pages(fresh: bool = False) -> list[dict]:
     by_id: dict[str, dict] = {}
     for page in _read_dir(SEED_DIR) + _read_dir(AUTO_DIR):
         by_id[page["youtube_id"]] = page
+    for folder in (RES_SEED_DIR, RES_AUTO_DIR):
+        if not folder.is_dir():
+            continue
+        for path in folder.glob("*.json"):
+            try:
+                res = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if path.stem in by_id and res.get("items"):
+                by_id[path.stem] = {**by_id[path.stem], "resource": res}
     pages = sorted(by_id.values(), key=lambda p: p.get("published") or "", reverse=True)
     _cache.update(at=time.time(), pages=pages)
     return pages

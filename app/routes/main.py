@@ -3259,10 +3259,9 @@ def video_page(slug: str):
 @main_bp.route("/ab-tests")
 def ab_tests_index():
     """Winning A/B tests as anonymised case studies (written by tasks/case_study_autopilot.py)."""
-    from app.case_studies import is_public, load_case_studies
+    from app.case_studies import load_case_studies
+    from app.library import current_member
 
-    if not is_public():
-        abort(404)
     items = load_case_studies()
     page_types = []
     for c in items:
@@ -3283,18 +3282,28 @@ def ab_tests_index():
             ],
         },
     }
-    return render_template("ab_tests/index.html", items=items, page_types=page_types, schema=schema)
+    member = current_member()
+    resp = make_response(
+        render_template("ab_tests/index.html", items=items, page_types=page_types, schema=schema, member=member)
+    )
+    resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return resp
 
 
 @main_bp.route("/ab-tests/img/<name>")
 def ab_test_image(name: str):
     """Anonymised case study images (replicas only, written by the autopilot)."""
     from app.case_studies import image_file
+    from app.library import current_member
 
+    if not current_member():
+        abort(404)
     path = image_file(name)
     if not path:
         abort(404)
     resp = send_file(path, mimetype="image/webp", max_age=60 * 60 * 24 * 7)
+    resp.headers["Cache-Control"] = "private, max-age=604800"
+    resp.headers["X-Robots-Tag"] = "noindex"
     return resp
 
 
@@ -3302,15 +3311,16 @@ def ab_test_image(name: str):
 @main_bp.route("/ab-tests/<slug>")
 def ab_test_page(slug: str):
     """One winning A/B test: before/after (anonymised), results, hypothesis, why it worked, FAQ."""
-    from app.case_studies import get_case_study, is_public, related_case_studies
+    from app.case_studies import get_case_study, related_case_studies
+    from app.library import current_member
 
-    if not is_public():
-        abort(404)
     cs = get_case_study(slug)
     if not cs:
         abort(404)
     if request.path.endswith("/"):
         return redirect(url_for("main.ab_test_page", slug=slug), code=301)
+    if not current_member():
+        return redirect(url_for("main.library_login", next=request.path, src="ab-test"))
     base = request.url_root.rstrip("/")
     url = f"{base}{url_for('main.ab_test_page', slug=slug)}"
     end_label = ""
@@ -3355,7 +3365,205 @@ def ab_test_page(slug: str):
             },
         ],
     }
-    return render_template("ab_tests/case_study.html", cs=cs, related=related_case_studies(cs), schema=schema, end_label=end_label)
+    resp = make_response(
+        render_template("ab_tests/case_study.html", cs=cs, related=related_case_studies(cs), schema=schema, end_label=end_label)
+    )
+    resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return resp
+
+
+# ---------------------------------------------------------------- free Library (login by email link)
+
+
+@main_bp.app_context_processor
+def _inject_library_member():
+    from app.library import current_member
+
+    return {"library_member": current_member()}
+
+
+@main_bp.route("/library/login")
+def library_login():
+    """Login / sign-up for the free Library: first name + email, we email a login link."""
+    from app.library import current_member, safe_next
+
+    next_path = safe_next(request.args.get("next"))
+    if current_member():
+        return redirect(next_path)
+    resp = make_response(
+        render_template("library/login.html", next_path=next_path, src=(request.args.get("src") or "")[:60])
+    )
+    resp.headers["X-Robots-Tag"] = "noindex"
+    return resp
+
+
+@main_bp.route("/library/request-link", methods=["POST"])
+def library_request_link():
+    """Email a login link. Every request is a lead (submission_type 'library', resource_slug = where they came from)."""
+    from app.library import EMAIL_RE, login_token, safe_next, send_login_email
+
+    if _rate_limited("library_request_link", per_ip=10, global_limit=300):
+        return _too_many_requests()
+    data = request.get_json(silent=True) or {}
+    if (data.get("company") or "").strip():  # honeypot
+        return jsonify({"success": True})
+    fname = (data.get("fname") or "").strip()[:80]
+    email = (data.get("email") or "").strip().lower()[:200]
+    if not fname:
+        return jsonify({"success": False, "error": "First name required"}), 400
+    if not EMAIL_RE.match(email):
+        return jsonify({"success": False, "error": "Please enter a valid email"}), 400
+    next_path = safe_next(data.get("next"))
+    src = re.sub(r"[^a-z0-9-]", "", (data.get("src") or "").lower())[:60] or None
+    link = url_for("main.library_enter", token=login_token(email, fname, next_path), _external=True)
+
+    host = (request.host or "").split(":")[0]
+    if host in ("localhost", "127.0.0.1"):
+        current_app.logger.info("library login dry run (localhost): %s %s %s", fname, email, link)
+        return jsonify({"success": True, "dry_run": True, "link": link})
+
+    if not send_login_email(email, fname, link):
+        current_app.logger.error("library login email failed for %s", email)
+        return jsonify({"success": False, "error": "We couldn't send the email. Please try again in a minute."}), 502
+    _save_lead(
+        fname,
+        email,
+        "library",
+        resource_slug=src,
+        form_page_url=_ingest_form_page_url(data),
+        skip_background_cro_scan=True,
+        enroll_nurture_override=False,
+    )
+    _sync_lead_to_brevo(fname, email, "library", resource_slug=src)
+    _notify_slack_lead(
+        fname,
+        email,
+        "library",
+        resource_slug=src,
+        form_id="library-login",
+        form_name="Sparksmetrics Library login (Winners Library, scorecards)",
+        lead_type="library",
+    )
+    return jsonify({"success": True})
+
+
+@main_bp.route("/library/enter/<token>")
+def library_enter(token: str):
+    """The emailed link: sets the member cookie for a year and goes back to where they were."""
+    from app.library import COOKIE, COOKIE_DAYS, member_cookie_value, read_login_token, safe_next
+
+    data = read_login_token(token)
+    if not data:
+        resp = make_response(render_template("library/login.html", next_path="/ab-tests", src="", expired=True))
+        resp.headers["X-Robots-Tag"] = "noindex"
+        return resp
+    resp = redirect(safe_next(data.get("n")))
+    resp.set_cookie(
+        COOKIE,
+        member_cookie_value(data.get("e", ""), data.get("f", "")),
+        max_age=COOKIE_DAYS * 24 * 3600,
+        secure=request.is_secure or request.headers.get("X-Forwarded-Proto") == "https",
+        httponly=True,
+        samesite="Lax",
+    )
+    return resp
+
+
+@main_bp.route("/library/logout")
+def library_logout():
+    from app.library import COOKIE
+
+    resp = redirect(url_for("main.index"))
+    resp.delete_cookie(COOKIE)
+    return resp
+
+
+# ---------------------------------------------------------------- Live Fix (store submissions for on-camera fixes)
+
+
+@main_bp.route("/live-fix/")
+@main_bp.route("/live-fix")
+def live_fix_landing():
+    """Founders submit their store; Stijn picks stores and fixes them on camera for YouTube."""
+    if request.path.endswith("/"):
+        return redirect(url_for("main.live_fix_landing"), code=301)
+    from app.video_pages import load_video_pages
+
+    return render_template(
+        "landing_pages/live_fix.html",
+        revenue_options=APPLY_REVENUE_OPTIONS,
+        videos=load_video_pages()[:12],
+    )
+
+
+@main_bp.route("/apply-live-fix", methods=["POST"])
+def apply_live_fix():
+    """Live Fix submission. Needs on-camera permission; qualified = $100k+/month (those get the free redesign offer too)."""
+    if _rate_limited("apply_live_fix", per_ip=10):
+        return _too_many_requests()
+    data = request.get_json(silent=True) or {}
+    if (data.get("company") or "").strip():  # honeypot
+        return jsonify({"success": True, "qualified": False})
+    fname = (data.get("fname") or "").strip()[:80]
+    email = (data.get("email") or "").strip()[:200]
+    website_url = (data.get("website_url") or "").strip()[:500]
+    page_url = (data.get("page_url") or "").strip()[:500]
+    problem = re.sub(r"\s+", " ", (data.get("problem") or "").strip())[:600]
+    found_via = (data.get("found_via") or "").strip()[:120]
+    revenue = (data.get("monthly_revenue") or "").strip()
+    permission = bool(data.get("permission"))
+    revenue_map = {k: (label, ok) for k, label, ok in APPLY_REVENUE_OPTIONS}
+
+    if not fname:
+        return jsonify({"success": False, "error": "First name required"}), 400
+    if not email or not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", email):
+        return jsonify({"success": False, "error": "Invalid email"}), 400
+    if not website_url:
+        return jsonify({"success": False, "error": "Store URL required"}), 400
+    if revenue not in revenue_map:
+        return jsonify({"success": False, "error": "Please pick your monthly revenue"}), 400
+    if not permission:
+        return jsonify({"success": False, "error": "We need your OK to show your store on camera"}), 400
+
+    qualified = revenue_map[revenue][1]
+    website_url = _normalize_shopify_url(website_url) or website_url
+    parts = [f"qualified: {'yes' if qualified else 'no'}", f"revenue: {revenue_map[revenue][0]}", "on-camera OK: yes"]
+    if page_url:
+        parts.append(f"page: {page_url}")
+    if problem:
+        parts.append(f"problem: {problem}")
+    if found_via:
+        parts.append(f"found via: {found_via}")
+    business_stage = " | ".join(parts)
+
+    host = (request.host or "").split(":")[0]
+    if host in ("localhost", "127.0.0.1"):
+        current_app.logger.info("apply-live-fix dry run (localhost): %s %s %s", fname, email, business_stage)
+        return jsonify({"success": True, "qualified": qualified, "dry_run": True})
+
+    _save_lead(
+        fname,
+        email,
+        "live_fix",
+        website_url=website_url,
+        form_page_url=_ingest_form_page_url(data),
+        business_stage=business_stage,
+        skip_background_cro_scan=True,
+        enroll_nurture_override=False,
+    )
+    _sync_lead_to_brevo(fname, email, "live_fix", business_stage=business_stage, website_url=website_url)
+    _notify_slack_lead(
+        fname,
+        email,
+        "live_fix",
+        business_stage=business_stage,
+        website_url=website_url,
+        slack_headline="*Live Fix submission (YouTube): " + ("QUALIFIED*" if qualified else "under $100k/month*"),
+        form_id="live-fix-form",
+        form_name="Live Fix submission (/live-fix)",
+        lead_type="live_fix",
+    )
+    return jsonify({"success": True, "qualified": qualified})
 
 
 @main_bp.route("/privacy-policy")
@@ -3404,6 +3612,7 @@ def sitemap():
         ("main.videos_index", {}),
         ("main.cro_ebook", {}),
         ("main.cro_cost_roi_landing", {}),
+        ("main.live_fix_landing", {}),
         ("main.privacy_policy", {}),
         ("main.terms_of_service", {}),
     ]
@@ -3427,12 +3636,7 @@ def sitemap():
 
     for vp in load_video_pages():
         urls.append(url_for("main.video_page", slug=vp["slug"], _external=True))
-    from app.case_studies import is_public, load_case_studies
-
-    if is_public():
-        urls.append(url_for("main.ab_tests_index", _external=True))
-        for cs in load_case_studies():
-            urls.append(url_for("main.ab_test_page", slug=cs["slug"], _external=True))
+    # /ab-tests is the members-only Winners Library (noindex), so it stays out of the sitemap.
     def escape_loc(s: str) -> str:
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&apos;")
 

@@ -6,18 +6,39 @@
 {% block og_description %}What we changed, before and after, the lift and why it worked.{% endblock %}
 {% block twitter_description %}What we changed, before and after, the lift and why it worked.{% endblock %}
 {% block head_extras %}
+<meta name="robots" content="noindex, nofollow" />
 <link rel="stylesheet" href="{{ url_for('static', filename='css/video-page.css') }}?v={{ video_css_v }}" />
-<script type="application/ld+json">{{ schema | tojson }}</script>
 {% endblock %}
 
 {% block content %}
 <div class="vp">
+  {% if member %}
   <section class="vp-hero vp-index-hero">
     <div class="vp-wrap">
-      <h1>Winning tests from real Shopify stores</h1>
-      <p class="vp-lead">Every test here won against the original in a proper A/B test. See what we changed, the before and after, the lift and why it worked. Brands are anonymised.</p>
+      <h1>The Winners Library</h1>
+      <p class="vp-lead">Every test here won against the original in a proper A/B test on a real Shopify store. See what we changed, the before and after, the lift and why it worked. Brands are anonymised.</p>
     </div>
   </section>
+  {% else %}
+  <section class="vp-hero vp-index-hero" style="padding:48px 0 64px">
+    <div class="vp-wrap vp-gate">
+      <div>
+        <h1>The Winners Library</h1>
+        <p class="vp-lead">{{ items|length }} winning A/B tests from real Shopify stores, with the before and after, the lift and why it worked. Free, you just log in with your email.</p>
+        <ul class="vp-gate-points">
+          <li>Only tests that beat the original in a proper A/B test</li>
+          <li>Product pages, carts, collections, checkout</li>
+          <li>New winners added every week, plus the scorecard from every video</li>
+        </ul>
+      </div>
+      <div class="vp-gate-box" id="unlock">
+        <h2>Get free access</h2>
+        {% set lib_next = url_for('main.ab_tests_index') %}{% set lib_src = 'winners-library' %}{% set lib_button = 'Send me the login link' %}
+        {% include "library/_form.html" %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
   <section class="vp-main">
     <div class="vp-wrap">
       {% if page_types|length > 1 %}
@@ -26,8 +47,9 @@
         {% for t in page_types %}<button type="button" class="vp-filter" data-filter="{{ t }}" id="{{ t|lower|replace(' ', '-') }}" aria-pressed="false">{{ t }}</button>{% endfor %}
       </div>
       {% endif %}
+      {% if member %}<div class="vp-member-bar"><span>Logged in as {{ member.email }}</span><a href="{{ url_for('main.library_logout') }}">Log out</a></div>{% endif %}
       {% if items %}
-      <div class="vp-cards">{% for c in items %}{% include "ab_tests/_card.html" %}{% endfor %}</div>
+      <div class="vp-cards">{% for c in items %}{% if member %}{% include "ab_tests/_card.html" %}{% else %}{% include "ab_tests/_card_locked.html" %}{% endif %}{% endfor %}</div>
       {% else %}
       <p style="text-align:center;color:#5b5b63">New case studies are on their way.</p>
       {% endif %}
@@ -37,6 +59,7 @@
 {% endblock %}
 
 {% block body_end %}
+<script src="{{ url_for('static', filename='js/library.js') }}?v={{ video_css_v }}"></script>
 <script>
 (function () {
   var btns = document.querySelectorAll('.vp-filter');
