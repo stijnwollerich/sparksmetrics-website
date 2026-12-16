@@ -29,8 +29,10 @@ BOOKING_CALENDAR = "stijn@sparksmetrics.com"
 # .env as BOOKING_BUSY_CALENDARS (comma-separated) because this repo is public.
 DEFAULT_BUSY_CALENDARS = ["stijn@sparksmetrics.com"]
 
-# Weekday (Mon=0) -> (start hour, end hour), Amsterdam time. Same as the old Calendly setup.
-OPENING_HOURS = {0: (15, 22), 1: (15, 22), 3: (15, 22), 4: (15, 22)}
+# Weekday (Mon=0) -> (start hour, end hour) in HOURS_TZ, the time zone Stijn is working from.
+# 2026-12-16: Stijn in Mexico, 06:00-14:00 Mexico City (was 15:00-22:00 Amsterdam).
+HOURS_TZ = ZoneInfo("America/Mexico_City")
+OPENING_HOURS = {0: (6, 14), 1: (6, 14), 3: (6, 14), 4: (6, 14)}
 SLOT_STEP_MIN = 30
 MAX_DAYS_AHEAD = 60
 
@@ -178,7 +180,7 @@ def add_workdays(d: date, n: int) -> date:
 
 
 def _candidate_starts(ct: dict, now: datetime):
-    today = now.astimezone(TZ).date()
+    today = now.astimezone(HOURS_TZ).date()
     earliest_day = add_workdays(today, ct["min_workdays"]) if ct["min_workdays"] else today
     earliest = now + timedelta(hours=ct["min_notice_hours"])
     for i in range(MAX_DAYS_AHEAD + 1):
@@ -186,8 +188,8 @@ def _candidate_starts(ct: dict, now: datetime):
         if day < earliest_day or day.weekday() not in OPENING_HOURS:
             continue
         h0, h1 = OPENING_HOURS[day.weekday()]
-        t = datetime(day.year, day.month, day.day, h0, 0, tzinfo=TZ)
-        end_of_day = datetime(day.year, day.month, day.day, h1, 0, tzinfo=TZ)
+        t = datetime(day.year, day.month, day.day, h0, 0, tzinfo=HOURS_TZ)
+        end_of_day = datetime(day.year, day.month, day.day, h1, 0, tzinfo=HOURS_TZ)
         while t + timedelta(minutes=ct["duration"]) <= end_of_day:
             if t >= earliest:
                 yield t
