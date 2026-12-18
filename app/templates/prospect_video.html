@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Video for {{ page.first_name }} at {{ page.company }} | Sparksmetrics</title>
+  <meta property="og:title" content="Video for {{ page.first_name }} at {{ page.company }}">
+  <meta property="og:image" content="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg', _external=True) }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/signature-logo.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend:wght@800&display=swap">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LHY1QG6J5T', {page_title: 'Prospect video', page_location: location.origin + '/v/'});
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LHY1QG6J5T"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:#050505;color:#fff;font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    .w{max-width:980px;margin:0 auto;padding:28px 20px 56px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 15px Inter,sans-serif}
+    .brand img{width:28px;height:28px}
+    .for{font:500 14px Inter,sans-serif;color:#8d8d96}
+    h1{font:800 clamp(26px,3.6vw,40px)/1.1 Lexend,sans-serif;letter-spacing:-.02em;margin:0 0 20px}
+    .player{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:16/9}
+    .player video{display:block;width:100%;height:100%;background:#000}
+    .who{display:flex;align-items:center;gap:14px;margin:26px 0 0}
+    .who img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#222}
+    .who b{display:block;font-weight:600}
+    .who span{color:#8d8d96;font-size:14px}
+    .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:30px 0 0;padding:24px 0 0;border-top:1px solid #222}
+    .cta p{margin:0;flex:1 1 320px;color:#c4c4cc}
+    .btn{display:inline-block;background:#FF4D00;color:#fff;text-decoration:none;font:600 16px Inter,sans-serif;padding:14px 26px;border-radius:999px}
+    .btn:hover{background:#ff6a26}
+    .reply{color:#8d8d96;font-size:14px;margin:14px 0 0}
+  </style>
+</head>
+<body>
+  <div class="w">
+    <div class="top">
+      <a class="brand" href="https://sparksmetrics.com/" data-cta="home"><img src="{{ url_for('static', filename='images/signature-logo.png') }}" alt="">Sparksmetrics</a>
+      <span class="for">Recorded for {{ page.first_name }} at {{ page.company }}</span>
+    </div>
+    <h1>A few things I'd change on {{ page.company }}</h1>
+    <div class="player">
+      <video id="v" controls playsinline preload="metadata" poster="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg') }}">
+        <source src="{{ url_for('prospect_videos.video_media', code=code, kind='video.mp4') }}" type="video/mp4">
+      </video>
+    </div>
+    <div class="who">
+      <img src="{{ url_for('static', filename='images/stijn-avatar.png') }}" alt="Stijn Wollerich">
+      <div><b>Stijn Wollerich</b><span>Founder, Sparksmetrics. A/B testing for DTC brands.</span></div>
+    </div>
+    <div class="cta">
+      <p>If any of this is useful, I'm happy to walk you through what I'd test first.</p>
+      <a class="btn" href="https://sparksmetrics.com/book/?utm_source=prospect_video&utm_medium=email&utm_content={{ code }}" data-cta="book">Book a call</a>
+    </div>
+    <p class="reply">Or just reply to my email.</p>
+  </div>
+  <script>
+  (function(){
+    var code = {{ code|tojson }}, sent = {};
+    function send(t, s){
+      if (sent[t] && t !== 'leave') return; sent[t] = 1;
+      var body = JSON.stringify({t: t, s: s || 0});
+      try { navigator.sendBeacon ? navigator.sendBeacon('/v/' + code + '/e', new Blob([body], {type: 'application/json'}))
+                                 : fetch('/v/' + code + '/e', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: body, keepalive: true}); } catch (e) {}
+      try { gtag('event', 'prospect_video_' + t, {video_code: code, seconds: s || 0}); } catch (e) {}
+    }
+    send('open');
+    var v = document.getElementById('v'), max = 0;
+    v.addEventListener('play', function(){ send('play'); });
+    v.addEventListener('timeupdate', function(){
+      if (!v.duration) return;
+      max = Math.max(max, v.currentTime);
+      var pct = max / v.duration * 100;
+      [25, 50, 75].forEach(function(p){ if (pct >= p) send('p' + p, Math.round(max)); });
+      if (pct >= 97) send('p100', Math.round(max));
+    });
+    document.querySelectorAll('[data-cta]').forEach(function(a){
+      a.addEventListener('click', function(){ if (a.getAttribute('data-cta') === 'book') send('cta', Math.round(max)); });
+    });
+    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden' && max > 0) send('leave', Math.round(max)); });
+  })();
+  </script>
+</body>
+</html>

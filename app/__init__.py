@@ -97,6 +97,10 @@ def create_app(config_object="app.config.Config") -> Flask:
 
     app.register_blueprint(main_bp)
 
+    from app.routes.prospect_videos import prospect_videos_bp
+
+    app.register_blueprint(prospect_videos_bp)
+
     from app.case_studies import is_public as _ab_tests_public
 
     @app.context_processor
