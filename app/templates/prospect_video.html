@@ -45,7 +45,7 @@
       <a class="brand" href="https://sparksmetrics.com/" data-cta="home"><img src="{{ url_for('static', filename='images/signature-logo.png') }}" alt="">Sparksmetrics</a>
       <span class="for">Recorded for {{ page.first_name }} at {{ page.company }}</span>
     </div>
-    <h1>A few things I'd change on {{ page.company }}</h1>
+    <h1>A short video for {{ page.first_name }}</h1>
     <div class="player">
       <video id="v" controls playsinline preload="metadata" poster="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg') }}">
         <source src="{{ url_for('prospect_videos.video_media', code=code, kind='video.mp4') }}" type="video/mp4">
