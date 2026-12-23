@@ -40,6 +40,12 @@
     .pv-sub{max-width:34rem;margin:1.1rem auto 0}
     .pv-player{position:relative;max-width:56rem;margin:2rem auto 0;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
     .pv-player video{display:block;width:100%;height:100%;background:#000}
+    .pv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;border:0;background:var(--or);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(255,255,255,.18),0 20px 60px rgba(255,77,0,.5);transition:transform .15s,opacity .2s;z-index:3;animation:pvPulse 2.2s ease-in-out infinite}
+    .pv-play:hover{transform:translate(-50%,-50%) scale(1.07)}
+    .pv-play svg{width:46px;height:46px;margin-left:6px;fill:#fff}
+    .pv-play.is-hidden{opacity:0;pointer-events:none}
+    @keyframes pvPulse{0%,100%{box-shadow:0 0 0 14px rgba(255,255,255,.18),0 20px 60px rgba(255,77,0,.5)}50%{box-shadow:0 0 0 26px rgba(255,255,255,.07),0 20px 60px rgba(255,77,0,.5)}}
+    @media(max-width:640px){.pv-play{width:84px;height:84px}.pv-play svg{width:32px;height:32px}}
     .pv-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:1.8rem auto 0;position:relative;z-index:6}
     .pv-ctas .fr-btn{min-height:58px}
     .pv-note{margin-top:1rem}
@@ -72,6 +78,7 @@
       <video id="v" controls playsinline preload="metadata" poster="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg') }}">
         <source src="{{ url_for('prospect_videos.video_media', code=code, kind='video.mp4') }}" type="video/mp4">
       </video>
+      <button type="button" class="pv-play" id="pvPlay" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
     </div>
     <div class="pv-ctas">
       <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="hero">Book a free 30-min call</a>
@@ -165,7 +172,11 @@
   }
   send('open');
   var v = document.getElementById('v'), max = 0;
-  v.addEventListener('play', function(){ send('play'); });
+  var big = document.getElementById('pvPlay');
+  big.addEventListener('click', function(){ v.play(); });
+  v.addEventListener('play', function(){ big.classList.add('is-hidden'); send('play'); });
+  v.addEventListener('pause', function(){ if (!v.ended && v.currentTime > 0.2) return; big.classList.remove('is-hidden'); });
+  v.addEventListener('ended', function(){ big.classList.remove('is-hidden'); });
   v.addEventListener('timeupdate', function(){
     if (!v.duration) return;
     max = Math.max(max, v.currentTime);
