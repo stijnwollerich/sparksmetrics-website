@@ -41,7 +41,7 @@
     .pv-player{position:relative;max-width:56rem;margin:2rem auto 0;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
     .pv-player video{display:block;width:100%;height:100%;background:#000}
     /* big play button: sits on THEIR page (the phone is at 72% of the frame), white glass circle like a Loom thumbnail */
-    .pv-play{position:absolute;left:72.4%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;border:0;background:none;padding:0;cursor:pointer;z-index:3;transition:opacity .2s}
+    .pv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;border:0;background:none;padding:0;cursor:pointer;z-index:3;transition:opacity .2s}
     .pv-play .disc{width:116px;height:116px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,255,255,.28),0 18px 50px rgba(0,0,0,.55);transition:transform .15s;animation:pvPulse 2.4s ease-in-out infinite}
     .pv-play:hover .disc{transform:scale(1.07)}
     .pv-play svg{width:48px;height:48px;margin-left:7px;fill:var(--or)}
@@ -49,14 +49,8 @@
     .pv-play.is-hidden{opacity:0;pointer-events:none}
     @keyframes pvPulse{0%,100%{box-shadow:0 0 0 12px rgba(255,255,255,.28),0 18px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 22px rgba(255,255,255,.1),0 18px 50px rgba(0,0,0,.55)}}
     @media(max-width:640px){.pv-play .disc{width:72px;height:72px;box-shadow:0 0 0 8px rgba(255,255,255,.28),0 12px 30px rgba(0,0,0,.55)}.pv-play svg{width:30px;height:30px;margin-left:4px}.pv-play .lbl{font-size:.7rem;padding:.3rem .65rem}}
-    .pv-three{max-width:56rem;margin:2rem auto 0;text-align:left}
-    .pv-three-h{font:900 clamp(1.15rem,.9rem + 1vw,1.6rem)/1.15 Lexend,sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-align:center;margin:0 0 1rem}
-    .pv-three-row{display:grid;gap:10px}
-    @media(min-width:760px){.pv-three-row{grid-template-columns:repeat(3,1fr)}}
-    .pv-three-i{display:flex;gap:.8rem;align-items:flex-start;background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:.95rem 1rem}
-    .pv-three-i i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;font:900 .95rem Lexend,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(255,255,255,.16)}
-    .pv-three-i b{display:block;font-size:.98rem}
-    .pv-three-i span{display:block;color:var(--muted);font-size:.85rem;line-height:1.45;margin-top:.15rem}
+    .pv-req{background:#fff4ee;border:1px solid #ffd9c7;border-radius:14px;margin:18px 22px 0;padding:.9rem 1rem;color:#1a1a1b;font-size:.92rem;line-height:1.45}
+    .pv-req b{display:block;font-weight:800;margin-bottom:.15rem}
     .pv-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:1.8rem auto 0;position:relative;z-index:6}
     .pv-ctas .fr-btn{min-height:58px}
     .pv-note{margin-top:1rem}
@@ -76,7 +70,7 @@
 <header class="fr-wrap pv-top">
   <a class="pv-brand" href="https://sparksmetrics.com/" data-cta="home"><img src="{{ url_for('static', filename='images/signature-logo.png') }}" alt="">Sparksmetrics</a>
   <span class="pv-for">Recorded for {{ page.first_name }} at {{ page.company }}</span>
-  <a class="pv-pill" href="{{ book_url }}" data-cta="book" data-where="top">Book a call</a>
+  <a class="pv-pill" href="{{ book_url }}" data-cta="book" data-where="top">Get my free redesign</a>
 </header>
 
 {# 1. Hero: the video first, then the call to action, then the proof #}
@@ -91,19 +85,11 @@
       </video>
       <button type="button" class="pv-play" id="pvPlay" aria-label="Play the video"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lbl">Watch · {{ [1, ((page.duration or 60) / 60)|round|int]|max }} min</span></button>
     </div>
-    <div class="pv-three">
-      <p class="pv-three-h">Which of these 3 is costing <span class="fr-accent">{{ page.company }}</span> sales?</p>
-      <div class="pv-three-row">
-        <div class="pv-three-i"><i>1</i><div><b>Before the scroll</b><span>What a shopper sees in the first screen of your product page.</span></div></div>
-        <div class="pv-three-i"><i>2</i><div><b>Next to Add to cart</b><span>The questions that make people leave to look for answers.</span></div></div>
-        <div class="pv-three-i"><i>3</i><div><b>After the click</b><span>What the cart and checkout do to the order.</span></div></div>
-      </div>
-    </div>
     <div class="pv-ctas">
-      <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="hero">Book a free 30-min call</a>
-      <a class="fr-btn fr-btn-ghost" href="{{ reply_url }}" data-cta="reply" data-where="hero">Or reply with your biggest question</a>
+      <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="hero">Get my free redesign</a>
+      <a class="fr-btn fr-btn-ghost" href="{{ reply_url }}" data-cta="reply" data-where="hero">Or reply to my email</a>
     </div>
-    <p class="fr-scarcity pv-note"><span class="fr-dot"></span>Free conversion audit, no pitch. Positive ROI guaranteed if we work together.</p>
+    <p class="fr-scarcity pv-note"><span class="fr-dot"></span>100% free, no card, no obligation. I redesign your page, then show you the result in a 30-min call.</p>
   </div>
 
   {# the homepage phone fan: real before/after tests, proof before any text #}
@@ -140,7 +126,7 @@
     </div>
     {{ v2.tests() }}
     <div class="pv-light-cta">
-      <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="tests">Find the wins on {{ page.company }}</a>
+      <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="tests">Get my free redesign</a>
     </div>
   </div>
 </section>
@@ -163,17 +149,23 @@
   </div>
 </section>
 
-{# 5. Final call to action: two ways in #}
+{# 5. Final call to action, same block as /free-redesign #}
 <section class="fr-final" data-section="final_cta">
-  <div class="fr-wrap" style="padding-bottom:4.5rem;text-align:center">
-    <p class="fr-eyebrow">Next step</p>
-    <h2 class="fr-display">Want me to run this <span class="fr-accent">on {{ page.company }}?</span></h2>
-    <p class="fr-lead">Book 30 minutes and I'll show you the three things I'd test first on your store. No pitch. If it's not useful, you've lost nothing.</p>
-    <div class="pv-ctas">
-      <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="final">Book a free 30-min call</a>
-      <a class="fr-btn fr-btn-ghost" href="{{ reply_url }}" data-cta="reply" data-where="final">Or just reply to my email</a>
+  <div class="fr-wrap fr-final-grid">
+    <div class="fr-final-copy">
+      <p class="fr-eyebrow">Your traffic is already there</p>
+      <h2 class="fr-display">Find out what stands between your visitor and the <span class="fr-accent">sale.</span></h2>
+      <p class="fr-lead">I redesign your {{ page.company }} product page by hand: no generic audit, no obligation, a before and after of your own page. Then we walk through it together on a free 30-minute call.</p>
+      <a href="{{ book_url }}" class="fr-btn fr-btn-block" data-cta="book" data-where="final">Get my free redesign</a>
+      <p class="fr-scarcity"><span class="fr-dot"></span>Only 5 free redesigns a month</p>
+      <p style="color:rgba(255,255,255,.45);font-size:.82rem;margin:.7rem 0 0">Prefer to talk first? <a href="{{ reply_url }}" data-cta="reply" data-where="final" style="color:rgba(255,255,255,.7)">Reply to my email</a>.</p>
     </div>
-    <p class="pv-guarantee"><span class="material-symbols-outlined">verified</span>Positive ROI guaranteed on the CRO program, or your money back.</p>
+    <div class="fr-final-photo">
+      <figure class="fr-final-card">
+        <img src="{{ url_for('static', filename='images/pdp_redesign/stijn.jpg') }}" alt="Stijn Wollerich, founder of Sparksmetrics" loading="lazy" />
+        <figcaption><b>Stijn Wollerich</b>Founder. I review every redesign myself.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -205,14 +197,28 @@
     [25, 50, 75].forEach(function(p){ if (pct >= p) send('p' + p, Math.round(max)); });
     if (pct >= 97) send('p100', Math.round(max));
   });
-  var first = {{ page.first_name|tojson }};
+  var company = {{ page.company|tojson }};
   function openBooking(where){
     if (!window.SmBooking) return false;      // widget not loaded: the link opens the booking page instead
-    window.SmBooking.open({
-      type: 'audit', source: 'prospect-video:' + code,
-      formId: 'prospect-video', formName: 'Prospect video', leadType: 'booking_prospect_video',
-      onBooked: function(){ send('booked', Math.round(max), {where: where}); }
-    });
+    fetch('/v/' + code + '/request', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'})
+      .then(function(r){ return r.json(); }).catch(function(){ return {}; })
+      .then(function(res){
+        send('request', Math.round(max), {where: where});
+        window.SmBooking.open({
+          type: 'walkthrough', source: 'prospect-video:' + code,
+          name: res.first_name || '', email: res.email || '', website: res.url || '',
+          formId: 'prospect-video', formName: 'Prospect video', leadType: 'free_redesign_qualified',
+          onBooked: function(){ send('booked', Math.round(max), {where: where}); }
+        });
+        var panel = document.querySelector('.smb-modal-panel');
+        if (panel) {
+          var note = document.createElement('div');
+          note.className = 'pv-req';
+          note.innerHTML = '<b>Got it. We are starting on your free redesign of ' + company.replace(/</g, '&lt;') + '.</b>' +
+            '<span>Pick a time for your free 30-minute walkthrough. It is at least 5 working days from now, so your page is ready to show.</span>';
+          panel.insertBefore(note, panel.children[1]);
+        }
+      });
     return true;
   }
   document.querySelectorAll('[data-cta]').forEach(function(a){

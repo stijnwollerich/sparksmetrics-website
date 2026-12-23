@@ -31,7 +31,7 @@ MEDIA_DIR = DATA_DIR / "media"
 EVENTS_FILE = DATA_DIR / "events.jsonl"
 
 CODE_RE = re.compile(r"^[a-z0-9]{6,16}$")
-EVENTS = {"open", "play", "p25", "p50", "p75", "p100", "cta", "reply", "booked", "leave"}
+EVENTS = {"open", "play", "p25", "p50", "p75", "p100", "cta", "reply", "request", "booked", "leave"}
 
 prospect_videos_bp = Blueprint("prospect_videos", __name__)
 
@@ -111,3 +111,44 @@ def video_event(code):
     except OSError:
         pass
     return jsonify(ok=True)
+
+
+@prospect_videos_bp.route("/v/<code>/request", methods=["POST"])
+def video_request(code):
+    """'Get my free redesign' on the page. We already know the lead (name, brand, page, email come from the outreach
+    tooling and live only in instance/), so there is nothing to ask: record the request, tell Stijn in Slack and
+    save the lead, then the page opens the booking for the walkthrough (5+ working days out)."""
+    from flask import current_app
+
+    if not CODE_RE.match(code or "") or not (DATA_DIR / f"{code}.json").is_file():
+        return jsonify(ok=False), 404
+    from app.routes.main import _notify_slack_lead, _rate_limited, _save_lead, _too_many_requests
+
+    if _rate_limited("prospect_video_request", per_ip=10):
+        return _too_many_requests()
+    try:
+        page = json.loads((DATA_DIR / f"{code}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return jsonify(ok=False), 404
+    first, company = page.get("first_name", ""), page.get("company", "")
+    email, url = page.get("email", ""), page.get("url", "")
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        with EVENTS_FILE.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"ts": int(time.time()), "code": code, "t": "request", "v": "", "s": 0,
+                                 "ua": request.user_agent.string[:120]}) + "\n")
+    except OSError:
+        pass
+    host = (request.host or "").split(":")[0]
+    if email and host not in ("localhost", "127.0.0.1"):
+        stage = f"qualified: yes (outreach) | free redesign requested from the video page | company: {company} | product page: {url} | video: {code}"
+        try:
+            _save_lead(first, email, "free_redesign_application", website_url=url or None,
+                       form_page_url=request.referrer, business_stage=stage,
+                       skip_background_cro_scan=True, enroll_nurture_override=False)
+            _notify_slack_lead(first, email, "free_redesign_application", business_stage=stage, website_url=url or None,
+                               slack_headline=f"*Free redesign REQUESTED from the video page: {company}* ({first})",
+                               form_id="prospect-video", form_name="Prospect video page", lead_type="free_redesign_qualified")
+        except Exception:
+            current_app.logger.exception("prospect video request: saving the lead failed")
+    return jsonify(ok=True, first_name=first, company=company, email=email, url=url)
