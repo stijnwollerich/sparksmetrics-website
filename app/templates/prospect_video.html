@@ -116,6 +116,17 @@
   </div>
 </section>
 
+{# 1b. YouTube, same block as /free-redesign #}
+<section class="fr-dark fr-center" data-section="youtube">
+  <div class="fr-wrap">
+    <p class="fr-eyebrow">On YouTube</p>
+    <h2 class="fr-display">See how I think <span class="fr-accent">before we meet</span></h2>
+    <p class="fr-lead" style="max-width:38rem;margin:1.2rem auto 0">Every week I share what I see working on Shopify stores, straight from our tests. This is the thinking that goes into your redesign.</p>
+    {{ v2.youtube() }}
+    <div class="pv-light-cta"><a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="youtube">Get my free redesign</a></div>
+  </div>
+</section>
+
 {# 2. Real tests #}
 <section class="fr-light" data-section="tests">
   <div class="fr-wrap">
@@ -228,6 +239,18 @@
       if (k === 'book' && openBooking(a.getAttribute('data-where'))) e.preventDefault();
       if (k === 'book') send('cta', Math.round(max), {where: a.getAttribute('data-where')});
       if (k === 'reply') send('reply', Math.round(max), {where: a.getAttribute('data-where')});
+    });
+  });
+  document.querySelectorAll('[data-yt]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (btn.querySelector('iframe')) return;
+      var id = btn.getAttribute('data-yt'), f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.title = btn.getAttribute('aria-label') || 'YouTube video';
+      btn.appendChild(f);
+      var pl = btn.querySelector('.fr-yt-play'); if (pl) pl.remove();
+      try { gtag('event', 'prospect_video_youtube', {video_code: code, video_id: id}); } catch (e) {}
     });
   });
   document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden' && max > 0) send('leave', Math.round(max)); });
