@@ -49,7 +49,7 @@
     .pv-play.is-hidden{opacity:0;pointer-events:none}
     @keyframes pvPulse{0%,100%{box-shadow:0 0 0 12px rgba(255,255,255,.28),0 18px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 22px rgba(255,255,255,.1),0 18px 50px rgba(0,0,0,.55)}}
     @media(max-width:640px){.pv-play .disc{width:72px;height:72px;box-shadow:0 0 0 8px rgba(255,255,255,.28),0 12px 30px rgba(0,0,0,.55)}.pv-play svg{width:30px;height:30px;margin-left:4px}.pv-play .lbl{font-size:.7rem;padding:.3rem .65rem}}
-    .pv-req{background:#fff4ee;border:1px solid #ffd9c7;border-radius:14px;margin:18px 22px 0;padding:.9rem 1rem;color:#1a1a1b;font-size:.92rem;line-height:1.45}
+    .pv-req{background:#fff4ee;border:1px solid #ffd9c7;border-radius:14px;margin:18px 22px 4px;padding:.9rem 1rem;color:#1a1a1b;font-size:.92rem;line-height:1.45}
     .pv-req b{display:block;font-weight:800;margin-bottom:.15rem}
     .pv-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:1.8rem auto 0;position:relative;z-index:6}
     .pv-ctas .fr-btn{min-height:58px}
@@ -69,7 +69,7 @@
 
 <header class="fr-wrap pv-top">
   <a class="pv-brand" href="https://sparksmetrics.com/" data-cta="home"><img src="{{ url_for('static', filename='images/signature-logo.png') }}" alt="">Sparksmetrics</a>
-  <span class="pv-for">Recorded for {{ page.first_name }} at {{ page.company }}</span>
+  <span class="pv-for">Made for {{ page.first_name }} at {{ page.company }}</span>
   <a class="pv-pill" href="{{ book_url }}" data-cta="book" data-where="top">Get my free redesign</a>
 </header>
 
@@ -77,8 +77,8 @@
 <section class="pv-hero" data-section="hero">
   <div class="fr-wrap">
     {{ v2.stars("4.8 by 318 brands") }}
-    <h1 class="fr-display">{{ page.company }}: what I'd <span class="fr-accent">test first</span></h1>
-    <p class="fr-lead pv-sub">A {{ [1, ((page.duration or 60) / 60)|round|int]|max }}-minute video, recorded for you.</p>
+    <h1 class="fr-display">I'd redesign {{ page.company }}'s product page. <span class="fr-accent">Free.</span></h1>
+    <p class="fr-lead pv-sub">Watch the {{ [1, ((page.duration or 60) / 60)|round|int]|max }}-minute video, then claim it.</p>
     <div class="pv-player">
       <video id="v" playsinline preload="metadata" poster="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg') }}">
         <source src="{{ url_for('prospect_videos.video_media', code=code, kind='video.mp4') }}" type="video/mp4">
@@ -216,7 +216,8 @@
           note.className = 'pv-req';
           note.innerHTML = '<b>Got it. We are starting on your free redesign of ' + company.replace(/</g, '&lt;') + '.</b>' +
             '<span>Pick a time for your free 30-minute walkthrough. It is at least 5 working days from now, so your page is ready to show.</span>';
-          panel.insertBefore(note, panel.children[1]);
+          var hostEl = panel.children[1];
+          hostEl.insertBefore(note, hostEl.firstChild);
         }
       });
     return true;
