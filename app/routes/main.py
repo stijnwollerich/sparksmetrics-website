@@ -3381,7 +3381,7 @@ def redirect_target_for_404(path: str):
             if served.replace("_", "-").lower() == norm:
                 return url_for("main.blog_post", slug=served)
         return None
-    if path.startswith(("/videos", "/ab-tests")):
+    if path.startswith(("/videos", "/ab-tests", "/v/")):
         # these routes handle the trailing slash themselves; retrying the other variant would loop on a 404
         return None
     alt = path.rstrip("/") if (path != "/" and path.endswith("/")) else path + "/"
