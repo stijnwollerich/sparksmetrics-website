@@ -31,7 +31,7 @@ MEDIA_DIR = DATA_DIR / "media"
 EVENTS_FILE = DATA_DIR / "events.jsonl"
 
 CODE_RE = re.compile(r"^[a-z0-9]{6,16}$")
-EVENTS = {"open", "play", "p25", "p50", "p75", "p100", "cta", "reply", "leave"}
+EVENTS = {"open", "play", "p25", "p50", "p75", "p100", "cta", "reply", "booked", "leave"}
 
 prospect_videos_bp = Blueprint("prospect_videos", __name__)
 

@@ -1,6 +1,6 @@
 {% import 'includes/_v2.html' as v2 with context %}
 {# Personal video page for one prospect. Noindex. Brand: sm-v2.css (dark ink, orange, Lexend). #}
-{% set book_url = url_for('main.book_page', utm_source='prospect_video', utm_medium='email', utm_content=code) %}
+{% set book_url = url_for('main.book_page', utm_source='prospect_video', utm_medium='email', utm_campaign='prospect_video', utm_content=code) %}
 {% set reply_url = 'mailto:stijn@sparksmetrics.com?subject=' ~ ('Re: ' ~ page.company ~ ' product page')|urlencode %}
 <!doctype html>
 <html lang="en">
@@ -17,11 +17,13 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}?v={{ tailwind_css_v|default(1) }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/sm-v2.css') }}?v=8">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sm-booking.css') }}?v=7">
+  <script src="{{ url_for('static', filename='js/sm-booking.js') }}?v=4" defer></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-LHY1QG6J5T', {page_title: 'Prospect video', page_location: location.origin + '/v/'});
+    gtag('config', 'G-LHY1QG6J5T', {page_title: 'Prospect video'});
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LHY1QG6J5T"></script>
   <style>
@@ -72,7 +74,7 @@
       </video>
     </div>
     <div class="pv-ctas">
-      <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="hero">Book a free 20-min call</a>
+      <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="hero">Book a free 30-min call</a>
       <a class="fr-btn fr-btn-ghost" href="{{ reply_url }}" data-cta="reply" data-where="hero">Or reply with your biggest question</a>
     </div>
     <p class="fr-scarcity pv-note"><span class="fr-dot"></span>Free conversion audit, no pitch. Positive ROI guaranteed if we work together.</p>
@@ -140,9 +142,9 @@
   <div class="fr-wrap" style="padding-bottom:4.5rem;text-align:center">
     <p class="fr-eyebrow">Next step</p>
     <h2 class="fr-display">Want me to run this <span class="fr-accent">on {{ page.company }}?</span></h2>
-    <p class="fr-lead">Book 20 minutes and I'll show you the three things I'd test first on your store. No pitch. If it's not useful, you've lost nothing.</p>
+    <p class="fr-lead">Book 30 minutes and I'll show you the three things I'd test first on your store. No pitch. If it's not useful, you've lost nothing.</p>
     <div class="pv-ctas">
-      <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="final">Book a free 20-min call</a>
+      <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="final">Book a free 30-min call</a>
       <a class="fr-btn fr-btn-ghost" href="{{ reply_url }}" data-cta="reply" data-where="final">Or just reply to my email</a>
     </div>
     <p class="pv-guarantee"><span class="material-symbols-outlined">verified</span>Positive ROI guaranteed on the CRO program, or your money back.</p>
@@ -171,9 +173,20 @@
     [25, 50, 75].forEach(function(p){ if (pct >= p) send('p' + p, Math.round(max)); });
     if (pct >= 97) send('p100', Math.round(max));
   });
+  var first = {{ page.first_name|tojson }};
+  function openBooking(where){
+    if (!window.SmBooking) return false;      // widget not loaded: the link opens the booking page instead
+    window.SmBooking.open({
+      type: 'audit', source: 'prospect-video:' + code,
+      formId: 'prospect-video', formName: 'Prospect video', leadType: 'booking_prospect_video',
+      onBooked: function(){ send('booked', Math.round(max), {where: where}); }
+    });
+    return true;
+  }
   document.querySelectorAll('[data-cta]').forEach(function(a){
-    a.addEventListener('click', function(){
+    a.addEventListener('click', function(e){
       var k = a.getAttribute('data-cta');
+      if (k === 'book' && openBooking(a.getAttribute('data-where'))) e.preventDefault();
       if (k === 'book') send('cta', Math.round(max), {where: a.getAttribute('data-where')});
       if (k === 'reply') send('reply', Math.round(max), {where: a.getAttribute('data-where')});
     });
