@@ -78,7 +78,7 @@
     <h1 class="fr-display">{{ page.company }}: what I'd <span class="fr-accent">test first</span></h1>
     <p class="fr-lead pv-sub">A {{ [1, ((page.duration or 60) / 60)|round|int]|max }}-minute video, recorded for you.</p>
     <div class="pv-player">
-      <video id="v" controls playsinline preload="metadata" poster="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg') }}">
+      <video id="v" playsinline preload="metadata" poster="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg') }}">
         <source src="{{ url_for('prospect_videos.video_media', code=code, kind='video.mp4') }}" type="video/mp4">
       </video>
       <button type="button" class="pv-play" id="pvPlay" aria-label="Play the video"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lbl">Watch · {{ [1, ((page.duration or 60) / 60)|round|int]|max }} min</span></button>
@@ -176,7 +176,9 @@
   send('open');
   var v = document.getElementById('v'), max = 0;
   var big = document.getElementById('pvPlay');
-  big.addEventListener('click', function(){ v.play(); });
+  function start(){ v.controls = true; v.play(); }
+  big.addEventListener('click', start);
+  v.addEventListener('click', function(){ if (!v.controls) start(); });
   v.addEventListener('play', function(){ big.classList.add('is-hidden'); send('play'); });
   v.addEventListener('pause', function(){ if (!v.ended && v.currentTime > 0.2) return; big.classList.remove('is-hidden'); });
   v.addEventListener('ended', function(){ big.classList.remove('is-hidden'); });
