@@ -235,28 +235,28 @@
     if (pct >= 97) send('p100', Math.round(max));
   });
   var company = {{ page.company|tojson }};
+  var prefill = {first_name: {{ page.first_name|tojson }}, email: '', url: ''};
+  fetch('/v/' + code + '/prefill').then(function(r){ return r.json(); }).then(function(d){ if (d && d.email !== undefined) prefill = d; }).catch(function(){});
   function openBooking(where){
     if (!window.SmBooking) return false;      // widget not loaded: the link opens the booking page instead
-    fetch('/v/' + code + '/request', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'})
-      .then(function(r){ return r.json(); }).catch(function(){ return {}; })
-      .then(function(res){
-        send('request', Math.round(max), {where: where});
-        window.SmBooking.open({
-          type: 'walkthrough', source: 'prospect-video:' + code,
-          name: res.first_name || '', email: res.email || '', website: res.url || '',
-          formId: 'prospect-video', formName: 'Prospect video', leadType: 'free_redesign_qualified',
-          onBooked: function(){ send('booked', Math.round(max), {where: where}); }
-        });
-        var panel = document.querySelector('.smb-modal-panel');
-        if (panel) {
-          var note = document.createElement('div');
-          note.className = 'pv-req';
-          note.innerHTML = '<b>Got it. We are starting on your free redesign of ' + company.replace(/</g, '&lt;') + '.</b>' +
-            '<span>Pick a time for your free 30-minute walkthrough. It is at least 5 working days from now, so your page is ready to show.</span>';
-          var hostEl = panel.children[1];
-          hostEl.insertBefore(note, hostEl.firstChild);
-        }
-      });
+    // open the popup at once; the request is recorded in the background
+    window.SmBooking.open({
+      type: 'walkthrough', source: 'prospect-video:' + code,
+      name: prefill.first_name || '', email: prefill.email || '', website: prefill.url || '',
+      formId: 'prospect-video', formName: 'Prospect video', leadType: 'free_redesign_qualified',
+      onBooked: function(){ send('booked', Math.round(max), {where: where}); }
+    });
+    var panel = document.querySelector('.smb-modal-panel');
+    if (panel) {
+      var note = document.createElement('div');
+      note.className = 'pv-req';
+      note.innerHTML = '<b>Got it. We are starting on your free redesign of ' + company.replace(/</g, '&lt;') + '.</b>' +
+        '<span>Pick a time for your free 30-minute walkthrough. It is at least 5 working days from now, so your page is ready to show.</span>';
+      var hostEl = panel.children[1];
+      hostEl.insertBefore(note, hostEl.firstChild);
+    }
+    fetch('/v/' + code + '/request', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}', keepalive: true})
+      .then(function(){ send('request', Math.round(max), {where: where}); }).catch(function(){ send('request', Math.round(max), {where: where}); });
     return true;
   }
   document.querySelectorAll('[data-cta]').forEach(function(a){

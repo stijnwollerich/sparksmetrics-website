@@ -113,6 +113,21 @@ def video_event(code):
     return jsonify(ok=True)
 
 
+@prospect_videos_bp.route("/v/<code>/prefill")
+def video_prefill(code):
+    """Name, email and page for the booking form, fetched when the page loads so the popup can open instantly.
+    No side effects (the request itself is recorded by POST /request)."""
+    if not CODE_RE.match(code or "") or not (DATA_DIR / f"{code}.json").is_file():
+        return jsonify(ok=False), 404
+    try:
+        page = json.loads((DATA_DIR / f"{code}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return jsonify(ok=False), 404
+    resp = jsonify(first_name=page.get("first_name", ""), email=page.get("email", ""), url=page.get("url", ""))
+    resp.headers["Cache-Control"] = "no-store"
+    return _noindex(resp)
+
+
 @prospect_videos_bp.route("/v/<code>/request", methods=["POST"])
 def video_request(code):
     """'Get my free redesign' on the page. We already know the lead (name, brand, page, email come from the outreach
