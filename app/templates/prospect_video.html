@@ -35,7 +35,9 @@
     .pv-brand img{width:34px;height:34px;border-radius:9px}
     .pv-for{color:var(--muted);font-size:.85rem;display:none}
     @media(min-width:760px){.pv-for{display:block}}
-    .pv-pill{background:var(--or);color:#fff!important;text-decoration:none;font-weight:800;font-size:.9rem;border-radius:999px;padding:.7rem 1.3rem;box-shadow:0 10px 26px rgba(255,77,0,.3)}
+    .pv-m{display:none}
+    @media(max-width:520px){.pv-d{display:none}.pv-m{display:inline}.pv-brand{font-size:13px}.pv-brand img{width:30px;height:30px}}
+    .pv-pill{white-space:nowrap;background:var(--or);color:#fff!important;text-decoration:none;font-weight:800;font-size:.9rem;border-radius:999px;padding:.7rem 1.3rem;box-shadow:0 10px 26px rgba(255,77,0,.3)}
     .pv-hero{position:relative;overflow:hidden;text-align:center;padding:1.2rem 0 5rem;background:radial-gradient(ellipse 70% 50% at 50% 55%,rgba(255,77,0,.2),transparent 70%),var(--ink)}
     .pv-hero h1{font-size:clamp(2rem,1rem + 3.6vw,3.7rem);max-width:20ch;margin:.2rem auto 0;color:#fff}
     .pv-sub{max-width:34rem;margin:1.1rem auto 0}
@@ -88,7 +90,7 @@
 <header class="fr-wrap pv-top">
   <a class="pv-brand" href="https://sparksmetrics.com/" data-cta="home"><img src="{{ url_for('static', filename='images/signature-logo.png') }}" alt="">Sparksmetrics</a>
   <span class="pv-for">Made for {{ page.first_name }} at {{ page.company }}</span>
-  <a class="pv-pill" href="{{ book_url }}" data-cta="book" data-where="top">Get my free redesign</a>
+  <a class="pv-pill" href="{{ book_url }}" data-cta="book" data-where="top"><span class="pv-d">Get my free redesign</span><span class="pv-m">Free redesign</span></a>
 </header>
 
 {# 1. Hero: the video first, then the call to action, then the proof #}
