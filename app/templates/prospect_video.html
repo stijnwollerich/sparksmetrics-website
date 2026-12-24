@@ -99,7 +99,7 @@
   <div class="fr-wrap">
     {{ v2.stars("4.8 by 318 brands") }}
     <h1 class="fr-display">I'd redesign {{ page.company }}'s product page. <span class="fr-accent pv-free">Free.<span class="pv-worth">worth <s>$972</s></span></span></h1>
-    <p class="fr-lead pv-sub">Watch the {{ [1, ((page.duration or 60) / 60)|round|int]|max }}-minute video, then claim it.</p>
+    <p class="fr-lead pv-sub">{{ page.first_name }}, you're leaving conversions on the table. Let me show you how.</p>
     <div class="pv-player">
       <video id="v" playsinline preload="metadata" poster="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg') }}">
         <source src="{{ url_for('prospect_videos.video_media', code=code, kind='video.mp4') }}" type="video/mp4">
