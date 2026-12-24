@@ -186,7 +186,29 @@ def fetch_feed() -> list[dict]:
     return videos
 
 
+def _srt_fallback(video_id: str) -> dict | None:
+    """Captions saved by hand as instance/transcripts/<id>.srt (used when TranscriptAPI is out of credits)."""
+    path = Path(__file__).resolve().parent.parent / "instance" / "transcripts" / f"{video_id}.srt"
+    if not path.exists():
+        return None
+    lines, last = [], 0
+    for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").strip()):
+        parts = block.strip().splitlines()
+        m = re.match(r"(\d+):(\d+):(\d+)[,.]\d+\s*-->\s*(\d+):(\d+):(\d+)", parts[1]) if len(parts) >= 3 else None
+        if not m:
+            continue
+        h, mi, se, h2, m2, s2 = map(int, m.groups())
+        last = max(last, h2 * 3600 + m2 * 60 + s2)
+        lines.append({"start": h * 3600 + mi * 60 + se, "text": " ".join(parts[2:]).strip()})
+    if not lines:
+        return None
+    return {"lines": lines, "length_seconds": last, "youtube_title": None}
+
+
 def fetch_transcript(video_id: str) -> dict:
+    fallback = _srt_fallback(video_id)
+    if fallback:
+        return fallback
     api_key = os.environ.get("TRANSCRIPT_API_KEY")
     if not api_key:
         raise AutopilotError("TRANSCRIPT_API_KEY is not set")
@@ -210,7 +232,7 @@ def fetch_transcript(video_id: str) -> dict:
                 data = json.loads(resp.read().decode("utf-8"))
             break
         except urllib.error.HTTPError as exc:
-            if exc.code == 404:
+            if exc.code in (402, 404):  # 402 = no credits: the Mac's local Whisper job supplies an .srt instead
                 raise TranscriptNotReady(f"No captions yet for {video_id}") from exc
             if (exc.code in (408, 429) or exc.code >= 500) and attempt < 3:
                 time.sleep(10 * (attempt + 1))
