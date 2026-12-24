@@ -29,7 +29,8 @@
   <style>
     html{scroll-behavior:smooth}
     body.fr-body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;margin:0}
-    .pv-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+    .pv-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 16px}
+    @media(min-width:640px){.pv-top{padding:18px 24px}}
     .pv-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:900 15px Lexend,sans-serif;letter-spacing:.02em;text-transform:uppercase}
     .pv-brand img{width:34px;height:34px;border-radius:9px}
     .pv-for{color:var(--muted);font-size:.85rem;display:none}
@@ -55,8 +56,8 @@
     .pv-worth{position:absolute;right:-.5em;bottom:-1.25em;transform:rotate(-7deg);font-family:Inter,sans-serif;font-weight:800;font-size:clamp(.7rem,.5rem + .6vw,1rem);letter-spacing:0;text-transform:none;color:var(--or);border:2px solid var(--or);border-radius:8px;padding:.08em .45em;background:var(--ink);white-space:nowrap}
     .pv-worth s{text-decoration-thickness:2px}
     .pv-hero h1{margin-bottom:.9rem}
+    @media(max-width:900px){.pv-play{left:72.4%}}
     @media(max-width:640px){
-      .pv-play{left:72.4%}
       .pv-note{font-size:.85rem;line-height:1.5;text-align:left}
       .pv-hero h1{font-size:clamp(1.7rem,1rem + 5vw,2.2rem)}
       .pv-ctas .fr-btn{width:100%}
