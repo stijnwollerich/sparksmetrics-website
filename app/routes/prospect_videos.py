@@ -71,11 +71,11 @@ def video_page(code):
 
 @prospect_videos_bp.route("/v/<code>/<kind>")
 def video_media(code, kind):
-    ext = {"video.mp4": "mp4", "poster.jpg": "jpg", "preview.gif": "gif"}.get(kind)
+    ext = {"video.mp4": ".mp4", "poster.jpg": ".jpg", "preview.gif": ".gif", "loop.gif": "-loop.gif"}.get(kind)
     if not ext:
         abort(404)
     _load(code)
-    resp = send_from_directory(MEDIA_DIR, f"{code}.{ext}", conditional=True, max_age=86400)
+    resp = send_from_directory(MEDIA_DIR, f"{code}{ext}", conditional=True, max_age=86400)
     return _noindex(resp)
 
 

@@ -49,6 +49,8 @@
     .pv-play:hover .disc{transform:scale(1.07)}
     .pv-play svg{width:48px;height:48px;margin-left:7px;fill:var(--or)}
     .pv-play .lbl{background:rgba(20,20,22,.82);backdrop-filter:blur(6px);color:#fff;font:700 .85rem Inter,sans-serif;border-radius:999px;padding:.45rem .95rem;white-space:nowrap}
+    .pv-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
+    .pv-loop.is-hidden{display:none}
     .pv-play.is-hidden{opacity:0;pointer-events:none}
     @keyframes pvPulse{0%,100%{box-shadow:0 0 0 12px rgba(255,255,255,.28),0 18px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 22px rgba(255,255,255,.1),0 18px 50px rgba(0,0,0,.55)}}
     @media(max-width:640px){.pv-play .disc{width:72px;height:72px;box-shadow:0 0 0 8px rgba(255,255,255,.28),0 12px 30px rgba(0,0,0,.55)}.pv-play svg{width:30px;height:30px;margin-left:4px}.pv-play .lbl{font-size:.7rem;padding:.3rem .65rem}}
@@ -104,6 +106,7 @@
       <video id="v" playsinline preload="metadata" poster="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg') }}">
         <source src="{{ url_for('prospect_videos.video_media', code=code, kind='video.mp4') }}" type="video/mp4">
       </video>
+      <img class="pv-loop" id="pvLoop" src="{{ url_for('prospect_videos.video_media', code=code, kind='loop.gif') }}" alt="" onerror="this.classList.add('is-hidden')">
       <button type="button" class="pv-play" id="pvPlay" aria-label="Play the video"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lbl">Watch · {{ [1, ((page.duration or 60) / 60)|round|int]|max }} min</span></button>
     </div>
     <div class="pv-ctas">
@@ -221,7 +224,7 @@
   function start(){ v.controls = true; v.play(); }
   big.addEventListener('click', start);
   v.addEventListener('click', function(){ if (!v.controls) start(); });
-  v.addEventListener('play', function(){ big.classList.add('is-hidden'); send('play'); });
+  v.addEventListener('play', function(){ big.classList.add('is-hidden'); var lp=document.getElementById('pvLoop'); if(lp) lp.classList.add('is-hidden'); send('play'); });
   v.addEventListener('pause', function(){ if (!v.ended && v.currentTime > 0.2) return; big.classList.remove('is-hidden'); });
   v.addEventListener('ended', function(){ big.classList.remove('is-hidden'); });
   v.addEventListener('timeupdate', function(){
