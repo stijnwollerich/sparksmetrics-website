@@ -55,6 +55,12 @@
     .pv-play.is-hidden{opacity:0;pointer-events:none}
     @keyframes pvPulse{0%,100%{box-shadow:0 0 0 12px rgba(255,255,255,.28),0 18px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 22px rgba(255,255,255,.1),0 18px 50px rgba(0,0,0,.55)}}
     @media(max-width:640px){.pv-play .disc{width:72px;height:72px;box-shadow:0 0 0 8px rgba(255,255,255,.28),0 12px 30px rgba(0,0,0,.55)}.pv-play svg{width:30px;height:30px;margin-left:4px}.pv-play .lbl{font-size:.7rem;padding:.3rem .65rem}}
+    .pv-done{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,10,12,.72)}
+    .pv-done.is-open{display:flex}
+    .pv-done-card{background:#fff;color:#1a1a1b;border-radius:20px;max-width:30rem;width:100%;padding:2rem 1.6rem 1.6rem;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+    .pv-done-card h3{font:900 1.5rem/1.15 Lexend,sans-serif;margin:0 0 .7rem}
+    .pv-done-card p{margin:.3rem 0;line-height:1.5;color:#444}
+    .pv-done-card button{margin-top:1.3rem;border:0;border-radius:999px;background:#FF4D00;color:#fff;font:800 1rem Inter,sans-serif;padding:.85rem 1.8rem;cursor:pointer}
     .pv-req{background:#fff4ee;border:1px solid #ffd9c7;border-radius:14px;margin:18px 22px 4px;padding:.9rem 1rem;color:#1a1a1b;font-size:.92rem;line-height:1.45}
     .pv-req b{display:block;font-weight:800;margin-bottom:.15rem}
     .pv-free{position:relative;display:inline-block}
@@ -115,7 +121,7 @@
       <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="hero">Get my free redesign</a>
       <a class="fr-btn fr-btn-ghost" href="{{ reply_url }}" data-cta="reply" data-where="hero">Or reply to my email</a>
     </div>
-    <p class="fr-scarcity pv-note"><span class="fr-dot"></span>100% free, no card, no obligation. I redesign your page, then show you the result in a 30-min call.</p>
+    <p class="fr-scarcity pv-note"><span class="fr-dot"></span>100% free, no card, no obligation. I redesign your page and send you the result.</p>
   </div>
 
   {# the homepage phone fan: real before/after tests, proof before any text #}
@@ -192,7 +198,7 @@
     <div class="fr-final-copy">
       <p class="fr-eyebrow">Your traffic is already there</p>
       <h2 class="fr-display">Find out what stands between your visitor and the <span class="fr-accent">sale.</span></h2>
-      <p class="fr-lead">I redesign your {{ page.company }} product page by hand: no generic audit, no obligation, a before and after of your own page. Then we walk through it together on a free 30-minute call.</p>
+      <p class="fr-lead">I redesign your {{ page.company }} product page by hand: no generic audit, no obligation, a before and after of your own page, sent to your inbox. If you like it, we talk.</p>
       <a href="{{ book_url }}" class="fr-btn fr-btn-block" data-cta="book" data-where="final">Get my free redesign</a>
       <p class="fr-scarcity"><span class="fr-dot"></span>Only 5 free redesigns a month</p>
       <p style="color:rgba(255,255,255,.45);font-size:.82rem;margin:.7rem 0 0">Prefer to talk first? <a href="{{ reply_url }}" data-cta="reply" data-where="final" style="color:rgba(255,255,255,.7)">Reply to my email</a>.</p>
@@ -208,6 +214,14 @@
 
 <div class="pv-sticky" id="pvSticky"><a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="sticky">Get my free redesign</a></div>
 
+<div class="pv-done" id="pvDone" role="dialog" aria-modal="true" aria-labelledby="pvDoneT">
+  <div class="pv-done-card">
+    <h3 id="pvDoneT">Got it, {{ page.first_name }}. I'm starting on your free redesign.</h3>
+    <p>I'll redesign the {{ page.company }} product page and send it to your inbox within 5 working days.</p>
+    <p>Have a look when it lands. If you like it, we talk. If not, you keep it and owe me nothing.</p>
+    <button type="button" data-done-close>Sounds good</button>
+  </div>
+</div>
 <footer class="pv-foot fr-wrap">Made for {{ page.first_name }} at {{ page.company }} · <a href="https://sparksmetrics.com/">sparksmetrics.com</a></footer>
 
 <script>
@@ -240,27 +254,20 @@
   var prefill = {first_name: {{ page.first_name|tojson }}, email: '', url: ''};
   fetch('/v/' + code + '/prefill').then(function(r){ return r.json(); }).then(function(d){ if (d && d.email !== undefined) prefill = d; }).catch(function(){});
   function openBooking(where){
-    if (!window.SmBooking) return false;      // widget not loaded: the link opens the booking page instead
-    // open the popup at once; the request is recorded in the background
-    window.SmBooking.open({
-      type: 'walkthrough', source: 'prospect-video:' + code,
-      name: prefill.first_name || '', email: prefill.email || '', website: prefill.url || '',
-      formId: 'prospect-video', formName: 'Prospect video', leadType: 'free_redesign_qualified',
-      onBooked: function(){ send('booked', Math.round(max), {where: where}); }
-    });
-    var panel = document.querySelector('.smb-modal-panel');
-    if (panel) {
-      var note = document.createElement('div');
-      note.className = 'pv-req';
-      note.innerHTML = '<b>Got it. We are starting on your free redesign of ' + company.replace(/</g, '&lt;') + '.</b>' +
-        '<span>Pick a time for your free 30-minute walkthrough. It is at least 5 working days from now, so your page is ready to show.</span>';
-      var hostEl = panel.children[1];
-      hostEl.insertBefore(note, hostEl.firstChild);
-    }
+    var m = document.getElementById('pvDone');
+    if (!m) return false;
+    m.classList.add('is-open');                 // instant: the confirmation shows at once, the request is recorded in the background
+    document.body.style.overflow = 'hidden';
     fetch('/v/' + code + '/request', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}', keepalive: true})
       .then(function(){ send('request', Math.round(max), {where: where}); }).catch(function(){ send('request', Math.round(max), {where: where}); });
     return true;
   }
+  (function(){
+    var m = document.getElementById('pvDone'); if (!m) return;
+    function close(){ m.classList.remove('is-open'); document.body.style.overflow = ''; }
+    m.addEventListener('click', function(e){ if (e.target === m || e.target.hasAttribute('data-done-close')) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  })();
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.addEventListener('click', function(e){
       var k = a.getAttribute('data-cta');
