@@ -128,11 +128,14 @@ def video_prefill(code):
     return _noindex(resp)
 
 
+EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+
+
 @prospect_videos_bp.route("/v/<code>/request", methods=["POST"])
 def video_request(code):
-    """'Get my free redesign' on the page. We already know the lead (name, brand, page, email come from the outreach
-    tooling and live only in instance/), so there is nothing to ask: record the request, tell Stijn in Slack and
-    save the lead, then the page opens the booking for the walkthrough (5+ working days out)."""
+    """'Yes, redesign it for me' in the popup on the video page. The form comes prefilled from the outreach data
+    (name, email, product page) and they can change it and add a note; this records the request, tells Stijn in
+    Slack and saves the lead. A click on the button alone is only tracked as 'cta'."""
     from flask import current_app
 
     if not CODE_RE.match(code or "") or not (DATA_DIR / f"{code}.json").is_file():
@@ -145,24 +148,38 @@ def video_request(code):
         page = json.loads((DATA_DIR / f"{code}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return jsonify(ok=False), 404
-    first, company = page.get("first_name", ""), page.get("company", "")
-    email, url = page.get("email", ""), page.get("url", "")
+    data = request.get_json(silent=True) or {}
+    clean = lambda k, n: re.sub(r"\s+", " ", str(data.get(k) or "")).strip()[:n]
+    first = clean("name", 80) or page.get("first_name", "")
+    email = clean("email", 120).lower()
+    if not EMAIL_RE.match(email):
+        email = page.get("email", "")
+    url = clean("url", 300) or page.get("url", "")
+    if url and not re.match(r"^https?://", url):
+        url = "https://" + url
+    note = str(data.get("note") or "").strip()[:600]
+    company = page.get("company", "")
+    other_page = bool(url and page.get("url") and url.rstrip("/") != page.get("url", "").rstrip("/"))
     try:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
         with EVENTS_FILE.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({"ts": int(time.time()), "code": code, "t": "request", "v": "", "s": 0,
+                                 "note": bool(note), "other_page": other_page,
                                  "ua": request.user_agent.string[:120]}) + "\n")
     except OSError:
         pass
     host = (request.host or "").split(":")[0]
     if email and host not in ("localhost", "127.0.0.1"):
-        stage = f"qualified: yes (outreach) | free redesign requested from the video page | company: {company} | product page: {url} | video: {code}"
+        offer = "free A/B test" if page.get("offer") == "abtest" else "free redesign"
+        stage = (f"qualified: yes (outreach) | {offer} requested from the video page | company: {company} | "
+                 f"page to redesign: {url}" + (" (changed from the one in the video)" if other_page else "") +
+                 f" | video: {code}" + (f" | their note: {note}" if note else ""))
         try:
             _save_lead(first, email, "free_redesign_application", website_url=url or None,
                        form_page_url=request.referrer, business_stage=stage,
                        skip_background_cro_scan=True, enroll_nurture_override=False)
             _notify_slack_lead(first, email, "free_redesign_application", business_stage=stage, website_url=url or None,
-                               slack_headline=f"*Free redesign REQUESTED from the video page: {company}* ({first})",
+                               slack_headline=f"*{offer.capitalize()} REQUESTED from the video page: {company}* ({first})",
                                form_id="prospect-video", form_name="Prospect video page", lead_type="free_redesign_qualified")
         except Exception:
             current_app.logger.exception("prospect video request: saving the lead failed")

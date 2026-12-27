@@ -55,8 +55,26 @@
     .pv-play.is-hidden{opacity:0;pointer-events:none}
     @keyframes pvPulse{0%,100%{box-shadow:0 0 0 12px rgba(255,255,255,.28),0 18px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 22px rgba(255,255,255,.1),0 18px 50px rgba(0,0,0,.55)}}
     @media(max-width:640px){.pv-play .disc{width:72px;height:72px;box-shadow:0 0 0 8px rgba(255,255,255,.28),0 12px 30px rgba(0,0,0,.55)}.pv-play svg{width:40px;height:40px;margin-left:1px}.pv-play .lbl{font-size:.7rem;padding:.3rem .65rem}}
-    .pv-req{background:#fff4ee;border:1px solid #ffd9c7;border-radius:14px;margin:18px 22px 4px;padding:.9rem 1rem;color:#1a1a1b;font-size:.92rem;line-height:1.45}
-    .pv-req b{display:block;font-weight:800;margin-bottom:.15rem}
+    .pv-card{--smb-or:#FF4D00;--smb-ink:#1A1A1B;--smb-muted:#6b7280;--smb-line:#e9e9f0;background:#fff;border:1px solid #e9e9f0;border-radius:20px;overflow:hidden;max-width:46rem;margin:0 auto;font-family:Inter,ui-sans-serif,system-ui,sans-serif;text-align:left}
+    .pv-card *{box-sizing:border-box}
+    .pv-ask{padding:26px 26px 22px;color:#1a1a1b}
+    .pv-ask h3{font-family:Lexend,sans-serif;font-weight:800;font-size:clamp(1.3rem,1rem + 1.2vw,1.7rem);line-height:1.15;margin:0 0 .5rem;letter-spacing:-.01em}
+    .pv-ask h3 em{font-style:normal;color:var(--or)}
+    .pv-ask .pv-lead{margin:0 0 1.1rem;color:#4b5563;font-size:.95rem;line-height:1.5}
+    .pv-ask .smb-field small{font-weight:500;color:#6b7280}
+    .pv-ask .smb-btn{width:100%;margin-top:.2rem}
+    .pv-done{padding:30px 26px 26px;color:#1a1a1b}
+    .pv-done .pv-check{width:52px;height:52px;border-radius:50%;background:#e8f7ee;color:#15803d;display:grid;place-items:center;margin-bottom:14px}
+    .pv-done h3{font-family:Lexend,sans-serif;font-weight:800;font-size:1.45rem;margin:0 0 .4rem;letter-spacing:-.01em}
+    .pv-done p{margin:0 0 .6rem;color:#374151;line-height:1.5}
+    .pv-done .pv-opt{margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid #eee}
+    .pv-done .pv-opt p{color:#4b5563;font-size:.93rem}
+    .pv-done .pv-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:.6rem}
+    .pv-done .pv-row[hidden]{display:none}
+    .pv-done .pv-skip{background:none;border:0;color:#6b7280;font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;padding:.4rem .2rem}
+    .pv-done .pv-cal{margin-top:1rem}
+    .pv-done .pv-cal .smb-head{padding-left:0;padding-right:0}
+    .pv-done .pv-cal .smb-body{padding-left:0;padding-right:0}
     .pv-free{position:relative;display:inline-block}
     .pv-worth{position:absolute;left:100%;top:.12em;margin-left:.2em;transform:rotate(7deg);font-family:Inter,sans-serif;font-weight:800;font-size:clamp(.7rem,.5rem + .6vw,1rem);letter-spacing:0;text-transform:none;color:var(--or);border:2px solid var(--or);border-radius:8px;padding:.08em .45em;background:var(--ink);white-space:nowrap}
     .pv-worth-in{position:relative;right:auto;bottom:auto;display:inline-block;margin:0 .55em 0 .5em;vertical-align:middle;font-size:.8em;transform:rotate(-6deg)}
@@ -115,7 +133,7 @@
       <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="hero">Get my free redesign</a>
       <a class="fr-btn fr-btn-ghost" href="{{ reply_url }}" data-cta="reply" data-where="hero">Or reply to my email</a>
     </div>
-    <p class="fr-scarcity pv-note"><span class="fr-dot"></span>100% free, no card, no obligation. I redesign your page, then show you the result in a 30-min call.</p>
+    <p class="fr-scarcity pv-note"><span class="fr-dot"></span>100% free, no card, no obligation. I redesign your page and send it to you within five working days.</p>
   </div>
 
   {# the homepage phone fan: real before/after tests, proof before any text #}
@@ -192,7 +210,7 @@
     <div class="fr-final-copy">
       <p class="fr-eyebrow">Your traffic is already there</p>
       <h2 class="fr-display">Find out what stands between your visitor and the <span class="fr-accent">sale.</span></h2>
-      <p class="fr-lead">I redesign your {{ page.company }} product page by hand: no generic audit, no obligation, a before and after of your own page. Then we walk through it together on a free 30-minute call.</p>
+      <p class="fr-lead">I redesign your {{ page.company }} product page by hand: no generic audit, no obligation, a before and after of your own page, in your inbox within five working days. Yours to keep, whatever you decide.</p>
       <a href="{{ book_url }}" class="fr-btn fr-btn-block" data-cta="book" data-where="final">Get my free redesign</a>
       <p class="fr-scarcity"><span class="fr-dot"></span>Only 5 free redesigns a month</p>
       <p style="color:rgba(255,255,255,.45);font-size:.82rem;margin:.7rem 0 0">Prefer to talk first? <a href="{{ reply_url }}" data-cta="reply" data-where="final" style="color:rgba(255,255,255,.7)">Reply to my email</a>.</p>
@@ -239,27 +257,75 @@
   var company = {{ page.company|tojson }};
   var prefill = {first_name: {{ page.first_name|tojson }}, email: '', url: ''};
   fetch('/v/' + code + '/prefill').then(function(r){ return r.json(); }).then(function(d){ if (d && d.email !== undefined) prefill = d; }).catch(function(){});
+  var offer = {{ (page.offer or 'redesign')|tojson }};
+  var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  function field(host, id, label, type, value, required, hint){
+    var w = document.createElement('label'); w.className = 'smb-field';
+    w.innerHTML = esc(label) + (hint ? ' <small>' + esc(hint) + '</small>' : '');
+    var i = document.createElement(type === 'textarea' ? 'textarea' : 'input');
+    if (type !== 'textarea') i.type = type;
+    i.name = id; i.value = value || ''; i.required = !!required;
+    if (type === 'textarea') { i.rows = 3; i.placeholder = 'Optional'; }
+    w.appendChild(i); host.appendChild(w); return i;
+  }
   function openBooking(where){
-    if (!window.SmBooking) return false;      // widget not loaded: the link opens the booking page instead
-    // open the popup at once; the request is recorded in the background
-    window.SmBooking.open({
-      type: 'walkthrough', source: 'prospect-video:' + code,
-      name: prefill.first_name || '', email: prefill.email || '', website: prefill.url || '',
-      formId: 'prospect-video', formName: 'Prospect video', leadType: 'free_redesign_qualified',
-      onBooked: function(){ send('booked', Math.round(max), {where: where}); }
-    });
-    var panel = document.querySelector('.smb-modal-panel');
-    if (panel) {
-      var note = document.createElement('div');
-      note.className = 'pv-req';
-      note.innerHTML = '<b>Got it. We are starting on your free redesign of ' + company.replace(/</g, '&lt;') + '.</b>' +
-        '<span>Pick a time for your free 30-minute walkthrough. It is at least 5 working days from now, so your page is ready to show.</span>';
-      var hostEl = panel.children[1];
-      hostEl.insertBefore(note, hostEl.firstChild);
-    }
-    fetch('/v/' + code + '/request', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}', keepalive: true})
-      .then(function(){ send('request', Math.round(max), {where: where}); }).catch(function(){ send('request', Math.round(max), {where: where}); });
+    if (!window.SmBooking || !window.SmBooking.shell) return false;   // widget not loaded: the link opens the booking page instead
+    var sh = window.SmBooking.shell(), host = sh.host;
+    var isAb = offer === 'abtest';
+    var box = document.createElement('div'); box.className = 'pv-card pv-ask';
+    box.innerHTML = '<h3>' + (isAb ? 'Set up a free A/B test on ' : 'Redesign ') + '<em>' + esc(company) + (isAb ? '' : "'s") + ' product page' + (isAb ? '' : ', free') + '.</em></h3>' +
+      '<p class="pv-lead">' + (isAb ? 'One test, built and run for you, measured on revenue per visitor. ' : 'A before and after of your own page, by hand, in your inbox within five working days. Yours to keep, whatever you decide. ') + 'Check the details and send it off.</p>';
+    var form = document.createElement('form'); form.className = 'smb-form'; form.noValidate = true;
+    var nameI = field(form, 'name', 'Your name', 'text', prefill.first_name, true);
+    var emailI = field(form, 'email', 'Where should it go?', 'email', prefill.email, true);
+    var urlI = field(form, 'url', isAb ? 'The page to test' : 'The page to redesign', 'url', prefill.url, true, 'Not this one? Paste another.');
+    var noteI = field(form, 'note', 'Anything you already suspect is holding the page back?', 'textarea', '', false);
+    var err = document.createElement('p'); err.className = 'smb-err'; err.hidden = true; form.appendChild(err);
+    var btn = document.createElement('button'); btn.type = 'submit'; btn.className = 'smb-btn';
+    btn.textContent = isAb ? 'Yes, set up my free test' : 'Yes, redesign it for me'; form.appendChild(btn);
+    var small = document.createElement('p'); small.className = 'smb-small'; small.textContent = 'No card, no strings. Only 5 a month, so I can do each one properly.'; form.appendChild(small);
+    box.appendChild(form); host.appendChild(box);
+    if (!nameI.value) nameI.focus({preventScroll: true});
+    form.onsubmit = function(e){
+      e.preventDefault(); err.hidden = true;
+      var payload = {name: nameI.value.trim(), email: emailI.value.trim(), url: urlI.value.trim(), note: noteI.value.trim()};
+      if (!payload.name) { err.textContent = 'Please add your name.'; err.hidden = false; nameI.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) { err.textContent = 'Please add a valid email, that is where the redesign goes.'; err.hidden = false; emailI.focus(); return; }
+      if (!payload.url || payload.url.indexOf('.') < 0) { err.textContent = 'Please paste the page you want me to work on.'; err.hidden = false; urlI.focus(); return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch('/v/' + code + '/request', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload), keepalive: true})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if (!d || !d.ok) throw new Error('request failed');
+          send('request', Math.round(max), {where: where, note: payload.note ? 1 : 0});
+          prefill.first_name = payload.name; prefill.email = payload.email; prefill.url = payload.url;
+          done(host, where);
+        })
+        .catch(function(){ btn.disabled = false; btn.textContent = isAb ? 'Yes, set up my free test' : 'Yes, redesign it for me'; err.textContent = 'That did not go through. Try again, or reply to my email.'; err.hidden = false; });
+    };
     return true;
+  }
+  function done(host, where){
+    var isAb = offer === 'abtest';
+    host.innerHTML = '';
+    var d = document.createElement('div'); d.className = 'pv-card pv-done';
+    d.innerHTML = '<div class="pv-check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+      '<h3>Done. It\'s yours.</h3>' +
+      '<p>' + (isAb ? 'I\'ll look at the page and email you the test plan within five working days, then we build and run it.' : 'I\'ll redesign the page by hand and email the before and after to <b>' + esc(prefill.email) + '</b> within five working days.') + '</p>' +
+      '<div class="pv-opt"><p><b>Want to walk through it together?</b> Optional. Pick a time at least five working days out, so the work is ready to show.</p>' +
+      '<div class="pv-row"><button type="button" class="smb-btn smb-btn-ghost" data-pv="pick">Pick a time</button><button type="button" class="pv-skip" data-pv="skip">No thanks, I\'ll wait for the email</button></div>' +
+      '<div class="pv-cal" hidden></div></div>';
+    host.appendChild(d);
+    d.querySelector('[data-pv="skip"]').onclick = function(){ var c = host.closest('.smb-modal'); if (c) { c.remove(); document.documentElement.classList.remove('smb-lock'); } };
+    d.querySelector('[data-pv="pick"]').onclick = function(){
+      var cal = d.querySelector('.pv-cal'); cal.hidden = false; d.querySelector('.pv-row').hidden = true;
+      window.SmBooking.mount(cal, {
+        type: 'walkthrough', source: 'prospect-video:' + code, flat: true,
+        name: prefill.first_name || '', email: prefill.email || '', website: prefill.url || '',
+        formId: 'prospect-video', formName: 'Prospect video', leadType: 'free_redesign_qualified',
+        onBooked: function(){ send('booked', Math.round(max), {where: where}); }
+      });
+    };
   }
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.addEventListener('click', function(e){

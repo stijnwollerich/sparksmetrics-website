@@ -344,7 +344,8 @@
     return api;
   }
 
-  function open(options) {
+  // The modal shell alone (overlay, panel, close button): pages that need a step before the calendar fill `host` themselves.
+  function shell() {
     var overlay = el("div", "smb-modal");
     var panel = el("div", "smb-modal-panel");
     var close = el("button", "smb-modal-close", "×");
@@ -365,8 +366,13 @@
     close.onclick = shut;
     overlay.addEventListener("click", function (e) { if (e.target === overlay) shut(); });
     document.addEventListener("keydown", onKey);
-    mount(host, options);
-    return { close: shut };
+    return { close: shut, host: host, panel: panel };
+  }
+
+  function open(options) {
+    var sh = shell();
+    mount(sh.host, options);
+    return { close: sh.close };
   }
 
   // Swap a (former Calendly) iframe for the widget, in place. Safe to call more than once.
@@ -389,7 +395,7 @@
     });
   }
 
-  global.SmBooking = { mount: mount, open: open, replaceIframe: replaceIframe };
+  global.SmBooking = { mount: mount, open: open, shell: shell, replaceIframe: replaceIframe };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", autoMount);
   else autoMount();
 })(window);
