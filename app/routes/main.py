@@ -3307,6 +3307,20 @@ def ab_test_image(name: str):
     return resp
 
 
+@main_bp.route("/ab-tests/replica/<name>")
+def ab_test_replica(name: str):
+    """The same anonymised replica images, public: used by the homepage fan, /free-redesign, the landing pages and the
+    prospect video pages. /ab-tests/img/ stays members-only for the library; these files are in the public repo anyway."""
+    from app.case_studies import image_file
+
+    path = image_file(name)
+    if not path:
+        abort(404)
+    resp = send_file(path, mimetype="image/webp", max_age=60 * 60 * 24 * 7)
+    resp.headers["X-Robots-Tag"] = "noindex"
+    return resp
+
+
 @main_bp.route("/ab-tests/<slug>/")
 @main_bp.route("/ab-tests/<slug>")
 def ab_test_page(slug: str):
