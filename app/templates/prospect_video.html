@@ -23,7 +23,8 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-LHY1QG6J5T', {page_title: 'Prospect video'});
+    gtag('set', 'user_properties', {prospect_code: {{ code|tojson }}, prospect_company: {{ page.company|tojson }}, prospect_offer: {{ (page.offer or 'redesign')|tojson }}});
+    gtag('config', 'G-LHY1QG6J5T', {page_title: 'Prospect video', user_id: 'pv_' + {{ code|tojson }}});
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LHY1QG6J5T"></script>
   <style>
@@ -231,9 +232,12 @@
 <script>
 (function(){
   var code = {{ code|tojson }}, sent = {};
+  var ONCE = {open:1, play:1, p25:1, p50:1, p75:1, p100:1, scroll25:1, scroll50:1, scroll75:1, scroll100:1, form_start:1};
   function send(t, s, extra){
-    if (sent[t] && t !== 'leave' && t !== 'cta' && t !== 'reply') return; sent[t] = 1;
-    var body = JSON.stringify({t: t, s: s || 0});
+    if (ONCE[t] && sent[t]) return; sent[t] = 1;
+    var x = extra ? Object.keys(extra).filter(function(k){ return k !== 'where'; }).map(function(k){ return k + '=' + extra[k]; }).join(' ') : '';
+    if (extra && extra.where) x = (x ? x + ' ' : '') + '@' + extra.where;
+    var body = JSON.stringify({t: t, s: s || 0, x: x.slice(0, 80)});
     try { navigator.sendBeacon ? navigator.sendBeacon('/v/' + code + '/e', new Blob([body], {type: 'application/json'}))
                                : fetch('/v/' + code + '/e', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: body, keepalive: true}); } catch (e) {}
     try { gtag('event', 'prospect_video_' + t, Object.assign({video_code: code, seconds: s || 0}, extra || {})); } catch (e) {}
@@ -247,6 +251,8 @@
   v.addEventListener('play', function(){ big.classList.add('is-hidden'); var lp=document.getElementById('pvLoop'); if(lp) lp.classList.add('is-hidden'); send('play'); });
   v.addEventListener('pause', function(){ if (!v.ended && v.currentTime > 0.2) return; big.classList.remove('is-hidden'); });
   v.addEventListener('ended', function(){ big.classList.remove('is-hidden'); });
+  v.addEventListener('pause', function(){ if (!v.ended) send('pause', Math.round(v.currentTime)); });
+  v.addEventListener('seeked', function(){ send('seek', Math.round(v.currentTime)); });
   v.addEventListener('timeupdate', function(){
     if (!v.duration) return;
     max = Math.max(max, v.currentTime);
@@ -272,6 +278,13 @@
     if (!window.SmBooking || !window.SmBooking.shell) return false;   // widget not loaded: the link opens the booking page instead
     var sh = window.SmBooking.shell(), host = sh.host;
     var isAb = offer === 'abtest';
+    var popupAt = Date.now(), step = 'form';
+    send('popup_open', Math.round(max), {where: where});
+    var overlay = host.closest('.smb-modal');
+    var mo = new MutationObserver(function(){
+      if (overlay && !document.body.contains(overlay)) { mo.disconnect(); send('popup_close', Math.round(max), {step: step, secs: Math.round((Date.now() - popupAt) / 1000), where: where}); }
+    });
+    mo.observe(document.body, {childList: true});
     var box = document.createElement('div'); box.className = 'pv-card pv-ask';
     box.innerHTML = '<h3>' + (isAb ? 'Set up a free A/B test on ' : 'Redesign ') + '<em>' + esc(company) + (isAb ? '' : "'s") + ' product page' + (isAb ? '' : ', free') + '.</em></h3>' +
       '<p class="pv-lead">' + (isAb ? 'One test, built and run for you, measured on revenue per visitor. ' : 'A before and after of your own page, by hand, in your inbox within five working days. Yours to keep, whatever you decide. ') + 'Check the details and send it off.</p>';
@@ -285,19 +298,24 @@
     btn.textContent = isAb ? 'Yes, set up my free test' : 'Yes, redesign it for me'; form.appendChild(btn);
     var small = document.createElement('p'); small.className = 'smb-small'; small.textContent = 'No card, no strings. Only 5 a month, so I can do each one properly.'; form.appendChild(small);
     box.appendChild(form); host.appendChild(box);
+    [nameI, emailI, urlI, noteI].forEach(function(i){
+      var was = i.value;
+      i.addEventListener('focus', function(){ send('form_start', Math.round(max), {field: i.name, where: where}); });
+      i.addEventListener('change', function(){ if (i.value !== was) { was = i.value; send('field_edit', Math.round(max), {field: i.name, where: where}); } });
+    });
     if (!nameI.value) nameI.focus({preventScroll: true});
     form.onsubmit = function(e){
       e.preventDefault(); err.hidden = true;
       var payload = {name: nameI.value.trim(), email: emailI.value.trim(), url: urlI.value.trim(), note: noteI.value.trim()};
-      if (!payload.name) { err.textContent = 'Please add your name.'; err.hidden = false; nameI.focus(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) { err.textContent = 'Please add a valid email, that is where the redesign goes.'; err.hidden = false; emailI.focus(); return; }
-      if (!payload.url || payload.url.indexOf('.') < 0) { err.textContent = 'Please paste the page you want me to work on.'; err.hidden = false; urlI.focus(); return; }
+      if (!payload.name) { err.textContent = 'Please add your name.'; err.hidden = false; nameI.focus(); send('submit_error', Math.round(max), {field: 'name', where: where}); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) { err.textContent = 'Please add a valid email, that is where the redesign goes.'; err.hidden = false; emailI.focus(); send('submit_error', Math.round(max), {field: 'email', where: where}); return; }
+      if (!payload.url || payload.url.indexOf('.') < 0) { err.textContent = 'Please paste the page you want me to work on.'; err.hidden = false; urlI.focus(); send('submit_error', Math.round(max), {field: 'url', where: where}); return; }
       btn.disabled = true; btn.textContent = 'Sending…';
       fetch('/v/' + code + '/request', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload), keepalive: true})
         .then(function(r){ return r.json(); })
         .then(function(d){
           if (!d || !d.ok) throw new Error('request failed');
-          send('request', Math.round(max), {where: where, note: payload.note ? 1 : 0});
+          step = 'done'; send('request', Math.round(max), {where: where, note: payload.note ? 1 : 0, other_page: payload.url.replace(/\/+$/, '') !== String({{ page.url|tojson }}).replace(/\/+$/, '') ? 1 : 0});
           prefill.first_name = payload.name; prefill.email = payload.email; prefill.url = payload.url;
           done(host, where);
         })
@@ -316,8 +334,9 @@
       '<div class="pv-row"><button type="button" class="smb-btn smb-btn-ghost" data-pv="pick">Pick a time</button><button type="button" class="pv-skip" data-pv="skip">No thanks, I\'ll wait for the email</button></div>' +
       '<div class="pv-cal" hidden></div></div>';
     host.appendChild(d);
-    d.querySelector('[data-pv="skip"]').onclick = function(){ var c = host.closest('.smb-modal'); if (c) { c.remove(); document.documentElement.classList.remove('smb-lock'); } };
+    d.querySelector('[data-pv="skip"]').onclick = function(){ send('skip_call', Math.round(max), {where: where}); var c = host.closest('.smb-modal'); if (c) { c.remove(); document.documentElement.classList.remove('smb-lock'); } };
     d.querySelector('[data-pv="pick"]').onclick = function(){
+      send('pick_time', Math.round(max), {where: where});
       var cal = d.querySelector('.pv-cal'); cal.hidden = false; d.querySelector('.pv-row').hidden = true;
       window.SmBooking.mount(cal, {
         type: 'walkthrough', source: 'prospect-video:' + code, flat: true,
@@ -327,6 +346,16 @@
       });
     };
   }
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('a, button'); if (!el) return;
+    var sec = el.closest('[data-section]'); var label = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    send('click', Math.round(max), {label: label, section: sec ? sec.getAttribute('data-section') : (el.closest('.smb-modal') ? 'popup' : 'page')});
+  }, true);
+  var scrollSent = {};
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement, pct = Math.round((h.scrollTop + window.innerHeight) / h.scrollHeight * 100);
+    [25, 50, 75, 100].forEach(function(p){ if (pct >= p && !scrollSent[p]) { scrollSent[p] = 1; send('scroll' + p, Math.round(max)); } });
+  }, {passive: true});
   document.querySelectorAll('[data-cta]').forEach(function(a){
     a.addEventListener('click', function(e){
       var k = a.getAttribute('data-cta');

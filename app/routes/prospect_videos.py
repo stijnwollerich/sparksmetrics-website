@@ -31,7 +31,9 @@ MEDIA_DIR = DATA_DIR / "media"
 EVENTS_FILE = DATA_DIR / "events.jsonl"
 
 CODE_RE = re.compile(r"^[a-z0-9]{6,16}$")
-EVENTS = {"open", "play", "p25", "p50", "p75", "p100", "cta", "reply", "request", "booked", "leave"}
+EVENTS = {"open", "play", "pause", "seek", "p25", "p50", "p75", "p100", "scroll25", "scroll50", "scroll75", "scroll100", "click",
+          "cta", "reply", "popup_open", "form_start", "field_edit", "submit_error", "request", "pick_time", "skip_call", "popup_close",
+          "booked", "leave"}
 
 prospect_videos_bp = Blueprint("prospect_videos", __name__)
 
@@ -84,14 +86,14 @@ def video_event(code):
     if not CODE_RE.match(code or "") or not (DATA_DIR / f"{code}.json").is_file():
         return jsonify(ok=False), 404
     data = request.get_json(silent=True) or {}
-    event = str(data.get("t", ""))[:10]
+    event = str(data.get("t", ""))[:16]
     if event not in EVENTS:
         return jsonify(ok=False), 400
     ip = request.headers.get("X-Real-IP") or request.remote_addr or ""
     visitor = hashlib.sha256(f"{ip}|{request.user_agent.string}".encode()).hexdigest()[:12]
     key = f"{code}|{visitor}|{event}"
     now = time.time()
-    if now - _recent.get(key, 0) < 5:  # same visitor, same event: once per 5 s
+    if now - _recent.get(key, 0) < (0.3 if event in ('click', 'field_edit', 'submit_error') else 5):  # same visitor, same event: once per 5 s
         return jsonify(ok=True)
     _recent[key] = now
     if len(_recent) > 5000:
@@ -102,6 +104,7 @@ def video_event(code):
         "t": event,
         "v": visitor,
         "s": int(data.get("s", 0) or 0) if str(data.get("s", "0")).isdigit() else 0,
+        "x": re.sub(r"[^\w .@=:/%-]", "", str(data.get("x", "")))[:80],
         "ua": request.user_agent.string[:120],
     }
     try:
