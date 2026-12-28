@@ -121,7 +121,7 @@
   <div class="fr-wrap">
     <div class="pv-eyebrow">CRO agency for ecommerce brands</div>
     {{ v2.stars("4.8 by 318 brands") }}
-    <h1 class="fr-display">I'd redesign {{ page.company }}'s product page. <span class="fr-accent pv-free">Free.<span class="pv-worth">worth <s>$972</s></span></span></h1>
+    <h1 class="fr-display">I'd redesign {{ page.company }}'{{ '' if page.company.endswith('s') else 's' }} product page. <span class="fr-accent pv-free">Free.<span class="pv-worth">worth <s>$972</s></span></span></h1>
     <p class="fr-lead pv-sub">Watch the {{ [1, ((page.duration or 60) / 60)|round|int]|max }}-minute video, then I'll redesign the parts that cost you sales and show you what's wrong.</p>
     <div class="pv-player">
       <video id="v" playsinline preload="metadata" poster="{{ url_for('prospect_videos.video_media', code=code, kind='poster.jpg') }}">
@@ -286,7 +286,7 @@
     });
     mo.observe(document.body, {childList: true});
     var box = document.createElement('div'); box.className = 'pv-card pv-ask';
-    box.innerHTML = '<h3>' + (isAb ? 'Set up a free A/B test on ' : 'Redesign ') + '<em>' + esc(company) + (isAb ? '' : "'s") + ' product page' + (isAb ? '' : ', free') + '.</em></h3>' +
+    box.innerHTML = '<h3>' + (isAb ? 'Set up a free A/B test on ' : 'Redesign ') + '<em>' + esc(company) + (isAb ? '' : (/s$/i.test(company) ? "'" : "'s")) + ' product page' + (isAb ? '' : ', free') + '.</em></h3>' +
       '<p class="pv-lead">' + (isAb ? 'One test, built and run for you, measured on revenue per visitor. ' : 'A before and after of your own page, by hand, in your inbox within five working days. Yours to keep, whatever you decide. ') + 'Check the details and send it off.</p>';
     var form = document.createElement('form'); form.className = 'smb-form'; form.noValidate = true;
     var nameI = field(form, 'name', 'Your name', 'text', prefill.first_name, true);
