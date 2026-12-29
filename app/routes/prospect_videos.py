@@ -33,7 +33,7 @@ EVENTS_FILE = DATA_DIR / "events.jsonl"
 CODE_RE = re.compile(r"^[a-z0-9]{6,16}$")
 EVENTS = {"open", "play", "pause", "seek", "p25", "p50", "p75", "p100", "scroll25", "scroll50", "scroll75", "scroll100", "click",
           "cta", "reply", "popup_open", "form_start", "field_edit", "submit_error", "request", "pick_time", "skip_call", "popup_close",
-          "booked", "leave"}
+          "booked", "leave", "chapter"}
 
 prospect_videos_bp = Blueprint("prospect_videos", __name__)
 
