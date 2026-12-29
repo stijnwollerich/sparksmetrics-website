@@ -46,6 +46,8 @@
     .pv-player{position:relative;max-width:56rem;margin:2rem auto 0;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
     .pv-chapters{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;max-width:56rem;margin:1rem auto 0}
     .pv-chap{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:700 .88rem Inter,sans-serif;border-radius:999px;padding:.55rem 1.15rem;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+    .pv-ts{font-variant-numeric:tabular-nums;font-weight:800;color:#ff7a3d;margin-right:.55rem;padding-right:.55rem;border-right:1px solid rgba(255,255,255,.25)}
+    .pv-chap.is-on .pv-ts{color:#fff;border-right-color:rgba(255,255,255,.55)}
     .pv-chap:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
     .pv-chap.is-on{background:var(--or);border-color:var(--or)}
     @media(max-width:520px){.pv-chapters{gap:.45rem;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 1rem;-webkit-overflow-scrolling:touch}.pv-chap{flex:0 0 auto;font-size:.82rem;padding:.5rem 1rem}}
@@ -135,7 +137,7 @@
       <img class="pv-loop" id="pvLoop" src="{{ url_for('prospect_videos.video_media', code=code, kind='loop.gif') }}" alt="" onerror="this.classList.add('is-hidden')">
       <button type="button" class="pv-play" id="pvPlay" aria-label="Play the video"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lbl">Watch · {{ [1, ((page.duration or 60) / 60)|round|int]|max }} min</span></button>
     </div>
-    {% if page.chapters %}<div class="pv-chapters" id="pvChapters" role="group" aria-label="Jump to a part of the video">{% for c in page.chapters %}<button type="button" class="pv-chap" data-t="{{ c[1] }}" data-label="{{ c[0] }}">{{ c[0] }}</button>{% endfor %}</div>{% endif %}
+    {% if page.chapters %}<div class="pv-chapters" id="pvChapters" role="group" aria-label="Jump to a part of the video">{% for c in page.chapters %}<button type="button" class="pv-chap" data-t="{{ c[1] }}" data-label="{{ c[0] }}"><span class="pv-ts">{{ (c[1]|round|int) // 60 }}:{{ '%02d' % ((c[1]|round|int) % 60) }}</span>{{ c[0] }}</button>{% endfor %}</div>{% endif %}
     <div class="pv-ctas">
       <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="hero">Get my free redesign</a>
       <a class="fr-btn fr-btn-ghost" href="{{ reply_url }}" data-cta="reply" data-where="hero">Or reply to my email</a>
