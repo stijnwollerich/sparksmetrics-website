@@ -71,12 +71,47 @@ def video_page(code):
     return _noindex(make_response(resp))
 
 
+def _write_event(row: dict) -> None:
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        with EVENTS_FILE.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row) + "\n")
+    except OSError:
+        pass
+
+
+def _mail_client(ua: str) -> str:
+    """Which mail client's image loader asked for the email GIF (a rough guide, not proof of a human open)."""
+    u = ua.lower()
+    if "googleimageproxy" in u:
+        return "gmail"
+    if "yahoo" in u:
+        return "yahoo"
+    if "outlook" in u or "microsoft" in u or "ms-office" in u:
+        return "outlook"
+    if "applemail" in u or "macintosh" in u and "safari" in u and "chrome" not in u:
+        return "apple"
+    return "other"
+
+
 @prospect_videos_bp.route("/v/<code>/<kind>")
 def video_media(code, kind):
     ext = {"video.mp4": ".mp4", "poster.jpg": ".jpg", "preview.gif": ".gif", "loop.gif": "-loop.gif"}.get(kind)
     if not ext:
         abort(404)
     _load(code)
+    if kind == "preview.gif" and request.method == "GET":
+        # the GIF in the outreach email: a request for it means a mail client loaded the message (an open signal)
+        ip = request.headers.get("X-Real-IP") or request.remote_addr or ""
+        ua = request.user_agent.string
+        visitor = hashlib.sha256(f"{ip}|{ua}".encode()).hexdigest()[:12]
+        key, now = f"{code}|{visitor}|mail_open", time.time()
+        if now - _recent.get(key, 0) > 60:   # one line per minute per client, range and retry requests don't pile up
+            _recent[key] = now
+            _write_event({"ts": int(now), "code": code, "t": "mail_open", "v": visitor, "s": 0, "x": "client=" + _mail_client(ua), "ua": ua[:120]})
+        resp = send_from_directory(MEDIA_DIR, f"{code}{ext}", conditional=True, max_age=0)
+        resp.headers["Cache-Control"] = "no-cache, max-age=0"
+        return _noindex(resp)
     resp = send_from_directory(MEDIA_DIR, f"{code}{ext}", conditional=True, max_age=86400)
     return _noindex(resp)
 
@@ -107,12 +142,7 @@ def video_event(code):
         "x": re.sub(r"[^\w .@=:/%-]", "", str(data.get("x", "")))[:80],
         "ua": request.user_agent.string[:120],
     }
-    try:
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
-        with EVENTS_FILE.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(row) + "\n")
-    except OSError:
-        pass
+    _write_event(row)
     return jsonify(ok=True)
 
 
