@@ -137,7 +137,7 @@
       <img class="pv-loop" id="pvLoop" src="{{ url_for('prospect_videos.video_media', code=code, kind='loop.gif') }}" alt="" onerror="this.classList.add('is-hidden')">
       <button type="button" class="pv-play" id="pvPlay" aria-label="Play the video"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="lbl">Watch · {{ [1, ((page.duration or 60) / 60)|round|int]|max }} min</span></button>
     </div>
-    {% if page.chapters %}<div class="pv-chapters" id="pvChapters" role="group" aria-label="Jump to a part of the video">{% for c in page.chapters %}<button type="button" class="pv-chap" data-t="{{ c[1] }}" data-label="{{ c[0] }}"><span class="pv-ts">{{ (c[1]|round|int) // 60 }}:{{ '%02d' % ((c[1]|round|int) % 60) }}</span>{{ c[0] }}</button>{% endfor %}</div>{% endif %}
+    {% if page.chapters and page.chapters|length > 1 %}<div class="pv-chapters" id="pvChapters" role="group" aria-label="Jump to a part of the video">{% for c in page.chapters[1:] %}<button type="button" class="pv-chap" data-t="{{ c[1] }}" data-label="{{ c[0] }}"><span class="pv-ts">{{ (c[1]|round|int) // 60 }}:{{ '%02d' % ((c[1]|round|int) % 60) }}</span>{{ c[0] }}</button>{% endfor %}</div>{% endif %}
     <div class="pv-ctas">
       <a class="fr-btn" href="{{ book_url }}" data-cta="book" data-where="hero">Get my free redesign</a>
       <a class="fr-btn fr-btn-ghost" href="{{ reply_url }}" data-cta="reply" data-where="hero">Or reply to my email</a>
